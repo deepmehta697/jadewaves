@@ -2,6 +2,8 @@
 
 from html import escape
 from textwrap import dedent
+import re
+from urllib.parse import quote, urlencode
 
 
 def _get(g, key, default=None):
@@ -11,10 +13,11 @@ def _get(g, key, default=None):
 def render_nav(g) -> str:
     company = escape(_get(g, "CONTACT")["company"])
     links = """
-        <a href="/products/">Materials</a>
+        <a href="/products/">Products</a>
         <a href="/#process">Export process</a>
         <a href="/hear-from-ceo/">Our company</a>
         <a href="/#contact">Contact</a>
+        <a href="/downloads/">Downloads</a>
     """
     return dedent(f"""
         <a class="skip-link" href="#main-content">Skip to content</a>
@@ -22,7 +25,7 @@ def render_nav(g) -> str:
           <div class="site-header__inner shell">
             <a class="brand-mark" href="/" aria-label="{company} home">
               <img src="/assets/jade-waves-logo-transparent.png" alt="" width="612" height="408" />
-              <span class="brand-lockup"><strong>Jade Waves</strong><em>Industrial Mineral Export</em></span>
+              <span class="brand-lockup"><strong>Jade Waves</strong><em>Product supply from India</em></span>
             </a>
             <nav class="desktop-nav" aria-label="Primary">{links}</nav>
             <div class="header-actions">
@@ -36,7 +39,7 @@ def render_nav(g) -> str:
               <button class="mobile-menu__close" type="button" data-menu-close aria-label="Close navigation">Close <span aria-hidden="true">×</span></button>
             </div>
             <nav class="mobile-menu__links" aria-label="Mobile primary">{links}<a href="/#contact" data-set-request="TDS">Request a specification →</a></nav>
-            <p class="mobile-menu__note">Mineral supply from India.<br />Specification to shipment.</p>
+            <p class="mobile-menu__note">Materials and piping from India.<br />Specification to shipment.</p>
           </div>
           <noscript><nav class="mobile-menu__fallback shell" aria-label="Primary">{links}</nav></noscript>
         </header>
@@ -50,7 +53,7 @@ def render_footer(g) -> str:
           <div class="shell site-footer__inner">
             <div class="site-footer__lead">
               <p class="footer-label">{escape(contact['company'])}</p>
-              <p class="footer-copy">Mineral supply from India.<br />Specification to shipment.</p>
+              <p class="footer-copy">Materials and piping from India.<br />Specification to shipment.</p>
               <p class="footer-address">{escape(contact['address'])}</p>
             </div>
             <div class="footer-grid">
@@ -62,7 +65,7 @@ def render_footer(g) -> str:
               </div>
               <nav aria-label="Footer">
                 <p class="footer-heading">Explore</p>
-                <a href="/products/">Material portfolio</a>
+                <a href="/products/">Product ranges</a>
                 <a href="/#process">Export process</a>
                 <a href="/export-markets/">Export markets</a>
                 <a href="/operations/">Operations</a>
@@ -74,10 +77,16 @@ def render_footer(g) -> str:
           <div class="shell site-footer__meta">
             <p>© <span data-current-year>2026</span> {escape(contact['company'])}</p>
             <nav class="footer-legal" aria-label="Legal"><a href="/privacy-policy/">Privacy policy</a><a href="/terms-disclaimer/">Terms &amp; disclaimer</a></nav>
-            <a href="/#contact" data-set-request="Quote">Talk to the export desk ↗</a>
           </div>
         </footer>
-    """).strip()
+    """).strip() + render_whatsapp(g)
+
+
+def render_whatsapp(g):
+    number = re.sub(r'\D', '', _get(g, 'CONTACT')['phone'])
+    message = 'Hello Jade Waves Enterprise, I would like to enquire about a product.\nProduct:\nQuantity:\nDelivery destination:\n'
+    url = 'https://wa.me/' + number + '?' + urlencode({'text':message}, quote_via=quote)
+    return f'''<a class="whatsapp-contact" data-whatsapp-contact href="{escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Chat with Jade Waves Enterprise on WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a9 9 0 0 1-13.3 7.9L3 21l1.5-4.6A9 9 0 1 1 21 11.6Z"/><path d="m8.1 7.1 1.6 2.7-1 1.1a10 10 0 0 0 4.4 4.1l1-1.2 2.8 1.4c.3.2.3.5.1.8-.6.9-1.6 1.5-2.6 1.2-4.3-1.1-7.6-4.5-8.2-7.8-.2-1 .4-1.9 1.2-2.4.3-.2.6-.2.7.1Z"/></svg><span>WhatsApp</span></a>'''
 
 
 def render_form(g, product_name: str = "") -> str:

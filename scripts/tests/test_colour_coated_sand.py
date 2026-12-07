@@ -36,7 +36,8 @@ class ColourCoatedSandTests(unittest.TestCase):
         self.assertIn('id="decorative-stone"', site.render_products_index())
 
     def test_home_and_materials_both_link_to_the_new_page(self):
-        for html in (site.render_homepage(), site.render_products_index()):
+        self.assertIn('href="products/#decorative-range"', site.render_homepage())
+        for html in (site.render_products_index(),):
             self.assertIn('href="products/colour-coated-silica-sand/"', html)
             self.assertIn('href="products/pebbles/"', html)
         self.assertNotIn('products/colour-coated-silica-sand/#contact', site.render_products_index())

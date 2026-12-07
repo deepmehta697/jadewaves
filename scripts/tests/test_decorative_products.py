@@ -36,8 +36,8 @@ class DecorativeProductTests(unittest.TestCase):
         home, materials = site.render_homepage(), site.render_products_index()
         self.assertIn('16 products', materials)
         for slug in self.pages:
-            self.assertIn('href="products/' + slug + '/"', home)
-            self.assertIn('href="products/' + slug + '/#collection"', materials)
+            self.assertIn('href="products/#decorative-range"', home)
+            self.assertIn('href="products/' + slug + '/"', materials)
             self.assertNotIn('products/' + slug + '/#contact', materials)
 
     def test_indexable_metadata_structured_data_and_recorded_dates(self):

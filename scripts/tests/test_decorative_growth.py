@@ -69,7 +69,12 @@ class DecorativeGrowthTests(unittest.TestCase):
             self.assertIn(site.GA4_MEASUREMENT_ID, html)
 
     def test_all_core_forms_and_home_keep_captcha(self):
-        for html in [site.render_homepage()] + [site.render_product_page(p) for p in site.PRODUCTS]:
+        home = site.render_homepage()
+        self.assertIn('mailto:'+site.CONTACT['sales_email'], home)
+        self.assertIn('data-whatsapp-contact', home)
+        self.assertNotIn('data-inquiry-form', home)
+        self.assertNotIn('google.com/recaptcha/api.js', home)
+        for html in [site.render_product_page(p) for p in site.PRODUCTS]:
             self.assertIn('data-inquiry-form', html)
             self.assertIn('google.com/recaptcha/api.js', html)
 

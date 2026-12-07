@@ -31,7 +31,7 @@ class MediaSEOTests(unittest.TestCase):
                 metas = {a.get('property', a.get('name')): a.get('content') for t, a in tags if t == 'meta'}
                 self.assertEqual(metas['og:image'], photo)
                 self.assertEqual(metas['twitter:image'], photo)
-                self.assertEqual(metas['twitter:title'], product['seo_title'])
+                self.assertEqual(metas['twitter:title'], site.product_ranges.SEO_NAMES[product['slug']]+' Supplier India | Jade Waves')
                 self.assertEqual(metas['twitter:description'], product['meta_description'])
                 self.assertTrue(metas['og:image:alt'])
                 self.assertEqual(metas['og:image:alt'], metas['twitter:image:alt'])
@@ -61,11 +61,12 @@ class MediaSEOTests(unittest.TestCase):
                 self.assertEqual(item['subjectOf'], [{'@id': videos[0]['@id']}])
         home = site.render_homepage()
         videos = [item for item in schemas(home) if item['@type'] == 'VideoObject']
-        self.assertEqual([v['contentUrl'] for v in videos], [site.BASE_URL+'/assets/dispatch/dispatch-loading.mp4'])
+        self.assertEqual(videos, [])
         self.assertIn('assets/jcb.mp4', home)
         # No invented legacy uploadDate, watch-page URL, or fake embed endpoint.
-        self.assertNotIn('embedUrl', videos[0])
-        self.assertFalse(any(item['@type'] == 'VideoObject' for item in schemas(site.material_support.render_operations_page(vars(site)))))
+        operations = [item for item in schemas(site.material_support.render_operations_page(vars(site))) if item['@type']=='VideoObject']
+        self.assertEqual([v['contentUrl'] for v in operations], [site.BASE_URL+'/assets/dispatch/dispatch-loading.mp4'])
+        self.assertNotIn('embedUrl', operations[0])
 
     def test_video_fields_match_visible_sources_posters_and_publication_evidence(self):
         pages = [('/', site.render_homepage())] + [('/products/'+p['slug']+'/', site.render_product_page(p)) for p in site.PRODUCTS]

@@ -70,11 +70,12 @@ class MarbleChipsTests(unittest.TestCase):
             self.assertNotIn(term, source)
 
     def test_discovery_metadata_and_schema_match_the_real_selection(self):
-        for html in (site.render_homepage(), site.render_products_index()):
+        self.assertIn('href="products/#decorative-range"', site.render_homepage())
+        for html in (site.render_products_index(),):
             self.assertIn('href="products/marble-chips/"', html)
             image = next(a for t, a in Tags(html).tags if t == 'img' and a.get('src') == 'assets/marble-chips/white.webp')
             self.assertEqual((image['width'], image['height']), ('717', '714'))
-        self.assertIn('products/marble-chips/#collection', site.render_products_index())
+        self.assertIn('products/marble-chips/', site.render_products_index())
         self.assertEqual(site.page_lastmod('/products/marble-chips/'), '2026-10-20')
         self.assertIn('content="index,follow"', self.html)
         self.assertIn('rel="canonical" href="https://jadewavesenterprise.com/products/marble-chips/"', self.html)

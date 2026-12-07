@@ -22,18 +22,17 @@ class HomeDispatchTests(unittest.TestCase):
         self.assertNotIn('Field evidence', html)
         self.assertNotIn('class="ml-gallery"', html)
         self.assertNotIn('The material. The handling. The paperwork.', html)
-        self.assertIn('>Dispatch footage</p>', html)
+        self.assertIn('>Packing &amp; dispatch</p>', html)
         self.assertIn('href="operations/"', html)
-        self.assertLess(html.index('id="process"'), html.index('id="dispatch-footage"'))
-        self.assertLess(html.index('id="dispatch-footage"'), html.index('id="countries-served"'))
+        self.assertLess(html.index('id="dispatch-footage"'), html.index('id="markets"'))
+        self.assertLess(html.index('id="markets"'), html.index('id="process"'))
 
-    def test_two_muted_on_demand_dispatch_videos_with_correct_sources_and_posters(self):
+    def test_one_muted_on_demand_dispatch_video_with_correct_source_and_poster(self):
         html = site.render_homepage()
         tags = Tags(html).tags
         videos = [a for t, a in tags if t == 'video']
-        self.assertEqual(len(videos), 2)
-        for video, dimensions, poster in zip(videos, [('1280', '720'), ('474', '850')],
-                ['assets/jcb-poster.jpg', 'assets/dispatch/dispatch-loading-poster.webp']):
+        self.assertEqual(len(videos), 1)
+        for video, dimensions, poster in zip(videos, [('1280', '720')], ['assets/jcb-poster.jpg']):
             for attr in ('controls', 'muted', 'playsinline'): self.assertIn(attr, video)
             for attr in ('autoplay', 'loop'): self.assertNotIn(attr, video)
             self.assertEqual(video['preload'], 'none')
@@ -41,8 +40,7 @@ class HomeDispatchTests(unittest.TestCase):
             self.assertEqual(video['poster'], poster)
             self.assertTrue((ROOT/poster).is_file())
         self.assertEqual([a for t, a in tags if t == 'source'],
-                         [{'src': 'assets/jcb.mp4', 'type': 'video/mp4'},
-                          {'src': 'assets/dispatch/dispatch-loading.mp4', 'type': 'video/mp4'}])
+                         [{'src': 'assets/jcb.mp4', 'type': 'video/mp4'}])
         self.assertNotIn('product-handling/material-handling', html)
         self.assertNotIn('feldspar-footage', html)
         self.assertNotIn('assets/loading.mp4', html)

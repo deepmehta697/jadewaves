@@ -67,8 +67,10 @@ class SEORegressionTests(unittest.TestCase):
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
         sitemap = ET.fromstring(site.render_sitemap())
         urls = [n.text for n in sitemap.findall('s:url/s:loc', ns)]
-        self.assertEqual(len(urls), 40)
-        self.assertEqual(len(set(urls)), 40)
+        self.assertEqual(len(urls), 42)
+        self.assertEqual(len(set(urls)), 42)
+        self.assertIn(site.BASE_URL + '/downloads/', urls)
+        self.assertIn(site.BASE_URL + site.product_ranges.HDPE_PATH, urls)
         self.assertIn(site.BASE_URL + '/products/marble-chips/', urls)
         self.assertIn(site.BASE_URL + '/products/glass-chips/', urls)
         self.assertIn(site.BASE_URL + '/products/grout-sand/', urls)

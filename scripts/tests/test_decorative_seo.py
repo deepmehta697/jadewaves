@@ -36,8 +36,8 @@ class DecorativeSEOTests(unittest.TestCase):
         for slug, html in self.pages.items():
             title = unescape(re.search(r'<title>(.*?)</title>', html).group(1))
             titles.append(title)
-            self.assertIn('Supplier', title); self.assertIn('Jade Waves Enterprise', title)
-            self.assertEqual(title, site.CATALOGUE_BY_SLUG[slug]['seo_title'])
+            self.assertIn('Supplier', title); self.assertIn('Jade Waves', title)
+            self.assertEqual(title, site.product_ranges.SEO_NAMES[slug]+' Supplier India | Jade Waves')
             self.assertLess(len(title), 90)
             self.assertIn('supplied from India', html)
         self.assertEqual(len(titles), len(set(titles)))
@@ -82,7 +82,7 @@ class DecorativeSEOTests(unittest.TestCase):
 
     def test_sitemap_has_40_pages_and_96_actual_product_photos(self):
         entries = self.sitemap.findall('s:url', self.ns)
-        self.assertEqual(len(entries), 40)
+        self.assertEqual(len(entries), 42)
         photos = self.sitemap.findall('s:url/i:image/i:loc', self.ns)
         self.assertEqual(len(photos), 96)
         self.assertEqual(len({n.text for n in photos}), 96)

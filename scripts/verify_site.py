@@ -48,6 +48,7 @@ def load_generator():
 def verify(root):
     g = load_generator()
     routes = ['/', '/products/', '/blog/', '/operations/', '/export-markets/', '/hear-from-ceo/', '/industrial-minerals-exporter-india/', '/privacy-policy/', '/terms-disclaimer/']
+    routes += ['/downloads/', g.product_ranges.HDPE_PATH]
     routes += [f'/products/{p["slug"]}/' for p in g.CATALOGUE_PRODUCTS]
     routes += [f'/blog/{p["slug"]}/' for p in g.BLOGS]
     errors = []
@@ -97,6 +98,9 @@ def verify(root):
         else:
             titles.append(title.group(1).strip())
         page = Page(markup)
+        robots = next((a.get('content','') for t,a in page.tags if t=='meta' and a.get('name')=='robots'),'')
+        if robots != 'index,follow' or any(marker in markup for marker in ('Private preview', 'data-preview-disabled-form', 'range-preview-note')):
+            errors.append(f'{route}: preview state or incorrect production indexing policy')
         cached[route] = page
         description = next((attrs.get('content', '') for tag, attrs in page.tags if tag == 'meta' and attrs.get('name') == 'description'), '')
         if not description.strip():
@@ -138,7 +142,13 @@ def verify(root):
                 errors.append(f'{route}: incomplete video metadata')
         decorative_routes = {'/products/pebbles/', '/products/colour-coated-silica-sand/', '/products/glass-chips/', '/products/grout-sand/', '/products/marble-chips/'}
         required_product_schema = {'Product', 'BreadcrumbList'} if route in decorative_routes else {'Product', 'FAQPage', 'BreadcrumbList'}
-        if route.startswith('/products/') and route != '/products/' and not required_product_schema <= schema_types:
+        if route == g.product_ranges.HDPE_PATH:
+            if not {'CollectionPage','BreadcrumbList','ItemList'} <= schema_types:
+                errors.append(f'{route}: missing catalogue collection schema')
+            email = [a.get('href','') for t,a in page.tags if t=='a' and 'data-pipe-email' in a]
+            if not email or not email[0].startswith('mailto:'+g.CONTACT['sales_email']+'?'):
+                errors.append(f'{route}: missing contextual piping enquiry')
+        elif route.startswith('/products/') and route != '/products/' and not required_product_schema <= schema_types:
             errors.append(f'{route}: missing product schema')
         if route.startswith('/blog/') and route != '/blog/' and 'BlogPosting' not in schema_types:
             errors.append(f'{route}: missing article schema')
@@ -152,7 +162,7 @@ def verify(root):
         if any(term in markup for term in ['data-route-network', '<canvas', 'data-parallax', 'autoplay']):
             errors.append(f'{route}: obsolete decorative motion or autoplay')
         forms = [attrs for tag, attrs in page.tags if tag == 'form' and 'data-inquiry-form' in attrs]
-        if route.startswith('/products/') and route != '/products/' and not forms:
+        if route.startswith('/products/') and route not in decorative_routes | {'/products/', g.product_ranges.HDPE_PATH} and not forms:
             errors.append(f'{route}: missing contextual form')
         if route == '/products/pebbles/':
             email = [a.get('href', '') for t, a in page.tags if t == 'a' and 'data-email' in a]

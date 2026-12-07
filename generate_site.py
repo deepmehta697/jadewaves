@@ -9,6 +9,7 @@ from pathlib import Path
 from textwrap import dedent
 
 from templates import material_layout, material_pages, material_support, pebbles, colour_coated_sand, decorative_products, media_seo, rubber_granules, salt_gallery
+from templates import product_ranges
 from templates.material_media import enhance_images
 from templates.product_guides import PRODUCT_GUIDES, PRODUCT_GUIDE_SLUGS
 
@@ -1516,11 +1517,13 @@ def article_dates(post: dict) -> dict:
 # Oct 10: Material Ledger source pages in 4dfe44d. Oct 13: this SEO review.
 # Unknown route dates are omitted rather than replaced by a build timestamp.
 PAGE_LASTMOD = {
-    "/": "2026-10-20",
-    "/products/": "2026-10-20",
+    "/": "2026-12-07",
+    "/products/": "2026-12-07",
+    "/downloads/": "2026-12-07",
+    "/products/hdpe-pipes-fittings/": "2026-12-07",
     "/products/pebbles/": "2026-10-20",
     "/blog/": "2026-10-13",
-    "/operations/": "2026-10-10",
+    "/operations/": "2026-12-07",
     "/export-markets/": "2026-10-13",
     "/hear-from-ceo/": "2026-10-10",
     "/industrial-minerals-exporter-india/": "2026-10-10",
@@ -1713,7 +1716,7 @@ def page_shell(title: str, meta_description: str, path: str, body: str, schema: 
                                '/products/grout-sand/', '/products/colour-coated-silica-sand/', '/products/marble-chips/'}
     # Email-draft pages do not need the submission form's third-party CAPTCHA.
     # Any future real inquiry form automatically retains its protection.
-    recaptcha_markup = recaptcha_script_markup() if not decorative_path or 'data-inquiry-form' in body else ''
+    recaptcha_markup = recaptcha_script_markup() if 'data-inquiry-form' in body else ''
     return make_project_pages_safe(
         dedent(
             f"""
@@ -1910,14 +1913,18 @@ def form_block(product_name: str = "") -> str:
 
 
 def render_homepage() -> str:
-    return material_pages.render_homepage(globals())
+    return product_ranges.render_homepage(globals())
 
 
 def render_products_index() -> str:
-    return material_pages.render_products_index(globals())
+    return product_ranges.render_products(globals())
 
 
 def render_product_page(product: dict) -> str:
+    return product_ranges.product_metadata(product, _render_product_page(product))
+
+
+def _render_product_page(product: dict) -> str:
     if product['slug'] in {p['slug'] for p in decorative_products.PRODUCTS}:
         return decorative_products.render(globals(), product['slug'])
     if product['slug'] == 'pebbles':
@@ -1949,7 +1956,7 @@ def render_blog_post_page(post: dict) -> str:
     return material_pages.render_blog_post_page(globals(), post)
 
 
-STYLES = (ROOT / "templates" / "material-ledger.css").read_text(encoding="utf-8").strip()
+STYLES = (ROOT / "templates" / "material-ledger.css").read_text(encoding="utf-8").strip() + '\n' + (ROOT / 'templates/product-ranges.css').read_text().strip()
 SCRIPT = (ROOT / "templates" / "material-ledger.js").read_text(encoding="utf-8").strip()
 
 
@@ -1994,7 +2001,7 @@ def product_sitemap_images(path: str) -> list[str]:
 def render_sitemap() -> str:
     # Publish only routes assembled into the production artifact. Workspace
     # previews and other applications must not leak into the public sitemap.
-    urls = ['/', '/products/', '/blog/', '/operations/', '/export-markets/',
+    urls = ['/', '/products/', '/downloads/', product_ranges.HDPE_PATH, '/blog/', '/operations/', '/export-markets/',
             '/hear-from-ceo/', '/industrial-minerals-exporter-india/']
     urls += [f'/products/{product["slug"]}/' for product in CATALOGUE_PRODUCTS]
     urls += [f'/blog/{post["slug"]}/' for post in BLOGS]
@@ -2225,6 +2232,7 @@ LEGACY_REDIRECTS.update({
     f"blog/{post['slug']}": canonical_blog_target(post["slug"])
     for post in ALL_BLOGS if post["slug"] not in CURRENT_BLOG_SLUGS
 })
+LEGACY_REDIRECTS['products/fusion-piping-systems'] = product_ranges.HDPE_PATH
 
 
 
@@ -2242,12 +2250,15 @@ def main() -> None:
     for policy_slug in material_support.POLICIES:
       write(ROOT / policy_slug / "index.html", material_support.render_policy_page(globals(), policy_slug))
     write(ROOT / "products" / "index.html", render_products_index())
+    write(ROOT / 'downloads/index.html', product_ranges.render_downloads(globals()))
+    write(ROOT / product_ranges.HDPE_PATH.strip('/') / 'index.html', product_ranges.render_hdpe(globals()))
     for product in CATALOGUE_PRODUCTS:
       write(ROOT / "products" / product["slug"] / "index.html", render_product_page(product))
     for legacy_path, target_path in LEGACY_REDIRECTS.items():
       write(ROOT / legacy_path / "index.html", render_redirect_page(legacy_path, target_path))
     for legacy_path, _, target_path in malformed_redirect_entries():
       write(ROOT / legacy_path / "index.html", render_redirect_page(legacy_path, target_path))
+    write(ROOT / 'products/fusion-piping-systems/index.html', product_ranges.render_legacy_piping(globals()))
     for source, destination in parameter_doc_aliases():
       destination.parent.mkdir(parents=True, exist_ok=True)
       destination.write_bytes(source.read_bytes())

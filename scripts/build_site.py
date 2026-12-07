@@ -22,6 +22,7 @@ SITE_DIRS = [
     "operations",
     "privacy-policy",
     "products",
+    "downloads",
     "terms-disclaimer",
 ]
 EXCLUDED_TOP_LEVEL_DIRS = {

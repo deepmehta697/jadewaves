@@ -26,7 +26,8 @@ def render_operations_page(g):
         ('/assets/quality-control.png', 'Quality control before dispatch planning.'),
     ]
     gallery = ''.join(f'<figure data-reveal><img src="{src}" alt="{escape(caption)}" loading="lazy" /><figcaption>{i:02d} / {escape(caption)}</figcaption></figure>' for i, (src, caption) in enumerate(images, 1))
-    videos = ''.join(f'<figure><video controls playsinline preload="none" poster="/assets/{poster}"><source src="/assets/{video}" type="video/mp4" />Your browser does not support video playback.</video><figcaption>{escape(caption)}</figcaption></figure>' for video, poster, caption in [
+    videos = ''.join(f'<figure><video controls muted playsinline preload="none" poster="/assets/{poster}"><source src="/assets/{video}" type="video/mp4" />Your browser does not support video playback.</video><figcaption>{escape(caption)}</figcaption></figure>' for video, poster, caption in [
+        ('dispatch/dispatch-loading.mp4', 'dispatch/dispatch-loading-poster.webp', 'Packed bags in the dispatch yard.'),
         ('jcb.mp4', 'jcb-poster.jpg', 'Loading activity during cargo preparation.'),
         ('loading.mp4', 'loading-poster.jpg', 'Bag loading in the dispatch yard.'),
         ('process-loading.mp4', 'process-loading-poster.png', 'Container movement during dispatch coordination.'),
