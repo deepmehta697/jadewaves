@@ -17,6 +17,31 @@
   const pendingRequestKey = "jade-waves-inquiry-request";
   let backgroundState = [];
 
+  // Contact intent is separate from the server-confirmed generate_lead event.
+  // Delegate so catalogue/carousel email links use their current destination.
+  document.addEventListener?.("click", (event) => {
+    try {
+      if (event.defaultPrevented || (event.button != null && event.button !== 0)) return;
+      const link = event.target?.closest?.("a[href]");
+      if (!link || typeof window.gtag !== "function") return;
+      const target = new URL(link.getAttribute("href"), document.baseURI);
+      const phone = "919998835503";
+      let method;
+      if (target.protocol === "mailto:" && target.pathname.toLowerCase() === "deep@jadewavesenterprise.com") method = "email";
+      else if (target.protocol === "tel:" && target.pathname.replace(/\D/g, "") === phone) method = "phone";
+      else if (target.protocol === "https:" && target.hostname === "wa.me" && target.pathname.replace(/^\/|\/$/g, "") === phone) method = "whatsapp";
+      if (!method) return;
+      const canonical = new URL(document.querySelector('link[rel="canonical"]')?.getAttribute("href") || window.location.pathname, window.location.origin);
+      if (canonical.origin !== window.location.origin) return;
+      window.gtag("event", `contact_${method}_click`, {
+        contact_method: method,
+        // No destination, draft message, link text, query or fragment is sent.
+        page_location: `${canonical.origin}${canonical.pathname}`,
+        page_referrer: "", page_title: "Jade Waves contact", transport_type: "beacon",
+      });
+    } catch (_) { /* Contact links must work when analytics is unavailable. */ }
+  });
+
   // Keep the page accessible when scripting or IntersectionObserver is unavailable.
   const reveals = [...document.querySelectorAll("[data-reveal]")];
   let revealObserver;

@@ -1,0 +1,30 @@
+{
+  "priority_pages": [
+    "/products/hdpe-pipes-fittings/",
+    "/products/hdpe-pipes/",
+    "/products/hdpe-butt-fusion-fittings/",
+    "/products/hdpe-electrofusion-fittings/",
+    "/products/pebbles/",
+    "/products/marble-chips/",
+    "/products/glass-chips/",
+    "/products/grout-sand/",
+    "/products/colour-coated-silica-sand/",
+    "/products/rubber-granules/",
+    "/downloads/"
+  ],
+  "keyword_targets": [
+    {"path": "/", "primary": "product sourcing india", "secondary": ["export supply india", "industrial minerals and hdpe pipes supplier"]},
+    {"path": "/products/", "primary": "minerals and hdpe pipes supplier india", "secondary": ["industrial minerals supplier", "decorative materials supplier"]},
+    {"path": "/products/hdpe-pipes-fittings/", "primary": "hdpe pipes and fittings supplier india", "secondary": ["hdpe fittings exporter", "hdpe piping catalogue"]},
+    {"path": "/products/hdpe-pipes/", "primary": "hdpe pipe supplier india", "secondary": ["hdpe pipes exporter", "hdpe pipe sizes"]},
+    {"path": "/products/hdpe-butt-fusion-fittings/", "primary": "hdpe butt fusion fittings supplier", "secondary": ["hdpe elbow supplier india", "hdpe tees and reducers"]},
+    {"path": "/products/hdpe-electrofusion-fittings/", "primary": "hdpe electrofusion fittings supplier", "secondary": ["hdpe electrofusion coupler", "electrofusion fittings india"]},
+    {"path": "/products/pebbles/", "primary": "decorative pebbles supplier india", "secondary": ["polished pebbles supplier", "landscaping pebbles exporter"]},
+    {"path": "/products/marble-chips/", "primary": "marble chips supplier india", "secondary": ["white marble chips", "decorative marble chips"]},
+    {"path": "/products/glass-chips/", "primary": "glass chips supplier india", "secondary": ["decorative glass chips", "terrazzo glass chips"]},
+    {"path": "/products/grout-sand/", "primary": "grouting sand supplier india", "secondary": ["coloured grout sand", "grout sand colours"]},
+    {"path": "/products/colour-coated-silica-sand/", "primary": "colour coated silica sand supplier", "secondary": ["coloured silica sand india", "decorative coloured sand"]},
+    {"path": "/products/rubber-granules/", "primary": "rubber granules supplier india", "secondary": ["coloured rubber granules", "black rubber granules"]},
+    {"path": "/downloads/", "primary": "jade waves product catalogue", "secondary": ["hdpe pipe fittings catalogue", "mineral technical data sheets"]}
+  ]
+}

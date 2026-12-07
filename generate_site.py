@@ -1521,6 +1521,7 @@ PAGE_LASTMOD = {
     "/products/": "2026-12-07",
     "/downloads/": "2026-12-07",
     "/products/hdpe-pipes-fittings/": "2026-12-07",
+    **{path: "2026-12-07" for path in product_ranges.HDPE_PAGES},
     "/products/pebbles/": "2026-10-20",
     "/blog/": "2026-10-13",
     "/operations/": "2026-12-07",
@@ -1979,6 +1980,9 @@ def render_robots() -> str:
 
 def product_sitemap_images(path: str) -> list[str]:
     # Make carousel photos discoverable without adding a visible image grid.
+    if path in product_ranges.HDPE_PAGES:
+        group = product_ranges.HDPE_PAGES[path]['group']
+        return [BASE_URL + '/' + item['src'] for item in product_ranges.entries() if item['material'] == 'HDPE' and item['group'] == group]
     if path == '/products/pebbles/':
         photos = pebbles.catalogue()
     elif path == '/products/colour-coated-silica-sand/':
@@ -2004,6 +2008,7 @@ def render_sitemap() -> str:
     urls = ['/', '/products/', '/downloads/', product_ranges.HDPE_PATH, '/blog/', '/operations/', '/export-markets/',
             '/hear-from-ceo/', '/industrial-minerals-exporter-india/']
     urls += [f'/products/{product["slug"]}/' for product in CATALOGUE_PRODUCTS]
+    urls += list(product_ranges.HDPE_PAGES)
     urls += [f'/blog/{post["slug"]}/' for post in BLOGS]
     urls += [f'/{slug}/' for slug in material_support.POLICIES]
     entries = []
@@ -2252,6 +2257,8 @@ def main() -> None:
     write(ROOT / "products" / "index.html", render_products_index())
     write(ROOT / 'downloads/index.html', product_ranges.render_downloads(globals()))
     write(ROOT / product_ranges.HDPE_PATH.strip('/') / 'index.html', product_ranges.render_hdpe(globals()))
+    for path in product_ranges.HDPE_PAGES:
+      write(ROOT / path.strip('/') / 'index.html', product_ranges.Renderer(globals()).hdpe_product(path))
     for product in CATALOGUE_PRODUCTS:
       write(ROOT / "products" / product["slug"] / "index.html", render_product_page(product))
     for legacy_path, target_path in LEGACY_REDIRECTS.items():

@@ -49,6 +49,7 @@ def verify(root):
     g = load_generator()
     routes = ['/', '/products/', '/blog/', '/operations/', '/export-markets/', '/hear-from-ceo/', '/industrial-minerals-exporter-india/', '/privacy-policy/', '/terms-disclaimer/']
     routes += ['/downloads/', g.product_ranges.HDPE_PATH]
+    routes += list(g.product_ranges.HDPE_PAGES)
     routes += [f'/products/{p["slug"]}/' for p in g.CATALOGUE_PRODUCTS]
     routes += [f'/blog/{p["slug"]}/' for p in g.BLOGS]
     errors = []
@@ -142,7 +143,10 @@ def verify(root):
                 errors.append(f'{route}: incomplete video metadata')
         decorative_routes = {'/products/pebbles/', '/products/colour-coated-silica-sand/', '/products/glass-chips/', '/products/grout-sand/', '/products/marble-chips/'}
         required_product_schema = {'Product', 'BreadcrumbList'} if route in decorative_routes else {'Product', 'FAQPage', 'BreadcrumbList'}
-        if route == g.product_ranges.HDPE_PATH:
+        if route in g.product_ranges.HDPE_PAGES:
+            if not {'CollectionPage', 'BreadcrumbList', 'ItemList'} <= schema_types:
+                errors.append(f'{route}: missing HDPE range schema')
+        elif route == g.product_ranges.HDPE_PATH:
             if not {'CollectionPage','BreadcrumbList','ItemList'} <= schema_types:
                 errors.append(f'{route}: missing catalogue collection schema')
             email = [a.get('href','') for t,a in page.tags if t=='a' and 'data-pipe-email' in a]
@@ -162,7 +166,7 @@ def verify(root):
         if any(term in markup for term in ['data-route-network', '<canvas', 'data-parallax', 'autoplay']):
             errors.append(f'{route}: obsolete decorative motion or autoplay')
         forms = [attrs for tag, attrs in page.tags if tag == 'form' and 'data-inquiry-form' in attrs]
-        if route.startswith('/products/') and route not in decorative_routes | {'/products/', g.product_ranges.HDPE_PATH} and not forms:
+        if route.startswith('/products/') and route not in decorative_routes | {'/products/', g.product_ranges.HDPE_PATH} | set(g.product_ranges.HDPE_PAGES) and not forms:
             errors.append(f'{route}: missing contextual form')
         if route == '/products/pebbles/':
             email = [a.get('href', '') for t, a in page.tags if t == 'a' and 'data-email' in a]

@@ -30,6 +30,29 @@ def page_schema(site, title, path):
     return schema
 
 HDPE_PATH = '/products/hdpe-pipes-fittings/'
+HDPE_PAGES = {
+    '/products/hdpe-pipes/': {
+        'name': 'HDPE Pipes', 'group': 'Pipes', 'image': 'p04-00',
+        'description': 'Source HDPE pipes from India in catalogue sizes 16–630 mm. Confirm the material grade, SDR, pressure rating and jointing requirements for your project.',
+        'intro': 'HDPE pipe sizes from 16–630 mm, selected to match your grade, SDR and service requirements.',
+        'selection': 'Start with the outside diameter, required length, material grade and SDR / pressure rating. Share the conveyed fluid, operating temperature, installation conditions and joining method so the pipe specification can be reviewed.',
+        'detail': 'The catalogue lists water supply, sewage, irrigation, gas distribution, mining and industrial fluid transport as HDPE application areas. Suitability and any required approvals must be confirmed for the selected pipe and service.',
+    },
+    '/products/hdpe-butt-fusion-fittings/': {
+        'name': 'HDPE Butt-Fusion Fittings', 'group': 'Butt fusion fittings', 'image': 'p08-10',
+        'description': 'Source HDPE butt-fusion fittings from India: elbows, tees, reducers, end caps, stub ends and flanges. Review item sizes and catalogue references before enquiry.',
+        'intro': 'Elbows, tees, reducers, end caps and flange connections for HDPE piping requirements.',
+        'selection': 'Specify the fitting type, pipe outside diameter, wall thickness or SDR, required pressure rating and mating connection. Butt fusion uses controlled heating and pressure to join compatible pipe and fitting ends; the jointing procedure must match the selected system.',
+        'detail': 'The range includes long- and short-neck stub ends, tail pieces, flanges, end caps, moulded elbows, tees and reducers. Sizes below retain the catalogue’s inch notation; confirm the corresponding pipe dimensions and connection before ordering.',
+    },
+    '/products/hdpe-electrofusion-fittings/': {
+        'name': 'HDPE Electrofusion Fittings', 'group': 'Electrofusion fittings', 'image': 'p12-08',
+        'description': 'Source HDPE electrofusion couplers, elbows, tees, reducers, saddles and tapping tees from India. Compare catalogue sizes and confirm pipe and equipment compatibility.',
+        'intro': 'Couplers, elbows, tees, reducers and saddle connections with item-specific catalogue sizes.',
+        'selection': 'Share the fitting type, pipe outside diameter, pipe grade and SDR / pressure rating. Electrofusion fittings use electrical resistance elements to form the joint. Confirm compatibility with the selected pipe, fusion equipment and installation procedure.',
+        'detail': 'Catalogue sizes vary by fitting: couplers are listed at 20–630 mm, elbows and equal tees at 20–400 mm, and saddles and tapping tees at 63–315 mm. Use the item list for the exact catalogue reference.',
+    },
+}
 SEO_NAMES = {'silica-sand': 'Silica Sand', 'silica-flour': 'Silica Flour', 'quartz-sand-for-ceramics': 'Quartz Sand, Grits & Powder', 'bentonite': 'Bentonite', 'kaolin--china-clay': 'Kaolin & China Clay', 'talc': 'Talc Powder', 'feldspar': 'Potash & Soda Feldspar', 'salt': 'Industrial Salt', 'fly-ash': 'Fly Ash', 'copper-slag': 'Copper Slag Abrasive', 'rubber-granules': 'Rubber Granules', 'pebbles': 'Decorative Pebbles', 'colour-coated-silica-sand': 'Colour-Coated Silica Sand', 'glass-chips': 'Glass Chips', 'grout-sand': 'Grouting Sand', 'marble-chips': 'Marble Chips'}
 INDUSTRIES = {'Ceramics & sanitaryware': ['quartz-sand-for-ceramics', 'feldspar', 'kaolin--china-clay', 'talc', 'silica-flour'], 'Glass manufacturing': ['silica-sand', 'quartz-sand-for-ceramics', 'feldspar'], 'Construction & infrastructure': ['silica-sand', 'fly-ash', 'bentonite', 'silica-flour', 'copper-slag', 'quartz-sand-for-ceramics', 'rubber-granules'], 'Foundry & surface preparation': ['silica-sand', 'bentonite', 'copper-slag'], 'Paints, coatings & fillers': ['kaolin--china-clay', 'talc', 'silica-flour', 'silica-sand', 'grout-sand'], 'Water treatment': ['silica-sand', 'salt', 'bentonite'], 'Drilling & sealing': ['bentonite', 'silica-flour'], 'Decorative finishes': ['pebbles', 'marble-chips', 'glass-chips', 'colour-coated-silica-sand', 'grout-sand'], 'Sports & surface systems': ['rubber-granules', 'silica-sand'], 'Chemical & food processing': ['salt']}
 
@@ -54,7 +77,7 @@ class Renderer:
 
     def hero(self, title, copy, image, alt, action='Explore products', href='/products/#product-ranges', modifier='', source_set=''):
         description = f'<p class="ml-hero-description">{escape(copy)}</p>' if copy else ''
-        width, height = (1280,720) if image.endswith('packing-yard.webp') else (647,288)
+        width, height = (1280,720) if image.endswith('packing-yard.webp') else (1200,1600) if image.endswith('hdpe-pipes.webp') else (647,288)
         responsive = f' width="{width}" height="{height}"' + (f' srcset="{source_set}" sizes="100vw"' if source_set else '')
         return f'<section class="ml-hero {modifier}" aria-labelledby="page-heading">\n      <img class="ml-hero-media" src="{image}"{responsive} alt="{escape(alt)}" fetchpriority="high" loading="eager">\n      <div class="ml-hero-overlay" aria-hidden="true"></div><div class="ml-container ml-hero-content"><div class="ml-hero-copy" data-reveal>\n      <p class="ml-eyebrow ml-brand-line">Jade Waves Enterprise</p>\n      <h1 id="page-heading">{title}</h1>{description}\n      <div class="ml-actions"><a class="button button--dark" href="{href}">{escape(action)} ↗</a></div></div></div></section>'
 
@@ -105,7 +128,31 @@ class Renderer:
         content = '<section class="range-intro"><div class="ml-container"><p class="ml-eyebrow">Buyer resources</p><h1>Catalogues &amp;<br>technical documents.</h1><p>Find the reference for your product and grade.</p></div></section>\n      <section class="ml-section download-section" id="catalogues"><div class="ml-container"><p class="ml-eyebrow">Product catalogue</p>'
         content += f"""<a class="download-catalogue" href="/{catalogue['pdf']}" type="application/pdf" target="_blank" rel="noopener"><span>Pipes, fittings &amp; valves</span><span class="download-file-meta">PDF · 33 pages · 19.4 MB <span aria-hidden="true">↗</span></span></a>"""
         content += '</div></section><section class="ml-section download-section" id="technical-documents"><div class="ml-container"><h2>Technical references.</h2><p class="download-reference-note">Sample COAs are reference documents. Confirm the applicable grade and request current lot documents before ordering.</p><div class="download-products">' + ''.join(rows) + '</div><p class="piping-note">For products without a published sheet, email us with the material and specification you need.</p></div></section>' + self.contact()
-        return self.document('Catalogues & Technical Downloads', '/downloads/', content)
+        return self.document('Catalogues & Technical Downloads', '/downloads/', content, description='Download the Jade Waves piping catalogue, mineral technical data sheets and sample COA references. Review HDPE fittings, product sizes and grade information.')
+
+    def hdpe_links(self, current=None):
+        links = [(HDPE_PATH, 'All pipes & fittings')] + [(path, item['name']) for path, item in HDPE_PAGES.items()]
+        return '<nav class="hdpe-range-links" aria-label="HDPE product ranges">' + ''.join(f'<a href="{path}"' + (' aria-current="page"' if path == current else '') + f'>{escape(name)} <span aria-hidden="true">↗</span></a>' for path, name in links) + '</nav>'
+
+    def hdpe_product(self, path):
+        product = HDPE_PAGES[path]
+        items = [item for item in entries() if item['material'] == 'HDPE' and item['group'] == product['group']]
+        photo = next(item for item in items if item['id'] == product['image'])
+        content = self.hero(escape(product['name']) + '<br>Supplier from India', product['intro'], '/assets/product-ranges/hdpe-pipes.webp', 'Close-up of black HDPE pipes with blue stripes', 'View sizes & products', '#listed-products', modifier='hdpe-product-hero')
+        content += '<section class="ml-section hdpe-product-content"><div class="ml-container">' + self.hdpe_links(path)
+        content += '<div class="hdpe-selection"><div data-reveal><p class="ml-eyebrow">Product selection</p><h2>Specify the connection.</h2><p>' + escape(product['selection']) + '</p><p>' + escape(product['detail']) + '</p></div>'
+        content += f'<figure data-reveal><img src="/{photo["src"]}" width="{photo["width"]}" height="{photo["height"]}" alt="{escape(photo["name"])} — HDPE catalogue reference" loading="lazy" decoding="async"><figcaption>{escape(photo["name"])} · Catalogue page {photo["page"]}</figcaption></figure></div>'
+        rows = ''.join(f'<tr><th scope="row"><a href="{HDPE_PATH}?item={item["id"]}#catalogue">{escape(item["name"])} ↗</a></th><td>{escape(item["size"])}</td><td><a href="/assets/catalogues/jade-waves-fusion-piping-catalogue.pdf#page={item["page"]}" target="_blank" rel="noopener" aria-label="{escape(item["name"])}: catalogue page {item["page"]} (PDF)">{item["page"]} ↗</a></td></tr>' for item in items)
+        content += '<div id="listed-products" class="hdpe-product-list"><p class="ml-eyebrow">Catalogue references</p><h2>Listed products &amp; sizes.</h2><div class="catalogue-scroll"><table class="catalogue-table"><thead><tr><th>Product</th><th>Listed size</th><th>PDF page</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="piping-note">Sizes are catalogue references. Confirm availability, dimensional compatibility, grade, rating and applicable approvals for the selected item.</p></div></div></section>'
+        content += self.contact(product['name'])
+        html = self.document(product['name'] + ' Supplier from India', path, content, seo_title=product['name'] + ' Supplier India | Jade Waves', description=product['description'])
+        # Collection pages describe the range without inventing prices or reviews.
+        schema = page_schema(self.site, product['name'] + ' Supplier from India', path)
+        schema[0]['@type'] = 'CollectionPage'
+        schema[1]['itemListElement'].insert(1, {'@type':'ListItem', 'position':2, 'name':'HDPE Pipes & Fittings', 'item':self.site.BASE_URL+HDPE_PATH})
+        schema[1]['itemListElement'][-1]['position'] = 3
+        schema.append({'@context':'https://schema.org','@type':'ItemList','name':product['name'],'itemListElement':[{'@type':'ListItem','position':i,'name':item['name'],'url':self.site.BASE_URL+HDPE_PATH+'?item='+item['id']+'#catalogue'} for i,item in enumerate(items,1)]})
+        return re.sub(r'<script type="application/ld\+json">.*?</script>', lambda _: '<script type="application/ld+json">' + json.dumps(schema).replace('<','\\u003c') + '</script>', html, count=1, flags=re.S)
 
     def industries(self):
         sectors = [('Ceramics & sanitaryware', 'Quartz · Feldspar · Kaolin', 'Ceramics & sanitaryware', '<path d="M18 7h12m-10 0v8c0 5-8 9-8 17a12 12 0 0 0 24 0c0-8-8-12-8-17V7M15 25h18M13 33h22"/>'), ('Glass manufacturing', 'Silica sand · Quartz', 'Glass manufacturing', '<path d="m9 13 22-7v28l-22 8Zm8 0 22 5v24l-22-5M23 17l-5 9m10-10-9 16"/>'), ('Construction', 'Sand · Fly ash · Bentonite', 'Construction & infrastructure', '<path d="M7 42V17h19v25m0-32h15v32M12 23h3m5 0h2m-10 7h3m5 0h2m-10 7h3m5 0h2m11-19h3m-3 8h3m-3 8h3M4 42h40"/>'), ('Decorative surfaces', 'Stone · Glass chips · Coloured sand', 'Decorative finishes', '<path d="M7 7h34v34H7ZM7 24h34M24 7v34M10 10l11 11m6 6 11 11M10 38l11-11m6-6 11-11"/>'), ('Piping applications', 'Pipes · Fittings · Valves', None, '<path d="M5 20h17V7h8v13h13v8H30v15h-8V28H5M5 16v16m34-16v16M18 7h16M18 39h16"/>')]
@@ -123,8 +170,11 @@ class Renderer:
         rows = ''.join((f'<li class="ml-process-step" data-reveal><span>{number:02d}</span><h3>{escape(name)}</h3><p>{escape(copy)}</p></li>' for number, (name, copy) in enumerate(steps, 1)))
         return '<section class="ml-section home-supply-process" id="process"><div class="ml-container"><div class="ml-section-head"><div><p class="ml-eyebrow">How we work</p><h2>From requirement to dispatch.</h2></div></div><ol class="ml-process">' + rows + '</ol></div></section>'
 
-    def contact(self):
-        return '<section class="ml-section" id="contact"><div class="ml-container export-contact"><div><p class="ml-eyebrow">Export desk</p><h2>Tell us what you need.</h2><p>Share the product, specification, quantity and destination.</p></div><a class="button button--dark" href="mailto:deep@jadewavesenterprise.com">Email your requirement ↗</a></div></section>'
+    def contact(self, product=None):
+        href = 'mailto:deep@jadewavesenterprise.com'
+        if product:
+            href += '?' + urlencode({'subject': product + ' requirement', 'body': 'Product: ' + product + '\nSpecification / size:\nQuantity:\nDelivery destination:\n'})
+        return '<section class="ml-section" id="contact"><div class="ml-container export-contact"><div><p class="ml-eyebrow">Export desk</p><h2>Tell us what you need.</h2><p>Share the product, specification, quantity and destination.</p></div><a class="button button--dark" href="' + escape(href) + '">Email your requirement ↗</a></div></section>'
 
     def market_strip(self):
         """Repeat the existing Export Markets page as requested by the user."""
@@ -154,6 +204,7 @@ class Renderer:
     def piping(self, entries, catalogue):
         first = entries[0]
         content = self.hero('HDPE Pipes &amp; Fittings<br>Supplier from India', 'Explore HDPE pipes, butt-fusion, electrofusion, spigot and fabricated fittings. Other piping materials and equipment are available in the full catalogue.', '/assets/product-ranges/piping-context.webp', 'Industrial piping application illustration from the catalogue', 'Browse the catalogue', '#catalogue')
+        content += '<div class="ml-container">' + self.hdpe_links(HDPE_PATH) + '</div>'
         options = ''.join((f'<option>{escape(group)}</option>' for group in GROUPS if any((e['group'] == group and e['material'] == 'HDPE' for e in entries))))
         content += f'''<section class="ml-section" id="catalogue"><div class="ml-container">\n      <div class="ml-section-head"><div><a class="ml-eyebrow piping-catalogue-link" href="/{catalogue['pdf']}" type="application/pdf" target="_blank" rel="noopener" aria-label="Open the piping catalogue PDF in a new tab">The piping catalogue ↗</a><h2>HDPE pipes, fittings &amp; valves.</h2></div></div>\n      <div class="piping-browser" data-piping-browser role="region" aria-roledescription="carousel" aria-label="HDPE and other piping product catalogue" tabindex="0">\n      <div class="piping-stage"><figure data-pipe-stage role="group" aria-roledescription="slide" aria-label="1 of 1: HDPE pipe"><img data-pipe-photo src="/{first['src']}" alt="HDPE pipe — catalogue product reference" width="{first['width']}" height="{first['height']}" loading="lazy" decoding="async"></figure>\n      <div class="piping-control-row" data-pipe-controls hidden><span data-pipe-counter>01 / 01</span><div><button type="button" data-pipe-prev aria-label="Previous product">←</button><button type="button" data-pipe-next aria-label="Next product">→</button></div></div></div>\n      <div class="piping-selection"><div class="piping-selects"><label for="pipe-scope">Catalogue range<select id="pipe-scope" data-pipe-scope disabled><option value="hdpe">HDPE Pipes &amp; Fittings</option><option value="other">Other Piping Materials</option></select></label>\n      <label for="pipe-group">Product type<select id="pipe-group" data-pipe-group disabled>{options}</select></label>\n      <label for="pipe-material">Material<select id="pipe-material" data-pipe-material disabled><option>HDPE</option></select></label>\n      <label for="pipe-item">Product<select id="pipe-item" data-pipe-item disabled><option value="{first['id']}">HDPE pipe</option></select></label></div>\n      <h3 data-pipe-title>{first['name']}</h3><dl><div><dt>Material</dt><dd data-pipe-material-name>HDPE</dd></div><div><dt>Listed sizes</dt><dd data-pipe-size>{first['size']}</dd></div><div><dt>Reference</dt><dd data-pipe-reference>Catalogue page {first['page']}</dd></div></dl>\n      <a class="button button--dark" data-pipe-email href="mailto:deep@jadewavesenterprise.com?subject=HDPE%20pipe%20requirement">Enquire about this product ↗</a>\n      <p class="piping-note">Confirm the exact size, material grade, SDR / pressure rating, jointing method and service conditions before ordering. Catalogue images are product references, not project or certification evidence.</p>\n      <p class="piping-note" data-pipe-note></p>\n      <p class="piping-note" role="status" aria-live="polite" aria-atomic="true" data-pipe-status></p></div></div>\n      <noscript><p>Browse the full item list below or open the catalogue. Interactive selection requires JavaScript.</p></noscript>'''
         content += '<details class="catalogue-details"><summary>HDPE application references</summary><p>' + escape(' · '.join(APPLICATIONS['HDPE'])) + '</p><p class="piping-note">Confirm the selected grade, approvals and operating conditions for the intended service.</p></details>'

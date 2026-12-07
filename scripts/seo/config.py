@@ -98,6 +98,17 @@ def load_config() -> tuple[dict[str, Any], Path]:
         if value:
             set_nested(config, path, value)
 
+    # Keep new product monitoring separate from existing local reporting edits.
+    # This supplement adds targets only; credentials and market filters survive.
+    supplement = ROOT / "config" / "seo-targets.json"
+    if config_path.resolve() == (ROOT / "config" / "seo.config.json").resolve() and supplement.exists():
+        targets = json.loads(supplement.read_text(encoding="utf-8"))
+        by_path = {target["path"]: target for target in config.get("keyword_targets", [])}
+        by_path.update({target["path"]: target for target in targets["keyword_targets"]})
+        config["keyword_targets"] = list(by_path.values())
+        config["priority_pages"] = list(dict.fromkeys(config.get("priority_pages", []) + targets["priority_pages"]))
+        config["analytics"]["contact_event_names"] = ["contact_whatsapp_click", "contact_email_click", "contact_phone_click"]
+
     report_dir = Path(config["report_dir"])
     config["report_dir"] = str(report_dir if report_dir.is_absolute() else ROOT / report_dir)
 

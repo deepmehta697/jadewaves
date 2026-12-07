@@ -902,3 +902,15 @@ html.js-reveal-ready .range-block:nth-child(3) { transition-delay: .16s; }
 }
 
 .range-image-credit { font-size: .7rem; color: var(--ml-slate); }
+.hdpe-range-links { display: flex; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1.5rem; border-bottom: 1px solid var(--ml-rule); }
+.hdpe-range-links a { font-size: .85rem; color: var(--ml-jade); text-underline-offset: .3em; }
+.hdpe-range-links [aria-current="page"] { color: var(--ml-iron); text-decoration-thickness: 2px; }
+.hdpe-product-hero .ml-hero-media { object-position: center 48%; }
+.hdpe-product-hero h1 { font-size: clamp(2.6rem, 5.8vw, 5.5rem); max-width: 19ch; }
+.hdpe-selection { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(2rem, 5vw, 5rem); }
+.hdpe-selection h2, .hdpe-product-list h2 { font-size: clamp(2rem, 3.8vw, 3.5rem); }
+.hdpe-selection p:not(.ml-eyebrow) { max-width: 65ch; margin-top: 1.25rem; color: var(--ml-slate); font-size: .95rem; }
+.hdpe-selection img { display: block; width: 100%; max-height: 300px; object-fit: contain; }
+.hdpe-selection figcaption { margin-top: 1rem; color: var(--ml-slate); font-size: .75rem; }
+.hdpe-product-list h2 { margin-bottom: 2rem; }
+@media (max-width: 800px) { .hdpe-selection { grid-template-columns: 1fr; } .hdpe-selection figure { max-width: 340px; } .hdpe-range-links { gap: .8rem 1.25rem; } }
