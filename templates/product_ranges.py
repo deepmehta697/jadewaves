@@ -222,7 +222,7 @@ def render_homepage(g):
     r=Renderer(g)
     content=r.hero('Your Requirements.<br>Our Responsibility.','', '/assets/product-ranges/packing-yard.webp','Bags arranged in the packing yard with a loader behind them','Explore the ranges','#product-ranges',modifier='range-home-hero',source_set='/assets/product-ranges/packing-yard-768.webp 768w, /assets/product-ranges/packing-yard.webp 1280w')+r.ranges(introduction=True)
     content+=r.industries()+r.home_dispatch()+r.market_strip()+r.home_process()+r.buyer_resources()+r.contact()
-    return r.document('Product Sourcing & Export Supply from India','/',content,seo_title='Product Sourcing & Export Supply India | Jade Waves',description='Source industrial minerals, decorative materials and HDPE pipes and fittings from India. Coordinate specifications, packing and export requirements with Jade Waves Enterprise.')
+    return r.document('Industrial Minerals & HDPE Pipes Supplier India','/',content,seo_title='Industrial Minerals & HDPE Pipes Supplier India | Jade Waves',description='Supplier of industrial minerals, decorative materials and HDPE pipes and fittings from India. Explore product specifications, technical documents and catalogues.')
 
 def render_products(g):
     return Renderer(g).portfolio(entries())
