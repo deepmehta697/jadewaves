@@ -25,7 +25,7 @@ def render_nav(g) -> str:
           <div class="site-header__inner shell">
             <a class="brand-mark" href="/" aria-label="{company} home">
               <img src="/assets/jade-waves-logo-transparent.png" alt="" width="612" height="408" />
-              <span class="brand-lockup"><strong>Jade Waves</strong><em>Product supply from India</em></span>
+              <span class="brand-lockup"><strong>Jade Waves</strong><em>Quality Products.<br />Lasting Partnerships.</em></span>
             </a>
             <nav class="desktop-nav" aria-label="Primary">{links}</nav>
             <div class="header-actions">
