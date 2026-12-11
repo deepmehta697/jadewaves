@@ -25,6 +25,8 @@
 .meet-deep__media figcaption { margin-top: .7rem; color: var(--ml-slate); font-size: .8rem; }
 .meet-deep__actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.65rem; }
 .meet-deep__download { flex-basis: 100%; color: var(--ml-jade); margin-top: .25rem; font-size: .82rem; text-underline-offset: .2em; }
+.meet-deep__tracking-note { flex-basis: 100%; max-width: 48ch; color: var(--ml-slate); font-size: .77rem; }
+.meet-deep__tracking-note a { text-decoration: underline; text-underline-offset: .2em; }
 
 @media (max-width: 720px) {
   .page-meet-deep .whatsapp-contact { display: none; }

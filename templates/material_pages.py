@@ -453,6 +453,7 @@ def render_meet_deep_page(g):
             <a class="button button--dark" href="/products/">Explore our products</a>
             <a class="button button--ghost" href="/#contact">Contact Jade Waves</a>
             <a class="meet-deep__download" href="/assets/meet-deep/deep-mehta-introduction.mp4">Open the MP4 directly</a>
+            <p class="meet-deep__tracking-note">Personalized email links record when a link is opened and how far the video plays. <a href="/privacy-policy/">Learn about this tracking</a>.</p>
           </div>
         </div>
       </section>
@@ -468,7 +469,8 @@ def render_meet_deep_page(g):
     default_image = f'{g["BASE_URL"]}/assets/jade-waves-logo-transparent.png'
     return (page.replace(f'content="{default_image}"', f'content="{share_image}"')
             .replace('name="twitter:card" content="summary"', 'name="twitter:card" content="summary_large_image"')
-            .replace('</head>', '<link rel="stylesheet" href="assets/meet-deep/meet-deep.css" />\n</head>', 1))
+            .replace('</head>', '<link rel="stylesheet" href="assets/meet-deep/meet-deep.css" />\n'
+                     '<script defer src="assets/meet-deep/tracking.js"></script>\n</head>', 1))
 
 
 def _current_posts(g):

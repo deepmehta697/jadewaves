@@ -59,7 +59,7 @@ POLICIES = {
                 ('When data reaches Jade Waves', 'As soon as the website form is submitted or the buyer contacts Jade Waves directly.'),
                 ('Use', 'Quote, sample, shipment planning, and document follow-up.'),
             ]),
-            ('Only for enquiry, quotation, and supply handling.', [
+            ('How we use enquiry information.', [
                 ('Product fit and quotation', 'To understand the requirement, share the right product direction, and prepare pricing or sample discussion.'),
                 ('Packing and dispatch planning', 'To align bagging, destination, documents, and shipment basis to the enquiry.'),
                 ('Commercial follow-up', 'To answer questions, share updates, and manage repeat order communication where relevant.'),
@@ -68,6 +68,11 @@ POLICIES = {
                 ('Sale of personal data', 'Not sold.'),
                 ('Sharing', 'Only where needed for internal handling or commercial processing.'),
                 ('Retention', 'Kept only as needed for enquiry and business records.'),
+            ]),
+            ('Introduction video analytics.', [
+                ('Playback', 'We use Google Analytics to measure video starts, halfway viewing, and completion on the introduction page.'),
+                ('Personalized email links', 'A random link code lets us associate an open or playback milestone with the link we sent. A forwarded link stays associated with the original link.'),
+                ('Contact information', 'Names and email addresses used to label the links are kept in a private recipient list. Google Analytics receives the random code and the event.'),
             ]),
         ],
         'contact': 'If you need a correction or want information removed from a commercial enquiry thread, contact Jade Waves directly.',
