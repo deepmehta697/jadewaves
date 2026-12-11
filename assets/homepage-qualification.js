@@ -2,12 +2,12 @@
   "use strict";
   const timings = new Set([
     "Immediate requirement", "Within the next 3 months", "Within the next 6 months",
-    "Exploring alternative suppliers", "No immediate requirement",
+    "Exploring new suppliers", "No immediate requirement",
   ]);
   function composeNotes(technical, timing) {
     const requirement = String(technical || "").trim().slice(0, 3500);
     const timeframe = timings.has(timing) ? timing : "Not specified";
-    return `Inquiry purpose: Supplier qualification.\nSourcing timeline: ${timeframe}.\nTechnical requirements: ${requirement || "Not provided"}`;
+    return `Inquiry purpose: Evaluate Jade Waves as your supplier.\nPurchasing timeline: ${timeframe}.\nTechnical requirements: ${requirement || "Not provided"}`;
   }
   function init(document) {
     document.querySelectorAll("[data-supplier-qualification]").forEach((form) => {

@@ -177,10 +177,10 @@ class Renderer:
         return '<section class="ml-section" id="contact"><div class="ml-container export-contact"><div><p class="ml-eyebrow">Export desk</p><h2>Tell us what you need.</h2><p>Share the product, specification, quantity and destination.</p></div><a class="button button--dark" href="' + escape(href) + '">Email your requirement ↗</a></div></section>'
 
     def market_strip(self):
-        """Repeat the existing Export Markets page as requested by the user."""
+        """List enquiry markets without asserting completed shipment history."""
         destinations = ('UAE', 'Saudi Arabia', 'Oman', 'Qatar', 'Bahrain', 'Vietnam', 'Thailand', 'Philippines', 'Malaysia', 'Singapore', 'Mauritius', 'Maldives')
         countries = ''.join((f'<li>{escape(country)}</li>' for country in destinations))
-        return '<section class="ml-section home-markets" id="markets" aria-labelledby="market-heading"><div class="ml-container">\n      <h2 id="market-heading">Export markets</h2><ul aria-label="Export destinations">' + countries + '</ul>\n      <a href="/export-markets/">Export information <span aria-hidden="true">↗</span></a></div></section>'
+        return '<section class="ml-section home-markets" id="markets" aria-labelledby="market-heading"><div class="ml-container">\n      <h2 id="market-heading">Markets open for enquiries</h2><ul aria-label="Countries open for supply enquiries">' + countries + '</ul>\n      <a href="/export-markets/">Destination enquiries <span aria-hidden="true">↗</span></a></div></section>'
 
     def product_rows(self, products):
         rows = []

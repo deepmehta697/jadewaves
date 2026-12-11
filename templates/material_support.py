@@ -39,7 +39,7 @@ def render_operations_page(g):
       <section class="ml-section ml-section--chalk"><div class="shell"><div class="ml-section-head"><p class="section-label">Before loading</p><h2>Confirm the shipment basis.</h2></div><dl class="ml-spec-table"><div><dt>Packing</dt><dd>50 kg bags / jumbo bags, aligned to the material</dd></div><div><dt>Port access</dt><dd>Near Mundra Port</dd></div><div><dt>Shipment</dt><dd>FCL cargo planning</dd></div><div><dt>Terms</dt><dd>FOB / CIF / CNF, subject to quotation and order confirmation</dd></div><div><dt>Documents</dt><dd>Aligned to product, destination, and order basis</dd></div></dl></div></section>
       <section class="ml-section ml-brief"><div class="shell">{g['form_block']()}</div></section>
     </main>{g['footer_html']()}'''
-    return g['page_shell']('Operations | Jade Waves Enterprise | Mineral Manufacturing, Packing & Dispatch', 'See how Jade Waves Enterprise handles mineral manufacturing, packing, yard movement, container loading, and dispatch planning from India for bulk buyers.', '/operations/', body, _schema(g, 'Operations', '/operations/'), 'page-operations')
+    return g['page_shell']('Operations | Jade Waves Enterprise | Packing & Export Dispatch', 'See material handling, packing, yard movement, container loading and export dispatch planning from India for Jade Waves Enterprise product supply.', '/operations/', body, _schema(g, 'Operations', '/operations/'), 'page-operations')
 
 
 POLICIES = {

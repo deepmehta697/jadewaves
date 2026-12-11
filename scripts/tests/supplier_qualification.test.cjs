@@ -62,14 +62,14 @@ function harness(options = {}) {
   }};
 }
 
-for(const timing of ["Immediate requirement","Within the next 3 months","Within the next 6 months","Exploring alternative suppliers","No immediate requirement"]){
+for(const timing of ["Immediate requirement","Within the next 3 months","Within the next 6 months","Exploring new suppliers","No immediate requirement"]){
   test(`qualification retains sourcing timeframe: ${timing}`,()=>{
     const value=qualification.composeNotes("Required grade",timing);
-    assert.match(value,/Inquiry purpose: Supplier qualification/);assert.ok(value.includes(timing));assert.ok(value.includes("Required grade"));
+    assert.match(value,/Inquiry purpose: Evaluate Jade Waves as your supplier/);assert.ok(value.includes(timing));assert.ok(value.includes("Required grade"));
   });
 }
 test("optional details can be empty; arbitrary timing is excluded and payload remains bounded",()=>{
-  assert.match(qualification.composeNotes("","untrusted value"),/Sourcing timeline: Not specified/);
+  assert.match(qualification.composeNotes("","untrusted value"),/Purchasing timeline: Not specified/);
   assert.match(qualification.composeNotes("",""),/Technical requirements: Not provided/);
   assert.ok(qualification.composeNotes("x".repeat(10000),"No immediate requirement").length<4000);
 });
@@ -77,7 +77,7 @@ test("capture-phase mapping reaches the existing handler with country, purpose a
   const h=harness();await h.submit();assert.equal(h.calls.length,1);
   const p=h.calls[0].payload;
   assert.equal(p.destination,"Kenya");assert.equal(p.company,"Private Company");
-  assert.equal(p.request_type,"General Inquiry");assert.match(p.notes,/Supplier qualification/);
+  assert.equal(p.request_type,"General Inquiry");assert.match(p.notes,/Evaluate Jade Waves as your supplier/);
   assert.match(p.notes,/No immediate requirement/);assert.match(p.notes,/Private technical specification/);
   assert.equal(h.resets,1);assert.equal(h.note.dataset.state,"success");
   assert.equal(h.events[0][1],"generate_lead");assert.equal(h.events[0][2].product,"HDPE Pipes");
@@ -127,7 +127,7 @@ test("actual endpoint forwards qualification details to the configured business 
     }});
     await h.submit();assert.equal(h.note.dataset.state,"success");assert.equal(forwarded.length,1);
     const email=forwarded[0];assert.equal(email.destinationEmail,"deep@jadewavesenterprise.com");
-    assert.equal(email.destination,"Kenya");assert.match(email.requirement,/Supplier qualification/);
+    assert.equal(email.destination,"Kenya");assert.match(email.requirement,/Evaluate Jade Waves as your supplier/);
     assert.match(email.requirement,/No immediate requirement/);assert.equal(email.product,"HDPE Pipes");
   }finally{global.fetch=originalFetch;}
 });

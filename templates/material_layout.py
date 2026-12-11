@@ -14,7 +14,7 @@ def render_nav(g) -> str:
     company = escape(_get(g, "CONTACT")["company"])
     links = """
         <a href="/products/">Products</a>
-        <a href="/#process">Export process</a>
+        <a href="/#process">Working with us</a>
         <a href="/hear-from-ceo/">Our company</a>
         <a href="/#contact">Contact</a>
         <a href="/downloads/">Downloads</a>
@@ -25,7 +25,7 @@ def render_nav(g) -> str:
           <div class="site-header__inner shell">
             <a class="brand-mark" href="/" aria-label="{company} home">
               <img src="/assets/jade-waves-logo-transparent.png" alt="" width="612" height="408" />
-              <span class="brand-lockup"><strong>Jade Waves</strong><em>Quality Products.<br />Lasting Partnerships.</em></span>
+              <span class="brand-lockup"><strong>Jade Waves Enterprise</strong><em>Before you need us, know us.</em></span>
             </a>
             <nav class="desktop-nav" aria-label="Primary">{links}</nav>
             <div class="header-actions">
@@ -35,11 +35,11 @@ def render_nav(g) -> str:
           </div>
           <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title" tabindex="-1" data-mobile-menu hidden>
             <div class="mobile-menu__top">
-              <p id="mobile-menu-title">Jade Waves</p>
+              <p id="mobile-menu-title">Jade Waves Enterprise</p>
               <button class="mobile-menu__close" type="button" data-menu-close aria-label="Close navigation">Close <span aria-hidden="true">×</span></button>
             </div>
             <nav class="mobile-menu__links" aria-label="Mobile primary">{links}<a href="/#contact" data-set-request="TDS">Request a specification →</a></nav>
-            <p class="mobile-menu__note">Materials and piping from India.<br />Specification to shipment.</p>
+            <p class="mobile-menu__note">Before you need us, know us.</p>
           </div>
           <noscript><nav class="mobile-menu__fallback shell" aria-label="Primary">{links}</nav></noscript>
         </header>
@@ -53,7 +53,8 @@ def render_footer(g) -> str:
           <div class="shell site-footer__inner">
             <div class="site-footer__lead">
               <p class="footer-label">{escape(contact['company'])}</p>
-              <p class="footer-copy">Materials and piping from India.<br />Specification to shipment.</p>
+              <p class="footer-copy">Before you need us, know us.</p>
+              <p class="footer-description">Industrial Materials &amp; Piping Products</p>
               <p class="footer-address">{escape(contact['address'])}</p>
             </div>
             <div class="footer-grid">
@@ -66,10 +67,10 @@ def render_footer(g) -> str:
               <nav aria-label="Footer">
                 <p class="footer-heading">Explore</p>
                 <a href="/products/">Product ranges</a>
-                <a href="/#process">Export process</a>
+                <a href="/#process">Working with us</a>
                 <a href="/export-markets/">Export markets</a>
                 <a href="/operations/">Operations</a>
-                <a href="/hear-from-ceo/">Hear from our CEO</a>
+                <a href="/hear-from-ceo/">A note from Deep Mehta</a>
                 <a href="/blog/">Buyer notes</a>
               </nav>
             </div>
@@ -113,8 +114,8 @@ def render_form(g, product_name: str = "") -> str:
             <h2>Start with your<br />material requirement.</h2>
             <p>Share your application and destination. We’ll align the grade, documents and packing before dispatch.</p>
             <div class="contact-person">
-              <p><strong>Deep Mehta</strong><br />CEO, Jade Waves Enterprise</p>
-              <a class="text-link" href="/hear-from-ceo/">A note from our CEO ↗</a>
+              <p><strong>Deep Mehta</strong><br />Managing Partner, Jade Waves Enterprise</p>
+              <a class="text-link" href="/hear-from-ceo/">A note from Deep Mehta ↗</a>
             </div>
             <div class="contact-details">
               <a href="mailto:{escape(contact['sales_email'])}">{escape(contact['sales_email'])}</a>

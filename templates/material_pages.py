@@ -211,7 +211,7 @@ def render_homepage(g):
     ]
     content = _photo_hero(g, "Industrial minerals from India.", "Chemistry, packing, and export handling aligned before your cargo moves.", "/assets/optimized/quarry-quartz.jpg", "Quartz quarry · India", "Jade Waves Enterprise / Industrial Mineral Export")
     content += f'''<section class="ml-section ml-section--ledger" id="about"><div class="ml-container">
-      {_heading(g, "The supply brief", "Material clarity. Export discipline.", "Industrial mineral supply from India, with the buying details settled early.", "Company profile", "/industrial-minerals-exporter-india/")}
+      {_heading(g, "The supply brief", "Product and export information.", "Industrial mineral supply from India, with the buying details settled early.", "Company profile", "/industrial-minerals-exporter-india/")}
       {_ledger(g, proof)}
     </div></section>
     <section class="ml-section ml-section--families"><div class="ml-container">
@@ -224,7 +224,7 @@ def render_homepage(g):
     </div></section>'''
     content += _process(g, show_photo=False) + _dispatch_footage(g)
     content += f'''<section class="ml-section ml-section--markets" id="countries-served"><div class="ml-container ml-market-note" data-reveal>
-      <div><p class="ml-eyebrow">Export markets</p><h2>From India to your discharge port.</h2></div>
+      <div><p class="ml-eyebrow">Markets open for enquiries</p><h2>Plan supply to your discharge port.</h2></div>
       <div><p>Gulf · Southeast Asia · Mauritius · Maldives</p><a class="ml-text-link" href="/export-markets/">Read the destination brief <span aria-hidden="true">↗</span></a></div>
     </div></section>'''
     content += _brief(g)
@@ -349,7 +349,7 @@ def render_product_page(g, product):
     content += _brief(g, product["name"])
     path = f'/products/{product["slug"]}/'
     schema = [
-        {"@context": "https://schema.org", "@type": "Product", "name": product["name"], "description": product["meta_description"], "category": product.get("category", "Industrial Mineral"), "brand": {"@type": "Brand", "name": g["CONTACT"]["company"]}, "manufacturer": {"@type": "Organization", "name": g["CONTACT"]["company"]}, "url": g["BASE_URL"] + path, "image": g["BASE_URL"] + image},
+        {"@context": "https://schema.org", "@type": "Product", "name": product["name"], "description": product["meta_description"], "category": product.get("category", "Industrial Mineral"), "brand": {"@type": "Brand", "name": g["CONTACT"]["company"]}, "url": g["BASE_URL"] + path, "image": g["BASE_URL"] + image},
         _breadcrumbs(g, [("Products", "/products/"), (product["name"], path)]),
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_schema},
     ]
@@ -366,7 +366,7 @@ def render_product_page(g, product):
 
 
 def render_export_markets_page(g):
-    content = _editorial_hero(g, "Export markets", "A clear brief, for every destination.", "Industrial mineral supply from India for buyers across the Gulf, Southeast Asia, Mauritius, and Maldives.", "/assets/container-loading-wide.jpeg", "Bagged minerals · Container loading")
+    content = _editorial_hero(g, "Markets open for enquiries", "Discuss your destination.", "Supply enquiries are welcome from buyers across the Gulf, Southeast Asia, Mauritius and Maldives. Confirm product availability, destination requirements and shipment terms with our team.", "/assets/container-loading-wide.jpeg", "Bagged minerals · Container loading")
     regions = [
         ("Gulf", "UAE · Saudi Arabia · Oman · Qatar · Bahrain", "Confirm specification, packing, shipment basis, and the destination port before cargo planning.", ["Application and chemistry limits", "Bag size and unloading requirements", "Commercial terms and dispatch timing"]),
         ("Southeast Asia", "Vietnam · Thailand · Philippines · Malaysia · Singapore", "Start with the end use, then narrow the chemistry and sizing for your glass, ceramic, or industrial process.", ["Required grain or mesh range", "Sample and technical review", "Trial and repeat order volume"]),
@@ -376,16 +376,16 @@ def render_export_markets_page(g):
     for index, (region, countries, copy, checks) in enumerate(regions, start=1):
         content += f'<article class="ml-region" data-reveal><span class="ml-ledger-number">{index:02d}</span><div><h3>{escape(region)}</h3><p class="ml-region-countries">{escape(countries)}</p></div><div><p>{escape(copy)}</p><ul>{"".join(f"<li>{escape(item)}</li>" for item in checks)}</ul></div></article>'
     content += '</div></div></section>' + _process(g) + _brief(g)
-    description = "Industrial mineral supply from India for buyers across the Gulf, Southeast Asia, Mauritius, and Maldives."
-    schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Export Markets", "description": description, "url": g["BASE_URL"] + "/export-markets/"}, _breadcrumbs(g, [("Export Markets", "/export-markets/")])]
-    return _shell(g, "Industrial Mineral Export Markets | Jade Waves Enterprise", description, "/export-markets/", content, schema, "page-export-markets")
+    description = "Discuss industrial mineral supply enquiries for Gulf, Southeast Asian and Indian Ocean markets. Confirm product availability, packing and destination requirements."
+    schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Markets Open for Enquiries", "description": description, "url": g["BASE_URL"] + "/export-markets/"}, _breadcrumbs(g, [("Markets Open for Enquiries", "/export-markets/")])]
+    return _shell(g, "Export Market Enquiries | Jade Waves Enterprise", description, "/export-markets/", content, schema, "page-export-markets")
 
 
 def render_exporter_profile_page(g):
-    content = _editorial_hero(g, "Company profile / India", "Jade Waves Enterprise.", "Industrial mineral supply, with specification, packing, and export execution considered together.", "/assets/optimized/factory-view.jpg", "Mineral processing facility · India")
+    content = _editorial_hero(g, "Company profile / India", "Jade Waves Enterprise.", "Industrial supply and export from India, with product specifications, packing and shipment planning considered together.", "/assets/optimized/factory-view.jpg", "Mineral processing facility · India")
     rows = [
         ("Company base", "Ahmedabad, Gujarat, India."),
-        ("Core supply", "Silica sand, quartz sand, and feldspar, with clays, fillers, and industrial media in the portfolio."),
+        ("Product portfolio", "Industrial minerals, decorative and surface materials, and HDPE pipes and fittings."),
         ("Technical review", "Application, chemistry, grain or mesh size, sample COA, and TDS."),
         ("Export handling", "Packing, documents, and FCL dispatch planning near Mundra Port."),
     ]
@@ -394,7 +394,7 @@ def render_exporter_profile_page(g):
       {_ledger(g, rows)}
     </div></section>
     <section class="ml-section"><div class="ml-container ml-editorial-layout">
-      <div class="ml-reading" data-reveal><p class="ml-eyebrow">How we work</p><h2>Settle the material decision early.</h2><p>We start with the end use and the parameters that matter to your production line. Chemistry alone is only part of the requirement: form, sizing, packing, and destination affect the supply plan too.</p><p>Technical references and sample discussions are linked to the proposed grade. Packing, shipment basis, and paperwork are agreed before loading becomes time-sensitive.</p><a class="ml-text-link" href="/hear-from-ceo/">A note from Deep Mehta <span aria-hidden="true">↗</span></a></div>
+      <div class="ml-reading" data-reveal><p class="ml-eyebrow">How we work</p><h2>Settle the material decision early.</h2><p>We start with the end use and the parameters that matter to your production line. Chemistry alone is only part of the requirement: form, sizing, packing, and destination affect the supply plan too.</p><p>We assess your requirements against the grades we supply. You can review available technical references and discuss representative samples with us before placing an order. Packing, shipment basis and paperwork are agreed before loading.</p><a class="ml-text-link" href="/hear-from-ceo/">A note from Deep Mehta <span aria-hidden="true">↗</span></a></div>
       <figure class="ml-editorial-media" data-reveal><img src="/assets/optimized/manual-sorting.jpg" alt="Sorting quartz material before processing" loading="lazy" /><figcaption>Material sorting / Grade preparation</figcaption></figure>
     </div></section>'''
     content += _process(g) + _brief(g)
@@ -404,10 +404,10 @@ def render_exporter_profile_page(g):
 
 
 def render_ceo_page(g):
-    content = _editorial_hero(g, "Hear from our CEO", "A note for buyers.", "Agree the specification first, review the technical references early, and keep the export plan visible until cargo moves.", "/assets/deep-mehta-ceo.jpg", "Deep Mehta · CEO, Jade Waves Enterprise", secondary="Connect on LinkedIn", secondary_href=g["CEO_LINKEDIN_URL"])
+    content = _editorial_hero(g, "A note from Deep Mehta", "A note for buyers.", "Agree the specification first, review the technical references early, and keep the export plan visible until cargo moves.", "/assets/deep-mehta-ceo.jpg", "Deep Mehta · Managing Partner, Jade Waves Enterprise", secondary="Connect on LinkedIn", secondary_href=g["CEO_LINKEDIN_URL"])
     content += f'''<section class="ml-section"><div class="ml-container ml-ceo-note">
       <p class="ml-eyebrow" data-reveal>From Deep Mehta</p>
-      <div class="ml-reading" data-reveal><blockquote>“Clarity before commitment. Discipline in execution. Communication that stays direct from inquiry to dispatch.”</blockquote><p>We do not treat export supply as only cargo movement. Our responsibility is to make sure your team receives material aligned to your end use, with the right packing, document discipline, and commercial clarity.</p><p>We manufacture and export silica sand, quartz sand, and feldspar from India for buyers who value repeat-order reliability.</p><p>You will have a directly reachable team member during inquiry, sampling, documentation, and dispatch.</p><p class="ml-signature"><strong>Deep Mehta</strong><span>CEO, Jade Waves Enterprise</span></p></div>
+      <div class="ml-reading" data-reveal><blockquote>“Clarity before commitment. Discipline in execution. Communication that stays direct from inquiry to dispatch.”</blockquote><p>We do not treat export supply as only cargo movement. Our responsibility is to make sure your team receives material aligned to your end use, with the right packing, document discipline, and commercial clarity.</p><p>We supply and export industrial minerals, decorative materials and piping products from India. Whether you have an immediate requirement or are planning future purchases, we welcome the opportunity to earn your business.</p><p>Evaluate our products and technical compatibility, and get to know the team you will work with through enquiry, sampling, documentation and dispatch.</p><p class="ml-signature"><strong>Deep Mehta</strong><span>Managing Partner, Jade Waves Enterprise</span></p></div>
     </div></section>'''
     rows = [
         ("Requirement clarity", "End use, chemistry, grain size, and packing basis aligned before the quote."),
@@ -418,11 +418,11 @@ def render_ceo_page(g):
     ]
     content += f'<section class="ml-section"><div class="ml-container">{_heading(g, "Working commitments", "What your team can expect.")}{_ledger(g, rows)}</div></section>' + _brief(g)
     schema = [
-        {"@context": "https://schema.org", "@type": "AboutPage", "name": "Hear from our CEO", "description": "CEO message on manufacturer-led mineral supply, technical clarity, and dependable export execution for global buyers.", "url": g["BASE_URL"] + "/hear-from-ceo/"},
-        {"@context": "https://schema.org", "@type": "Person", "name": "Deep Mehta", "jobTitle": "CEO", "worksFor": {"@type": "Organization", "name": g["CONTACT"]["company"]}, "url": g["CEO_LINKEDIN_URL"], "image": g["BASE_URL"] + "/assets/deep-mehta-ceo.jpg"},
-        _breadcrumbs(g, [("Hear from our CEO", "/hear-from-ceo/")]),
+        {"@context": "https://schema.org", "@type": "AboutPage", "name": "A note from Deep Mehta", "description": "A message from Deep Mehta on industrial product supply, technical evaluation and dependable export execution for international buyers.", "url": g["BASE_URL"] + "/hear-from-ceo/"},
+        {"@context": "https://schema.org", "@type": "Person", "name": "Deep Mehta", "jobTitle": "Managing Partner", "worksFor": {"@type": "Organization", "name": g["CONTACT"]["company"]}, "url": g["CEO_LINKEDIN_URL"], "image": g["BASE_URL"] + "/assets/deep-mehta-ceo.jpg"},
+        _breadcrumbs(g, [("A note from Deep Mehta", "/hear-from-ceo/")]),
     ]
-    return _shell(g, "A Note for Buyers | Jade Waves Enterprise", "CEO message from Jade Waves Enterprise on how we align technical fit, packing, and export execution for global mineral buyers.", "/hear-from-ceo/", content, schema, "page-ceo")
+    return _shell(g, "A Note for Buyers | Jade Waves Enterprise", "Deep Mehta, Managing Partner of Jade Waves Enterprise, on industrial product supply, product evaluation and dependable export relationships from India.", "/hear-from-ceo/", content, schema, "page-ceo")
 
 
 def _current_posts(g):
