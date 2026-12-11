@@ -19,6 +19,7 @@ SITE_DIRS = [
     "export-markets",
     "hear-from-ceo",
     "industrial-minerals-exporter-india",
+    "meet-deep",
     "operations",
     "privacy-policy",
     "products",

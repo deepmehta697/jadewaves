@@ -2006,7 +2006,7 @@ def render_sitemap() -> str:
     # Publish only routes assembled into the production artifact. Workspace
     # previews and other applications must not leak into the public sitemap.
     urls = ['/', '/products/', '/downloads/', product_ranges.HDPE_PATH, '/blog/', '/operations/', '/export-markets/',
-            '/hear-from-ceo/', '/industrial-minerals-exporter-india/']
+            '/hear-from-ceo/', '/industrial-minerals-exporter-india/', '/meet-deep/']
     urls += [f'/products/{product["slug"]}/' for product in CATALOGUE_PRODUCTS]
     urls += list(product_ranges.HDPE_PAGES)
     urls += [f'/blog/{post["slug"]}/' for post in BLOGS]
@@ -2249,6 +2249,7 @@ def main() -> None:
     for blog_post in BLOGS:
       write(ROOT / "blog" / blog_post["slug"] / "index.html", render_blog_post_page(blog_post))
     write(ROOT / "hear-from-ceo" / "index.html", render_ceo_page())
+    write(ROOT / "meet-deep" / "index.html", material_pages.render_meet_deep_page(globals()))
     write(ROOT / "export-markets" / "index.html", render_export_markets_page())
     write(ROOT / "industrial-minerals-exporter-india" / "index.html", render_exporter_profile_page())
     write(ROOT / "operations" / "index.html", material_support.render_operations_page(globals()))

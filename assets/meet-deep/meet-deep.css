@@ -1,0 +1,35 @@
+.meet-deep { background: var(--ml-limestone); }
+
+.meet-deep__layout {
+  display: grid;
+  grid-template: "copy video" auto "actions video" auto / minmax(0, 1fr) minmax(270px, 350px);
+  column-gap: clamp(2rem, 8vw, 7rem);
+  align-items: start;
+  align-content: center;
+}
+
+.meet-deep__copy { grid-area: copy; align-self: end; }
+.meet-deep__copy .ml-eyebrow { margin-bottom: .9rem; }
+.meet-deep__copy h1 { font-size: clamp(3.6rem, 6.1vw, 6.8rem); }
+.meet-deep__role { font-size: .92rem; font-weight: 600; margin-top: 1rem; }
+.meet-deep__intro { color: var(--ml-slate); margin-top: 1.4rem; max-width: 41ch; }
+.meet-deep__media { grid-area: video; margin: 0; width: 100%; }
+.meet-deep__media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: var(--ml-iron);
+  object-fit: contain;
+}
+.meet-deep__media figcaption { margin-top: .7rem; color: var(--ml-slate); font-size: .8rem; }
+.meet-deep__actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.65rem; }
+.meet-deep__download { flex-basis: 100%; color: var(--ml-jade); margin-top: .25rem; font-size: .82rem; text-underline-offset: .2em; }
+
+@media (max-width: 720px) {
+  .page-meet-deep .whatsapp-contact { display: none; }
+  .meet-deep__layout { grid-template: "copy" "video" "actions" / minmax(0, 1fr); row-gap: 1.65rem; }
+  .meet-deep__media { max-width: 350px; }
+  .meet-deep__copy h1 { font-size: clamp(3.15rem, 12vw, 4.8rem); }
+  .meet-deep__actions { margin-top: 0; }
+}

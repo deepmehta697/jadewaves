@@ -425,6 +425,52 @@ def render_ceo_page(g):
     return _shell(g, "A Note for Buyers | Jade Waves Enterprise", "Deep Mehta, Managing Partner of Jade Waves Enterprise, on industrial product supply, product evaluation and dependable export relationships from India.", "/hear-from-ceo/", content, schema, "page-ceo")
 
 
+def render_meet_deep_page(g):
+    description = (
+        "Meet Deep Mehta, Managing Partner of Jade Waves Enterprise, in a short "
+        "introduction to the company and how we work with buyers."
+    )
+    content = '''
+      <section class="meet-deep ml-section" aria-labelledby="meet-heading">
+        <div class="ml-container meet-deep__layout">
+          <div class="meet-deep__copy">
+            <p class="ml-eyebrow">A personal introduction</p>
+            <h1 id="meet-heading">Meet Deep Mehta.</h1>
+            <p class="meet-deep__role">Managing Partner, Jade Waves Enterprise</p>
+            <p class="meet-deep__intro">I’m Deep Mehta. In this short video, I introduce Jade Waves Enterprise and explain why I like to get to know buyers before they have a purchase to make. We supply industrial minerals, decorative materials and piping products from India.</p>
+          </div>
+          <figure class="meet-deep__media">
+            <video controls playsinline preload="metadata" width="810" height="1440"
+                   poster="/assets/meet-deep/deep-mehta-poster.jpg"
+                   aria-label="A personal introduction from Deep Mehta">
+              <source src="/assets/meet-deep/deep-mehta-introduction.mp4" type="video/mp4">
+              <track kind="captions" label="English" srclang="en" src="/assets/meet-deep/deep-mehta-en.vtt">
+              <a href="/assets/meet-deep/deep-mehta-introduction.mp4">Open the introduction video</a>
+            </video>
+            <figcaption>1 min 16 sec <span aria-hidden="true">·</span> English captions</figcaption>
+          </figure>
+          <div class="meet-deep__actions">
+            <a class="button button--dark" href="/products/">Explore our products</a>
+            <a class="button button--ghost" href="/#contact">Contact Jade Waves</a>
+            <a class="meet-deep__download" href="/assets/meet-deep/deep-mehta-introduction.mp4">Open the MP4 directly</a>
+          </div>
+        </div>
+      </section>
+    '''
+    schema = [
+        {"@context": "https://schema.org", "@type": "WebPage", "name": "Meet Deep Mehta",
+         "description": description, "url": g["BASE_URL"] + "/meet-deep/"},
+        _breadcrumbs(g, [("Meet Deep Mehta", "/meet-deep/")]),
+    ]
+    page = _shell(g, "Meet Deep Mehta | Jade Waves Enterprise", description,
+                  "/meet-deep/", content, schema, "page-meet-deep")
+    share_image = f'{g["BASE_URL"]}/assets/meet-deep/deep-mehta-email-thumbnail.jpg'
+    default_image = f'{g["BASE_URL"]}/assets/jade-waves-logo-transparent.png'
+    return (page.replace(f'content="{default_image}"', f'content="{share_image}"')
+            .replace('name="twitter:card" content="summary"', 'name="twitter:card" content="summary_large_image"')
+            .replace('</head>', '<link rel="stylesheet" href="assets/meet-deep/meet-deep.css" />\n</head>', 1))
+
+
 def _current_posts(g):
     return [post for post in g["BLOGS"] if post["slug"] in g.get("CURRENT_BLOG_SLUGS", {post["slug"] for post in g["BLOGS"]})]
 
