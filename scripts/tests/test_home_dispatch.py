@@ -10,10 +10,12 @@ from test_bentonite_media import Tags, boxes
 
 
 class HomeDispatchTests(unittest.TestCase):
-    def test_supply_route_retains_four_steps_without_the_plant_image(self):
+    def test_supplier_evaluation_retains_four_steps_without_the_plant_image(self):
         html = site.render_homepage()
         process = html.split('id="process"', 1)[1].split('</section>', 1)[0]
-        self.assertEqual(process.count('class="ml-process-step"'), 4)
+        self.assertEqual(process.count('<li data-reveal>'), 4)
+        for step in ('Understand', 'Match', 'Evaluate', 'Qualify'):
+            self.assertIn('<h3>'+step+'</h3>', process)
         self.assertNotIn('<img ', process)
         self.assertNotIn('packing-area', html)
 
@@ -25,7 +27,8 @@ class HomeDispatchTests(unittest.TestCase):
         self.assertIn('>Packing &amp; dispatch</p>', html)
         self.assertIn('href="operations/"', html)
         self.assertLess(html.index('id="dispatch-footage"'), html.index('id="markets"'))
-        self.assertLess(html.index('id="markets"'), html.index('id="process"'))
+        self.assertLess(html.index('id="product-ranges"'), html.index('id="process"'))
+        self.assertLess(html.index('id="process"'), html.index('id="dispatch-footage"'))
 
     def test_one_muted_on_demand_dispatch_video_with_correct_source_and_poster(self):
         html = site.render_homepage()

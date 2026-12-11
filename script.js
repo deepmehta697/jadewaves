@@ -13,6 +13,8 @@
     "Talc", "Feldspar", "Salt", "Fly Ash", "Copper Slag", "Rubber Granules",
     "Pebbles", "Colour-Coated Silica Sand", "Glass Chips", "Grout Sand",
     "Marble Chips",
+    "HDPE Pipes & Fittings", "HDPE Pipes", "HDPE Butt-Fusion Fittings",
+    "HDPE Electrofusion Fittings", "Steel products",
   ]);
   const pendingRequestKey = "jade-waves-inquiry-request";
   let backgroundState = [];

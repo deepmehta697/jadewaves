@@ -72,8 +72,8 @@ class DecorativeGrowthTests(unittest.TestCase):
         home = site.render_homepage()
         self.assertIn('mailto:'+site.CONTACT['sales_email'], home)
         self.assertIn('data-whatsapp-contact', home)
-        self.assertNotIn('data-inquiry-form', home)
-        self.assertNotIn('google.com/recaptcha/api.js', home)
+        self.assertIn('data-inquiry-form', home)
+        self.assertIn('google.com/recaptcha/api.js', home)
         for html in [site.render_product_page(p) for p in site.PRODUCTS]:
             self.assertIn('data-inquiry-form', html)
             self.assertIn('google.com/recaptcha/api.js', html)

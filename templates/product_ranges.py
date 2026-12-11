@@ -219,10 +219,8 @@ class Renderer:
         return self.document('HDPE Pipes & Fittings Supplier from India', HDPE_PATH, content, seo_title='HDPE Pipes & Fittings Supplier India | Jade Waves', description='Source HDPE pipes and butt-fusion, electrofusion, spigot and fabricated fittings from India. Review sizes, catalogue references and other piping materials.')
 
 def render_homepage(g):
-    r=Renderer(g)
-    content=r.hero('Your Requirements.<br>Our Responsibility.','', '/assets/product-ranges/packing-yard.webp','Bags arranged in the packing yard with a loader behind them','Explore the ranges','#product-ranges',modifier='range-home-hero',source_set='/assets/product-ranges/packing-yard-768.webp 768w, /assets/product-ranges/packing-yard.webp 1280w')+r.ranges(introduction=True)
-    content+=r.industries()+r.home_dispatch()+r.market_strip()+r.home_process()+r.buyer_resources()+r.contact()
-    return r.document('Industrial Minerals & HDPE Pipes Supplier India','/',content,seo_title='Industrial Minerals & HDPE Pipes Supplier India | Jade Waves',description='Supplier of industrial minerals, decorative materials and HDPE pipes and fittings from India. Explore product specifications, technical documents and catalogues.')
+    from templates.homepage import render
+    return render(Renderer(g))
 
 def render_products(g):
     return Renderer(g).portfolio(entries())
