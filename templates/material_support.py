@@ -70,7 +70,7 @@ POLICIES = {
                 ('Retention', 'Kept only as needed for enquiry and business records.'),
             ]),
             ('Introduction video analytics.', [
-                ('Playback', 'We use Google Analytics to measure video starts, halfway viewing, and completion on the introduction page.'),
+                ('Playback', 'We use Google Analytics to measure visits, plays, watching milestones and contact or product-link clicks on our introduction pages.'),
                 ('Personalized email links', 'A random link code lets us associate an open or playback milestone with the link we sent. A forwarded link stays associated with the original link.'),
                 ('Contact information', 'Names and email addresses used to label the links are kept in a private recipient list. Google Analytics receives the random code and the event.'),
             ]),

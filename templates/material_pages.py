@@ -6,7 +6,7 @@ inquiry behaviour, and the document shell remain a single source of truth.
 
 from html import escape
 import re
-from templates import rubber_granules, salt_gallery
+from templates import introductions, rubber_granules, salt_gallery
 
 
 def _shell(g, title, description, path, content, schema, page_class):
@@ -394,7 +394,7 @@ def render_exporter_profile_page(g):
       {_ledger(g, rows)}
     </div></section>
     <section class="ml-section"><div class="ml-container ml-editorial-layout">
-      <div class="ml-reading" data-reveal><p class="ml-eyebrow">How we work</p><h2>Settle the material decision early.</h2><p>We start with the end use and the parameters that matter to your production line. Chemistry alone is only part of the requirement: form, sizing, packing, and destination affect the supply plan too.</p><p>We assess your requirements against the grades we supply. You can review available technical references and discuss representative samples with us before placing an order. Packing, shipment basis and paperwork are agreed before loading.</p><a class="ml-text-link" href="/hear-from-ceo/">A note from Deep Mehta <span aria-hidden="true">↗</span></a></div>
+      <div class="ml-reading" data-reveal><p class="ml-eyebrow">How we work</p><h2>Settle the material decision early.</h2><p>We start with the end use and the parameters that matter to your production line. Chemistry alone is only part of the requirement: form, sizing, packing, and destination affect the supply plan too.</p><p>We assess your requirements against the grades we supply. You can review available technical references and discuss representative samples with us before placing an order. Packing, shipment basis and paperwork are agreed before loading.</p><a class="ml-text-link" href="/meet-deep/">Meet Deep Mehta <span aria-hidden="true">↗</span></a></div>
       <figure class="ml-editorial-media" data-reveal><img src="/assets/optimized/manual-sorting.jpg" alt="Sorting quartz material before processing" loading="lazy" /><figcaption>Material sorting / Grade preparation</figcaption></figure>
     </div></section>'''
     content += _process(g) + _brief(g)
@@ -403,74 +403,17 @@ def render_exporter_profile_page(g):
     return _shell(g, "Industrial Minerals Exporter from India | Jade Waves Enterprise", description, "/industrial-minerals-exporter-india/", content, schema, "page-exporter-profile")
 
 
-def render_ceo_page(g):
-    content = _editorial_hero(g, "A note from Deep Mehta", "A note for buyers.", "Agree the specification first, review the technical references early, and keep the export plan visible until cargo moves.", "/assets/deep-mehta-ceo.jpg", "Deep Mehta · Managing Partner, Jade Waves Enterprise", secondary="Connect on LinkedIn", secondary_href=g["CEO_LINKEDIN_URL"])
-    content += f'''<section class="ml-section"><div class="ml-container ml-ceo-note">
-      <p class="ml-eyebrow" data-reveal>From Deep Mehta</p>
-      <div class="ml-reading" data-reveal><blockquote>“Clarity before commitment. Discipline in execution. Communication that stays direct from inquiry to dispatch.”</blockquote><p>We do not treat export supply as only cargo movement. Our responsibility is to make sure your team receives material aligned to your end use, with the right packing, document discipline, and commercial clarity.</p><p>We supply and export industrial minerals, decorative materials and piping products from India. Whether you have an immediate requirement or are planning future purchases, we welcome the opportunity to earn your business.</p><p>Evaluate our products and technical compatibility, and get to know the team you will work with through enquiry, sampling, documentation and dispatch.</p><p class="ml-signature"><strong>Deep Mehta</strong><span>Managing Partner, Jade Waves Enterprise</span></p></div>
-    </div></section>'''
-    rows = [
-        ("Requirement clarity", "End use, chemistry, grain size, and packing basis aligned before the quote."),
-        ("Technical references", "TDS and sample COA shared for evaluation against the discussed grade."),
-        ("Commercial agreement", "Shipment basis, packing plan, and document expectations confirmed early."),
-        ("Dispatch visibility", "Direct loading and shipment updates from planning to cargo movement."),
-        ("Repeat orders", "The agreed grade and operating method carried into the next supply program."),
-    ]
-    content += f'<section class="ml-section"><div class="ml-container">{_heading(g, "Working commitments", "What your team can expect.")}{_ledger(g, rows)}</div></section>' + _brief(g)
-    schema = [
-        {"@context": "https://schema.org", "@type": "AboutPage", "name": "A note from Deep Mehta", "description": "A message from Deep Mehta on industrial product supply, technical evaluation and dependable export execution for international buyers.", "url": g["BASE_URL"] + "/hear-from-ceo/"},
-        {"@context": "https://schema.org", "@type": "Person", "name": "Deep Mehta", "jobTitle": "Managing Partner", "worksFor": {"@type": "Organization", "name": g["CONTACT"]["company"]}, "url": g["CEO_LINKEDIN_URL"], "image": g["BASE_URL"] + "/assets/deep-mehta-ceo.jpg"},
-        _breadcrumbs(g, [("A note from Deep Mehta", "/hear-from-ceo/")]),
-    ]
-    return _shell(g, "A Note for Buyers | Jade Waves Enterprise", "Deep Mehta, Managing Partner of Jade Waves Enterprise, on industrial product supply, product evaluation and dependable export relationships from India.", "/hear-from-ceo/", content, schema, "page-ceo")
+def render_meet_deep_redirect(g):
+    absolute = g["BASE_URL"] + "/meet-deep/"
+    return (g["render_redirect_page"]("hear-from-ceo", "/meet-deep/")
+            .replace(f'0; url={absolute}', '0; url=../meet-deep/')
+            .replace(f'window.location.replace("{absolute}");',
+                     'window.location.replace("../meet-deep/" + location.search + location.hash);')
+            .replace(f'href="{absolute}">', 'href="../meet-deep/">'))
 
 
 def render_meet_deep_page(g):
-    description = (
-        "Meet Deep Mehta, Managing Partner of Jade Waves Enterprise, in a short "
-        "introduction to the company and how we work with buyers."
-    )
-    content = '''
-      <section class="meet-deep ml-section" aria-labelledby="meet-heading">
-        <div class="ml-container meet-deep__layout">
-          <div class="meet-deep__copy">
-            <p class="ml-eyebrow">A personal introduction</p>
-            <h1 id="meet-heading">Meet Deep Mehta.</h1>
-            <p class="meet-deep__role">Managing Partner, Jade Waves Enterprise</p>
-            <p class="meet-deep__intro">I’m Deep Mehta. In this short video, I introduce Jade Waves Enterprise and explain why I like to get to know buyers before they have a purchase to make. We supply industrial minerals, decorative materials and piping products from India.</p>
-          </div>
-          <figure class="meet-deep__media">
-            <video controls playsinline preload="metadata" width="810" height="1440"
-                   poster="/assets/meet-deep/deep-mehta-poster.jpg"
-                   aria-label="A personal introduction from Deep Mehta">
-              <source src="/assets/meet-deep/deep-mehta-introduction.mp4" type="video/mp4">
-              <track kind="captions" label="English" srclang="en" src="/assets/meet-deep/deep-mehta-en.vtt">
-              <a href="/assets/meet-deep/deep-mehta-introduction.mp4">Open the introduction video</a>
-            </video>
-            <figcaption>1 min 16 sec <span aria-hidden="true">·</span> English captions</figcaption>
-          </figure>
-          <div class="meet-deep__actions">
-            <a class="button button--dark" href="/products/">Explore our products</a>
-            <a class="button button--ghost" href="/#contact">Contact Jade Waves</a>
-            <a class="meet-deep__download" href="/assets/meet-deep/deep-mehta-introduction.mp4">Open the MP4 directly</a>
-            <p class="meet-deep__tracking-note">Personalized email links record when a link is opened and how far the video plays. <a href="/privacy-policy/">Learn about this tracking</a>.</p>
-          </div>
-        </div>
-      </section>
-    '''
-    schema = [
-        {"@context": "https://schema.org", "@type": "WebPage", "name": "Meet Deep Mehta",
-         "description": description, "url": g["BASE_URL"] + "/meet-deep/"},
-        _breadcrumbs(g, [("Meet Deep Mehta", "/meet-deep/")]),
-    ]
-    page = _shell(g, "Meet Deep Mehta | Jade Waves Enterprise", description,
-                  "/meet-deep/", content, schema, "page-meet-deep")
-    share_image = f'{g["BASE_URL"]}/assets/meet-deep/deep-mehta-email-thumbnail.jpg'
-    default_image = f'{g["BASE_URL"]}/assets/jade-waves-logo-transparent.png'
-    return (page.replace(f'content="{default_image}"', f'content="{share_image}"')
-            .replace('name="twitter:card" content="summary"', 'name="twitter:card" content="summary_large_image"')
-            .replace('</head>', '<link rel="stylesheet" href="assets/meet-deep/meet-deep.css" />\n'
-                     '<script defer src="assets/meet-deep/tracking.js"></script>\n</head>', 1))
+    return introductions.render_public(g, _shell, _heading, _ledger, _breadcrumbs)
 
 
 def _current_posts(g):

@@ -112,6 +112,11 @@ def build_site() -> None:
     for source in publishable_root_dirs():
         copy_path(source, BUILD_DIR / source.name)
 
+    import generate_site
+    from templates import introductions
+
+    introductions.build_unlisted(vars(generate_site), ROOT, BUILD_DIR)
+
     expected = [BUILD_DIR / name for name in ROOT_FILES]
     expected.extend(BUILD_DIR / path.name for path in publishable_root_dirs())
     expected.extend(sitemap_output_targets())

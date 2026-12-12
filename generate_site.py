@@ -40,11 +40,14 @@ BASE_URL = "https://jadewavesenterprise.com"
 PROJECT_PAGES_REPO = "jadewaves"
 BUILD_VERSION = os.environ.get("SITE_BUILD_VERSION", datetime.utcnow().strftime("%Y%m%d%H%M%S"))
 CEO_LINKEDIN_URL = "https://www.linkedin.com/in/deep-mehta-034230226/"
-GA4_MEASUREMENT_ID = "G-9BRL4JKNN6"
+SITE_PREVIEW = os.environ.get("SITE_PREVIEW") == "1"
+GA4_MEASUREMENT_ID = "" if SITE_PREVIEW else "G-9BRL4JKNN6"
 INQUIRY_ENDPOINT = (
     os.environ.get("INQUIRY_ENDPOINT", "https://jadewaves-crm.pages.dev/api/inquiry").strip()
     or "https://jadewaves-crm.pages.dev/api/inquiry"
 )
+if SITE_PREVIEW:
+    INQUIRY_ENDPOINT = "/__review/inquiry"
 RECAPTCHA_SITE_KEY = os.environ.get(
     "RECAPTCHA_SITE_KEY", "6Lf79G8tAAAAANbgXZMp8-l_abmdtPtagvt3TTsm"
 ).strip()
@@ -1526,7 +1529,7 @@ PAGE_LASTMOD = {
     "/blog/": "2026-10-13",
     "/operations/": "2026-12-07",
     "/export-markets/": "2026-10-13",
-    "/hear-from-ceo/": "2026-10-10",
+    "/meet-deep/": "2026-12-11",
     "/industrial-minerals-exporter-india/": "2026-10-10",
     "/privacy-policy/": "2026-10-10",
     "/terms-disclaimer/": "2026-10-10",
@@ -1687,6 +1690,8 @@ def analytics_snippet() -> str:
 
 
 def recaptcha_script_markup() -> str:
+    if SITE_PREVIEW:
+        return ""
     if not RECAPTCHA_SITE_KEY:
         return ""
     return '<script src="https://www.google.com/recaptcha/api.js" async defer></script>'
@@ -1945,10 +1950,6 @@ def render_exporter_profile_page() -> str:
     return material_pages.render_exporter_profile_page(globals())
 
 
-def render_ceo_page() -> str:
-    return material_pages.render_ceo_page(globals())
-
-
 def render_blog_index_page() -> str:
     return material_pages.render_blog_index_page(globals())
 
@@ -2006,7 +2007,7 @@ def render_sitemap() -> str:
     # Publish only routes assembled into the production artifact. Workspace
     # previews and other applications must not leak into the public sitemap.
     urls = ['/', '/products/', '/downloads/', product_ranges.HDPE_PATH, '/blog/', '/operations/', '/export-markets/',
-            '/hear-from-ceo/', '/industrial-minerals-exporter-india/', '/meet-deep/']
+            '/industrial-minerals-exporter-india/', '/meet-deep/']
     urls += [f'/products/{product["slug"]}/' for product in CATALOGUE_PRODUCTS]
     urls += list(product_ranges.HDPE_PAGES)
     urls += [f'/blog/{post["slug"]}/' for post in BLOGS]
@@ -2102,7 +2103,7 @@ LEGACY_ALIAS_REDIRECTS = [
     ("fly-ash", "Fly ash moved", "/products/fly-ash/"),
     ("foundry-bentonite", "Foundry bentonite moved", "/products/bentonite/"),
     ("hdd-bentonite", "HDD bentonite moved", "/products/bentonite/"),
-    ("hear-from-our-ceo", "CEO page moved", "/hear-from-ceo/"),
+    ("hear-from-our-ceo", "Managing Partner page moved", "/meet-deep/"),
     ("home", "Home moved", "/"),
     ("infrastructure", "Infrastructure moved", "/operations/"),
     ("kaolin--china-clay", "Kaolin moved", "/products/kaolin--china-clay/"),
@@ -2134,7 +2135,7 @@ SECTION_REDIRECTS = {
     "products": "/products/",
     "operations": "/operations/",
     "export-markets": "/export-markets/",
-    "hear-from-ceo": "/hear-from-ceo/",
+    "hear-from-ceo": "/meet-deep/",
     "privacy-policy": "/privacy-policy/",
     "terms-disclaimer": "/terms-disclaimer/",
 }
@@ -2248,7 +2249,7 @@ def main() -> None:
     write(ROOT / "blog" / "index.html", render_blog_index_page())
     for blog_post in BLOGS:
       write(ROOT / "blog" / blog_post["slug"] / "index.html", render_blog_post_page(blog_post))
-    write(ROOT / "hear-from-ceo" / "index.html", render_ceo_page())
+    write(ROOT / "hear-from-ceo" / "index.html", material_pages.render_meet_deep_redirect(globals()))
     write(ROOT / "meet-deep" / "index.html", material_pages.render_meet_deep_page(globals()))
     write(ROOT / "export-markets" / "index.html", render_export_markets_page())
     write(ROOT / "industrial-minerals-exporter-india" / "index.html", render_exporter_profile_page())

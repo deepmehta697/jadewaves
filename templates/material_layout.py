@@ -15,7 +15,7 @@ def render_nav(g) -> str:
     links = """
         <a href="/products/">Products</a>
         <a href="/#process">Working with us</a>
-        <a href="/hear-from-ceo/">Our company</a>
+        <a href="/meet-deep/">Our company</a>
         <a href="/#contact">Contact</a>
         <a href="/downloads/">Downloads</a>
     """
@@ -70,7 +70,7 @@ def render_footer(g) -> str:
                 <a href="/#process">Working with us</a>
                 <a href="/export-markets/">Export markets</a>
                 <a href="/operations/">Operations</a>
-                <a href="/hear-from-ceo/">A note from Deep Mehta</a>
+                <a href="/meet-deep/">Meet Deep Mehta</a>
                 <a href="/blog/">Buyer notes</a>
               </nav>
             </div>
@@ -115,7 +115,7 @@ def render_form(g, product_name: str = "") -> str:
             <p>Share your application and destination. We’ll align the grade, documents and packing before dispatch.</p>
             <div class="contact-person">
               <p><strong>Deep Mehta</strong><br />Managing Partner, Jade Waves Enterprise</p>
-              <a class="text-link" href="/hear-from-ceo/">A note from Deep Mehta ↗</a>
+              <a class="text-link" href="/meet-deep/">Meet Deep Mehta ↗</a>
             </div>
             <div class="contact-details">
               <a href="mailto:{escape(contact['sales_email'])}">{escape(contact['sales_email'])}</a>
