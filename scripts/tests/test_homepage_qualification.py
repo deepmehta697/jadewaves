@@ -23,7 +23,7 @@ class Markup(HTMLParser):
 class HomepageQualificationTests(unittest.TestCase):
     def test_jade_waves_is_the_supplier_being_evaluated(self):
         html = site.render_homepage()
-        self.assertIn('Industrial Minerals and Construction materials', html)
+        self.assertIn('Industrial minerals, decorative materials and piping products from India.', html)
         self.assertIn('Evaluate Our Products', html)
         self.assertIn('Qualify Us as Your Supplier', html)
         self.assertIn('Building Supply Relationships', html)
@@ -33,7 +33,7 @@ class HomepageQualificationTests(unittest.TestCase):
             self.assertNotIn(outdated, html)
 
     def test_shared_identity_and_unverified_market_labels_are_consistent(self):
-        for html in [site.render_homepage(), site.render_ceo_page(), site.render_export_markets_page(), *[site.render_product_page(p) for p in site.CATALOGUE_PRODUCTS]]:
+        for html in [site.render_homepage(), site.material_pages.render_meet_deep_page(vars(site)), site.render_export_markets_page(), *[site.render_product_page(p) for p in site.CATALOGUE_PRODUCTS]]:
             self.assertIn('Before you need us, know us.', html)
             for outdated in ('Quality Products.', 'Lasting Partnerships.', 'Specification to shipment.', 'Materials and piping from India.'):
                 self.assertNotIn(outdated, html)
@@ -44,7 +44,7 @@ class HomepageQualificationTests(unittest.TestCase):
         self.assertIn('Industrial Materials &amp; Piping Products', home)
 
     def test_company_copy_and_product_schema_do_not_invent_manufacturing_ownership(self):
-        note = site.render_ceo_page()
+        note = site.material_pages.render_meet_deep_page(vars(site))
         self.assertIn('Managing Partner', note)
         self.assertNotIn('We manufacture', note)
         self.assertNotIn('manufacturer-led', note)

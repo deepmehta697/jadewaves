@@ -15,8 +15,8 @@ def hero():
       <div class="ml-hero-overlay" aria-hidden="true"></div>
       <div class="ml-container ml-hero-content"><div class="qualification-hero-copy" data-reveal>
         <p class="ml-eyebrow">Industrial supply &amp; export</p>
-        <h1 id="page-heading">The best time to find your next supplier is before you need one.</h1>
-        <p class="qualification-hero-description">Industrial Minerals and Construction materials</p>
+        <h1 id="page-heading">Before you need us,<br><em>know us.</em></h1>
+        <p class="qualification-hero-description">Industrial minerals, decorative materials and piping products from India.</p>
         <div class="qualification-hero-actions">
           <a class="button button--light" href="/products/">Explore Our Products <span aria-hidden="true">↗</span></a>
           <a class="button qualification-secondary" href="#supplier-qualification">Evaluate Our Products <span aria-hidden="true">↓</span></a>
@@ -105,22 +105,14 @@ def qualification_form(site):
     </section>'''
 
 
-def final_cta(site):
-    return f'''<section class="ml-section home-conversation" aria-labelledby="conversation-heading"><div class="ml-container conversation-layout">
-      <div data-reveal><h2 id="conversation-heading">Before you need us,<br>know us.</h2><p>An opportunity to understand your requirements. A relationship built before you need one.</p><a class="button button--dark" href="#supplier-qualification">Let's Start a Conversation <span aria-hidden="true">↗</span></a></div>
-      <div class="conversation-person" data-reveal><strong>Deep Mehta</strong><p>Managing Partner<br>Jade Waves Enterprise</p><a href="tel:{site.CONTACT['phone']}">{site.CONTACT['phone']}</a><a href="mailto:{site.CONTACT['sales_email']}">{site.CONTACT['sales_email']}</a></div>
-    </div></section>'''
-
-
-
 def render(renderer):
     site = renderer.site
     ranges = renderer.ranges(introduction=True).replace('Find your<br>product range.', 'Explore our products.').replace(
         'Work directly with our export desk to align the product, technical references, packing and shipment details.',
         'Explore our product ranges, available grades and technical specifications for your application.')
-    content = (hero() + ranges + supply_relationships() + renderer.industries() + credibility()
-               + renderer.home_dispatch() + renderer.market_strip() + renderer.buyer_resources()
-               + qualification_form(site) + final_cta(site))
+    content = (hero() + ranges + renderer.home_dispatch() + supply_relationships() + renderer.industries() + credibility()
+               + renderer.market_strip() + renderer.buyer_resources()
+               + qualification_form(site))
     html = renderer.document('Industrial Minerals & HDPE Pipes Supplier India', '/', content,
         seo_title='Industrial Minerals & HDPE Pipes Supplier India | Jade Waves',
         description='Supplier of industrial minerals, decorative materials and HDPE pipes and fittings from India. Explore product specifications, technical documents and catalogues.')

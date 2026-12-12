@@ -4,17 +4,18 @@
   min-height: min(700px, calc(100svh - var(--ml-header) - 24px));
 }
 .qualification-hero .ml-hero-media { object-position: center 46%; }
-.qualification-hero .ml-hero-overlay { background: rgba(14, 28, 25, .74); }
+.qualification-hero .ml-hero-overlay { background: linear-gradient(90deg, rgba(14,28,25,.93), rgba(14,28,25,.78) 35%, rgba(14,28,25,.28) 67%, rgba(14,28,25,.08)); }
 .qualification-hero .ml-hero-content { padding-block: clamp(2rem, 4.5vw, 4rem); }
 .qualification-hero-copy { max-width: 59rem; }
 .qualification-hero .ml-eyebrow { font-size: .74rem; letter-spacing: .14em; margin-bottom: 1.4rem; }
 .page-product-ranges .ml-hero.qualification-hero h1 {
-  font-size: clamp(2.6rem, 4.4vw, 4.35rem);
+  font-size: clamp(3.5rem, 6.3vw, 6rem);
   line-height: 1.06;
   max-width: 25ch;
   text-wrap: balance;
 }
-.qualification-hero-description { max-width: 60ch; margin-top: 1.5rem; color: #eceee7; font-size: 1rem; line-height: 1.7; }
+.qualification-hero h1 em { font-weight: inherit; }
+.qualification-hero-description { max-width: 45ch; margin-top: 1.5rem; color: #eceee7; font-size: 1rem; line-height: 1.7; }
 .qualification-hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
 .qualification-hero-actions .button { gap: 1.1rem; }
 .qualification-hero .qualification-secondary { color: var(--ml-chalk); background: transparent; border-color: #c9d0c6; }
@@ -96,8 +97,9 @@ html.js-reveal-ready .supply-relationships-steps li:nth-child(4) { transition-de
 @media (max-width: 640px) {
   .page-product-ranges .qualification-hero,
   .page-product-ranges .qualification-hero .ml-hero-content { min-height: min(580px, calc(100svh - var(--ml-header) - 24px)); }
-  .page-product-ranges .ml-hero.qualification-hero h1 { font-size: clamp(2.2rem, 7.5vw, 3rem); max-width: 24ch; }
+  .page-product-ranges .ml-hero.qualification-hero h1 { font-size: clamp(3rem, 11.4vw, 4.5rem); max-width: 24ch; }
   .qualification-hero .ml-eyebrow { font-size: .62rem; letter-spacing: .1em; margin-bottom: 1.1rem; }
+  .qualification-hero .ml-hero-overlay { background: linear-gradient(0deg, rgba(14,28,25,.90), rgba(14,28,25,.77) 58%, rgba(14,28,25,.24)); }
   .qualification-hero-description { font-size: .91rem; line-height: 1.65; margin-top: 1.2rem; }
   .qualification-hero-actions { margin-top: 1.5rem; gap: .7rem; }
   .qualification-hero-actions .button { font-size: .8rem; padding: .8rem 1rem; }

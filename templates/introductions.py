@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 TAGLINE = "Before you need us, know us."
 PUBLIC_MEDIA = {
     "video": "/assets/meet-deep/deep-mehta-introduction.mp4",
-    "poster": "/assets/meet-deep/deep-mehta-poster.jpg",
+    "poster": "/assets/meet-deep/deep-mehta-poster-close.jpg",
     "subtitles": "/assets/meet-deep/deep-mehta-en.vtt",
     "width": 810, "height": 1440,
 }
@@ -19,7 +19,7 @@ FONTS = "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;6
 
 
 def asset_tags():
-    return ('<link rel="stylesheet" href="assets/meet-deep/meet-deep.css?v=2">\n'
+    return ('<link rel="stylesheet" href="assets/meet-deep/meet-deep.css?v=3">\n'
             '<script defer src="assets/meet-deep/tracking.js?v=2"></script>\n')
 
 

@@ -38,7 +38,10 @@ html.js-reveal-ready .range-home-hero .ml-hero-copy > .ml-actions { transition-d
 .range-download-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1.25rem,2.8vw,2.5rem); margin-top: 1.1rem; }
 .range-download-row a { grid-column: 3; width: fit-content; font-size: .75rem; color: var(--ml-jade); text-underline-offset: .3em; }
 .product-search-section { padding-block: 2.5rem; }
-.product-search-section h2 { font-size: clamp(2rem,3.2vw,3rem); }
+.product-search-section h1 { font-size: clamp(2.8rem, 5vw, 4.6rem); }
+.product-search-section + .range-section { padding-top: clamp(1.4rem, 3vw, 2.75rem); }
+.product-search-section + .range-section .range-block { display: flex; flex-direction: column; }
+.product-search-section + .range-section .range-caption { order: -1; padding: 0 0 .85rem; }
 .product-search-section .product-search-form { margin-bottom: 0; }
 .product-search-results { margin-top: 2rem; }
 .product-search-status { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; color: var(--ml-slate); font-size: .85rem; }

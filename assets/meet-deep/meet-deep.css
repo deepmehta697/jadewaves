@@ -1,3 +1,4 @@
+.page-meet-deep .whatsapp-contact { left: calc(1.25rem + env(safe-area-inset-left, 0px)); right: auto; }
 .meet-deep { background: var(--ml-limestone); padding-block: clamp(2.25rem, 5vw, 4.5rem); }
 .meet-deep__layout {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 318px);
