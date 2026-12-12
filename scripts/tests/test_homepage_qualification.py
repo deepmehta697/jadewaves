@@ -21,6 +21,28 @@ class Markup(HTMLParser):
 
 
 class HomepageQualificationTests(unittest.TestCase):
+    def test_photography_has_one_eager_frame_and_real_local_responsive_candidates(self):
+        tags = Markup(site.render_homepage()).tags
+        slides = [a for t, a in tags if t == 'picture' and 'data-hero-slide' in a]
+        self.assertEqual(len(slides), 3)
+        self.assertEqual([a['aria-hidden'] for a in slides], ['false', 'true', 'true'])
+        images = [a for t, a in tags if t == 'img' and 'homepage-photography' in a.get('src', a.get('data-src', ''))]
+        self.assertEqual(len(images), 3)
+        self.assertEqual([a.get('fetchpriority') for a in images], ['high', None, None])
+        self.assertIn('src', images[0])
+        self.assertTrue(all('data-src' in a and 'src' not in a for a in images[1:]))
+        for tag, attrs in tags:
+            for key in ('src', 'data-src', 'srcset', 'data-srcset'):
+                value = attrs.get(key, '')
+                if 'homepage-photography' not in value:
+                    continue
+                for candidate in value.split(','):
+                    path = ROOT / candidate.strip().split()[0].lstrip('/')
+                    self.assertTrue(path.is_file(), path)
+                    self.assertLess(path.stat().st_size, 450_000)
+        play = next(a for t, a in tags if t == 'button' and 'data-hero-play' in a)
+        self.assertEqual(play['type'], 'button')
+
     def test_jade_waves_is_the_supplier_being_evaluated(self):
         html = site.render_homepage()
         self.assertIn('Industrial minerals, decorative materials and piping products from India.', html)

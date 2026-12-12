@@ -7,11 +7,30 @@ TIMINGS = ['Immediate requirement','Within the next 3 months','Within the next 6
 
 
 def hero():
+    # Visual: real quarry, preparation and packing photographs, with fixed copy.
+    # Content: retain the approved promise and two existing buyer actions.
+    # Interaction: slow crossfade, explicit pause/navigation; no camera movement.
+    photos = [
+        ('quarry', 'Quarry landscape', 'Terraced quarry with a haul truck and exposed rock layers'),
+        ('material-yard', 'Material preparation yard', 'Rows of pale material laid out in an outdoor preparation yard'),
+        ('bulk-bags', 'Bulk-bag packing', 'White bulk bags stacked in a yard with people and a forklift nearby'),
+    ]
+    slides = []
+    for i, (name, caption, alt) in enumerate(photos):
+        prefix = '/assets/homepage-photography/' + name
+        srcset = f'{prefix}-768.webp 768w, {prefix}-1280.webp 1280w, {prefix}-1920.webp 1920w'
+        mobile = f'{prefix}-mobile-420.webp 420w, {prefix}-mobile-840.webp 840w'
+        source_attribute = 'srcset' if i == 0 else 'data-srcset'
+        image_attribute = 'src' if i == 0 else 'data-src'
+        priority = 'fetchpriority="high"' if i == 0 else ''
+        slides.append(f'''<picture class="hero-photograph{' is-active' if i == 0 else ''}"
+          data-hero-slide data-caption="{caption}" aria-hidden="{'false' if i == 0 else 'true'}">
+          <source media="(max-width: 640px)" {source_attribute}="{mobile}" sizes="100vw" width="840" height="1120">
+          <img {image_attribute}="{prefix}-1280.webp" {source_attribute}="{srcset}" sizes="100vw"
+            width="1920" height="1080" alt="{alt}" decoding="async" {priority}>
+        </picture>''')
     return '''<section class="ml-hero qualification-hero" aria-labelledby="page-heading">
-      <img class="ml-hero-media" src="/assets/product-ranges/packing-yard.webp"
-        srcset="/assets/product-ranges/packing-yard-768.webp 768w, /assets/product-ranges/packing-yard.webp 1280w"
-        sizes="100vw" width="1280" height="720" alt="Packed bags and a loader in the industrial material yard"
-        loading="eager" fetchpriority="high" decoding="async">
+      <div class="hero-photographs" data-home-slideshow role="group" aria-roledescription="carousel" aria-label="Field photographs">''' + ''.join(slides) + '''</div>
       <div class="ml-hero-overlay" aria-hidden="true"></div>
       <div class="ml-container ml-hero-content"><div class="qualification-hero-copy" data-reveal>
         <p class="ml-eyebrow">Industrial supply &amp; export</p>
@@ -22,6 +41,15 @@ def hero():
           <a class="button qualification-secondary" href="#supplier-qualification">Evaluate Our Products <span aria-hidden="true">↓</span></a>
         </div>
       </div></div>
+      <div class="ml-container hero-photography-bar">
+        <p class="hero-photography-caption"><span data-hero-count>01 / 03</span><span data-hero-caption>Quarry landscape</span></p>
+        <div class="hero-photography-controls" data-hero-controls hidden role="group" aria-label="Slideshow controls">
+          <button type="button" data-hero-prev aria-label="Previous photograph"><span aria-hidden="true">←</span></button>
+          <button type="button" data-hero-next aria-label="Next photograph"><span aria-hidden="true">→</span></button>
+          <button type="button" data-hero-play aria-label="Pause slideshow"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path data-hero-play-icon d="M6 4v12M14 4v12" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+        <span class="sr-only" data-hero-status role="status" aria-live="polite" aria-atomic="true"></span>
+      </div>
     </section>'''
 
 
@@ -118,4 +146,5 @@ def render(renderer):
         description='Supplier of industrial minerals, decorative materials and HDPE pipes and fittings from India. Explore product specifications, technical documents and catalogues.')
     return html.replace('</head>',
         f'<link rel="stylesheet" href="assets/homepage-qualification.css?v={site.BUILD_VERSION}">'
-        f'<script defer src="assets/homepage-qualification.js?v={site.BUILD_VERSION}"></script></head>')
+        f'<script defer src="assets/homepage-qualification.js?v={site.BUILD_VERSION}"></script>'
+        f'<script defer src="assets/homepage-slideshow.js?v={site.BUILD_VERSION}"></script></head>')

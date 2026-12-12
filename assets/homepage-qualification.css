@@ -3,9 +3,21 @@
 .page-product-ranges .qualification-hero .ml-hero-content {
   min-height: min(700px, calc(100svh - var(--ml-header) - 24px));
 }
-.qualification-hero .ml-hero-media { object-position: center 46%; }
-.qualification-hero .ml-hero-overlay { background: linear-gradient(90deg, rgba(14,28,25,.93), rgba(14,28,25,.78) 35%, rgba(14,28,25,.28) 67%, rgba(14,28,25,.08)); }
-.qualification-hero .ml-hero-content { padding-block: clamp(2rem, 4.5vw, 4rem); }
+.qualification-hero .ml-hero-overlay { background: rgba(9, 20, 17, .56); }
+.qualification-hero .ml-hero-content { padding-block: clamp(2rem, 4.5vw, 4rem) 6rem; }
+.hero-photographs { position: absolute; inset: 0; z-index: -3; }
+.hero-photograph { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s; }
+.hero-photograph.is-active { opacity: 1; visibility: visible; }
+.hero-photograph img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-photography-bar { position: absolute; inset-inline: 0; bottom: 1.6rem; display: flex; align-items: center; gap: 2rem; }
+.hero-photography-caption { display: flex; align-items: center; gap: 1.2rem; font-size: .72rem; color: #f7f6f1; }
+.hero-photography-caption [data-hero-count] { font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.hero-photography-controls { display: flex; gap: .5rem; }
+.hero-photography-controls[hidden] { display: none; }
+.hero-photography-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #bbc3b9; border-radius: 50%; color: #fff; background: rgba(9,20,17,.25); cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.hero-photography-controls button:hover { background: rgba(9,20,17,.7); border-color: #fff; }
+.hero-photography-controls button span { font-size: 1.1rem; line-height: 1; }
+.hero-photography-bar .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .qualification-hero-copy { max-width: 59rem; }
 .qualification-hero .ml-eyebrow { font-size: .74rem; letter-spacing: .14em; margin-bottom: 1.4rem; }
 .page-product-ranges .ml-hero.qualification-hero h1 {
@@ -99,11 +111,13 @@ html.js-reveal-ready .supply-relationships-steps li:nth-child(4) { transition-de
   .page-product-ranges .qualification-hero .ml-hero-content { min-height: min(580px, calc(100svh - var(--ml-header) - 24px)); }
   .page-product-ranges .ml-hero.qualification-hero h1 { font-size: clamp(3rem, 11.4vw, 4.5rem); max-width: 24ch; }
   .qualification-hero .ml-eyebrow { font-size: .62rem; letter-spacing: .1em; margin-bottom: 1.1rem; }
-  .qualification-hero .ml-hero-overlay { background: linear-gradient(0deg, rgba(14,28,25,.90), rgba(14,28,25,.77) 58%, rgba(14,28,25,.24)); }
   .qualification-hero-description { font-size: .91rem; line-height: 1.65; margin-top: 1.2rem; }
   .qualification-hero-actions { margin-top: 1.5rem; gap: .7rem; }
   .qualification-hero-actions .button { font-size: .8rem; padding: .8rem 1rem; }
-  .qualification-hero .ml-hero-content { padding-block: 1.75rem; }
+  .qualification-hero .ml-hero-content { padding-block: 1.75rem 8rem; }
+  .hero-photography-bar { bottom: 1.2rem; align-items: start; flex-direction: column; gap: .7rem; }
+  .hero-photography-caption { align-items: start; flex-direction: column; gap: .25rem; font-size: .64rem; }
+  .hero-photography-controls { gap: .35rem; }
   .qualification-hero-actions { flex-direction: column; align-items: start; }
   .supply-relationships-copy h2 { font-size: 2.65rem; max-width: 20ch; }
   .supply-relationships-copy > p:not(.ml-eyebrow) { font-size: .9rem; }
@@ -123,6 +137,7 @@ html.js-reveal-ready .supply-relationships-steps li:nth-child(4) { transition-de
   .qualification-form .g-recaptcha > div { transform: scale(.85); transform-origin: top left; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero-photograph, .hero-photography-controls button { transition: none; }
   .qualification-hero-actions .button span, .supply-relationships-copy .button span, .home-conversation .button span { transition: none; }
   .qualification-hero-actions .button:hover span, .supply-relationships-copy .button:hover span, .home-conversation .button:hover span { transform: none; }
   html.js-reveal-ready .supply-relationships-steps li { transition-delay: 0s; }

@@ -72,7 +72,7 @@ class MediaSEOTests(unittest.TestCase):
         pages = [('/', site.render_homepage())] + [('/products/'+p['slug']+'/', site.render_product_page(p)) for p in site.PRODUCTS]
         for path, html in pages:
             tags = Tags(html).tags
-            sources = {site.BASE_URL+'/'+a['src'].lstrip('/') for t, a in tags if t == 'source'}
+            sources = {site.BASE_URL+'/'+a['src'].lstrip('/') for t, a in tags if t == 'source' and a.get('type', '').startswith('video/')}
             posters = {site.BASE_URL+'/'+a['poster'].lstrip('/') for t, a in tags if t == 'video'}
             for video in [item for item in schemas(html) if item['@type'] == 'VideoObject']:
                 self.assertIn(video['contentUrl'], sources)

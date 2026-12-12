@@ -42,7 +42,7 @@ class HomeDispatchTests(unittest.TestCase):
             self.assertEqual((video['width'], video['height']), dimensions)
             self.assertEqual(video['poster'], poster)
             self.assertTrue((ROOT/poster).is_file())
-        self.assertEqual([a for t, a in tags if t == 'source'],
+        self.assertEqual([a for t, a in tags if t == 'source' and a.get('type', '').startswith('video/')],
                          [{'src': 'assets/jcb.mp4', 'type': 'video/mp4'}])
         self.assertNotIn('product-handling/material-handling', html)
         self.assertNotIn('feldspar-footage', html)
