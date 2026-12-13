@@ -5,6 +5,7 @@ from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
+from reportlab.pdfgen import canvas
 from reportlab.platypus import Image, LongTable, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 
@@ -635,9 +636,99 @@ def reference_table(rows):
     return table
 
 
+def build_quartz_pdf(spec, output_path):
+    pdf = canvas.Canvas(str(output_path), pagesize=PAGE_SIZE, invariant=True)
+    pdf.setTitle(f'{spec["title"]} | Parameter Sheet')
+    pdf.setAuthor("Jade Waves Enterprise")
+    jade = colors.HexColor("#173C35")
+    mint = colors.HexColor("#F1F5EF")
+    paper = colors.HexColor("#FCFAF4")
+    gold = colors.HexColor("#B89558")
+    margin, gap = 44, 30
+    width = (PAGE_WIDTH - 2 * margin - gap) / 2
+
+    def label(value, x, y, size, font="Helvetica", color=INK):
+        pdf.setFillColor(color)
+        pdf.setFont(font, size)
+        pdf.drawString(x, y, value)
+
+    pdf.setFillColor(paper)
+    pdf.rect(0, 0, PAGE_WIDTH, PAGE_HEIGHT, fill=1, stroke=0)
+    pdf.setFillColor(jade)
+    pdf.rect(0, PAGE_HEIGHT - 7, PAGE_WIDTH, 7, fill=1, stroke=0)
+    label("PARAMETER SHEET", margin, PAGE_HEIGHT - 39, 10, "Helvetica-Bold", jade)
+    label(spec["title"], margin - 2, PAGE_HEIGHT - 88, 48, "Times-Roman", jade)
+    pdf.drawImage(str(LOGO), PAGE_WIDTH - margin - 120, PAGE_HEIGHT - 97,
+                  width=120, height=70, preserveAspectRatio=True, mask="auto")
+    pdf.setStrokeColor(gold)
+    pdf.line(margin, PAGE_HEIGHT - 104, PAGE_WIDTH - margin, PAGE_HEIGHT - 104)
+
+    band_width = PAGE_WIDTH - 2 * margin
+    pdf.setFillColor(mint)
+    pdf.rect(margin, PAGE_HEIGHT - 165, band_width, 46, fill=1, stroke=0)
+    for index, (name, value) in enumerate(spec["metrics"]):
+        x = margin + 15 + index * band_width / len(spec["metrics"])
+        if index:
+            pdf.setStrokeColor(BORDER)
+            pdf.line(x - 15, PAGE_HEIGHT - 156, x - 15, PAGE_HEIGHT - 128)
+        label(name.upper(), x, PAGE_HEIGHT - 135, 8, "Helvetica-Bold", jade)
+        metric = para(value, "MetricValue")
+        metric.wrap(band_width / len(spec["metrics"]) - 24, 45)
+        metric.drawOn(pdf, x, PAGE_HEIGHT - 156)
+
+    body_style = ParagraphStyle("QuartzBody", parent=styles["Cell"], fontSize=9.6, leading=12)
+    result_style = ParagraphStyle("QuartzResult", parent=body_style, fontName="Helvetica-Bold")
+    head_style = ParagraphStyle("QuartzHead", parent=body_style, fontName="Helvetica-Bold", textColor=jade)
+
+    def section(title, headers, rows, x, y):
+        label(title, x, y, 17, "Times-Bold", jade)
+        fractions = (0.43, 0.57) if len(rows[0]) == 2 else (0.34, 0.33, 0.33)
+        cells = [[Paragraph(value, body_style if index == 0 else result_style)
+                  for index, value in enumerate(row)] for row in rows]
+        if headers:
+            cells.insert(0, [Paragraph(value, head_style) for value in headers])
+        table = Table(cells, colWidths=[width * fraction for fraction in fractions])
+        commands = [
+            ("BACKGROUND", (0, 0), (-1, -1), colors.white),
+            ("LINEBELOW", (0, 0), (-1, -1), 0.35, BORDER),
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ("TOPPADDING", (0, 0), (-1, -1), 3),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+            ("LINEBELOW", (0, -1), (-1, -1), 0.5, BORDER),
+        ]
+        if headers:
+            commands.append(("BACKGROUND", (0, 0), (-1, 0), mint))
+        table.setStyle(TableStyle(commands))
+        _, height = table.wrap(width, PAGE_HEIGHT)
+        bottom = y - 8 - height
+        if bottom < 43:
+            raise ValueError(f"Section exceeds Quartz page: {title}")
+        table.drawOn(pdf, x, bottom)
+        return bottom - 21
+
+    top = PAGE_HEIGHT - 190
+    left = spec["sections"][0]
+    left_y = section(left["title"], left["headers"], left["rows"], margin, top)
+    if spec["reference"]:
+        section("Supply Reference", None, spec["reference"], margin, left_y)
+    right_y = top
+    for block in spec["sections"][1:]:
+        right_y = section(block["title"], block["headers"], block["rows"],
+                          margin + width + gap, right_y)
+
+    pdf.setStrokeColor(jade)
+    pdf.line(margin, 35, PAGE_WIDTH - margin, 35)
+    label("Jade Waves Enterprise | Technical Reference Sheet", margin, 21, 8)
+    pdf.drawRightString(PAGE_WIDTH - margin, 21, "deep@jadewavesenterprise.com | +91-999-883-5503")
+    pdf.save()
+
+
 def build_pdf(spec):
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     output_path = OUTPUT_DIR / spec["filename"]
+    if spec["filename"].startswith("quartz-"):
+        build_quartz_pdf(spec, output_path)
+        return output_path
     doc = SimpleDocTemplate(
         str(output_path),
         pagesize=PAGE_SIZE,

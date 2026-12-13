@@ -270,9 +270,15 @@ def _specification_rows(g, product):
     return ''.join(f'<tr><th scope="row">{escape(label)}</th><td>{escape(value.strip())}</td></tr>' for label, value in rows)
 
 
+PARAMETER_SHEETS_ONLY = {
+    "silica-sand", "silica-flour", "quartz-sand-for-ceramics", "kaolin--china-clay",
+    "talc", "feldspar", "salt", "fly-ash", "copper-slag",
+}
+
+
 def _documents(g, product):
     links = []
-    tds = g["TDS_BY_SLUG"].get(product["slug"])
+    tds = None if product["slug"] in PARAMETER_SHEETS_ONLY else g["TDS_BY_SLUG"].get(product["slug"])
     if tds:
         links.append(("Technical data sheet", "TDS / PDF", tds))
     coa_names = {"quartz-sand-for-ceramics": "quartz-sand", "kaolin--china-clay": "china-clay"}
@@ -329,7 +335,7 @@ def render_product_page(g, product):
       <aside class="ml-buying-checks" data-reveal><p class="ml-eyebrow">Before ordering</p><h3>Build the technical brief.</h3><ul>{checks}</ul><p>{escape(product["commercial_fit"])}</p></aside>
     </div></section>
     <section class="ml-section ml-section--documents" id="technical-documents"><div class="ml-container ml-document-layout{documents_class}">
-      <div>{_heading(g, "Technical evidence", "Documents for your review.", product.get("parameter_docs_copy", "TDS and sample COA references for the discussed material. Confirm the applicable grade before approval."))}{_documents(g, product)}</div>
+      <div>{_heading(g, "Technical evidence", "Documents for your review.", product.get("parameter_docs_copy", "Confirm the applicable grade before approval." if product["slug"] in PARAMETER_SHEETS_ONLY else "TDS and sample COA references for the discussed material. Confirm the applicable grade before approval."))}{_documents(g, product)}</div>
       {evidence}
     </div></section>'''
     content += _process(g, product, show_photo=False)
