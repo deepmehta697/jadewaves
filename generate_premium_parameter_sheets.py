@@ -636,7 +636,7 @@ def reference_table(rows):
     return table
 
 
-def build_quartz_pdf(spec, output_path):
+def build_parameter_pdf(spec, output_path):
     pdf = canvas.Canvas(str(output_path), pagesize=PAGE_SIZE, invariant=True)
     pdf.setTitle(f'{spec["title"]} | Parameter Sheet')
     pdf.setAuthor("Jade Waves Enterprise")
@@ -656,7 +656,7 @@ def build_quartz_pdf(spec, output_path):
     pdf.rect(0, 0, PAGE_WIDTH, PAGE_HEIGHT, fill=1, stroke=0)
     pdf.setFillColor(jade)
     pdf.rect(0, PAGE_HEIGHT - 7, PAGE_WIDTH, 7, fill=1, stroke=0)
-    label("PARAMETER SHEET", margin, PAGE_HEIGHT - 39, 10, "Helvetica-Bold", jade)
+    label(spec.get("kicker", "PARAMETER SHEET"), margin, PAGE_HEIGHT - 39, 10, "Helvetica-Bold", jade)
     label(spec["title"], margin - 2, PAGE_HEIGHT - 88, 48, "Times-Roman", jade)
     pdf.drawImage(str(LOGO), PAGE_WIDTH - margin - 120, PAGE_HEIGHT - 97,
                   width=120, height=70, preserveAspectRatio=True, mask="auto")
@@ -682,7 +682,9 @@ def build_quartz_pdf(spec, output_path):
 
     def section(title, headers, rows, x, y):
         label(title, x, y, 17, "Times-Bold", jade)
-        fractions = (0.43, 0.57) if len(rows[0]) == 2 else (0.34, 0.33, 0.33)
+        fractions = {2: (0.43, 0.57), 3: (0.40, 0.30, 0.30), 4: (0.43, 0.15, 0.18, 0.24)}[len(rows[0])]
+        if len(rows[0]) == 4 and headers[-1] != "Protocol":
+            fractions = (0.43, 0.19, 0.19, 0.19)
         cells = [[Paragraph(value, body_style if index == 0 else result_style)
                   for index, value in enumerate(row)] for row in rows]
         if headers:
@@ -702,32 +704,50 @@ def build_quartz_pdf(spec, output_path):
         _, height = table.wrap(width, PAGE_HEIGHT)
         bottom = y - 8 - height
         if bottom < 43:
-            raise ValueError(f"Section exceeds Quartz page: {title}")
+            raise ValueError(f"Section exceeds parameter sheet page: {title}")
         table.drawOn(pdf, x, bottom)
         return bottom - 21
 
     top = PAGE_HEIGHT - 190
     left = spec["sections"][0]
     left_y = section(left["title"], left["headers"], left["rows"], margin, top)
-    if spec["reference"]:
+    reference_on_right = left["title"] == "Grade Matrix"
+    if spec["reference"] and not reference_on_right:
         section("Supply Reference", None, spec["reference"], margin, left_y)
     right_y = top
     for block in spec["sections"][1:]:
-        right_y = section(block["title"], block["headers"], block["rows"],
-                          margin + width + gap, right_y)
+        if block["title"] == "Physical Reference":
+            left_y = section(block["title"], block["headers"], block["rows"], margin, left_y)
+        else:
+            right_y = section(block["title"], block["headers"], block["rows"],
+                              margin + width + gap, right_y)
+    if spec["reference"] and reference_on_right:
+        section("Supply Reference", None, spec["reference"], margin + width + gap, right_y)
+    for heading, value in spec.get("details", []):
+        x = margin + width + gap
+        label(heading, x, right_y, 14, "Times-Bold", jade)
+        detail = Paragraph(value.replace("&", "&amp;"), body_style)
+        _, height = detail.wrap(width, PAGE_HEIGHT)
+        detail.drawOn(pdf, x, right_y - 7 - height)
+        right_y -= height + 22
+    if right_y < 40:
+        raise ValueError("Details exceed parameter sheet page")
 
     pdf.setStrokeColor(jade)
     pdf.line(margin, 35, PAGE_WIDTH - margin, 35)
-    label("Jade Waves Enterprise | Technical Reference Sheet", margin, 21, 8)
-    pdf.drawRightString(PAGE_WIDTH - margin, 21, "deep@jadewavesenterprise.com | +91-999-883-5503")
+    label(spec.get("footer", "Jade Waves Enterprise | Technical Reference Sheet"), margin, 21, 8)
+    if spec.get("address"):
+        label(spec["address"], margin, 10, 8)
+    pdf.drawRightString(PAGE_WIDTH - margin, 21,
+                        spec.get("contact", "deep@jadewavesenterprise.com | +91-999-883-5503"))
     pdf.save()
 
 
 def build_pdf(spec):
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     output_path = OUTPUT_DIR / spec["filename"]
-    if spec["filename"].startswith("quartz-"):
-        build_quartz_pdf(spec, output_path)
+    if spec["filename"].startswith(("quartz-", "silica-sand-", "soda-feldspar-", "potash-feldspar-")):
+        build_parameter_pdf(spec, output_path)
         return output_path
     doc = SimpleDocTemplate(
         str(output_path),

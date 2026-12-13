@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from reportlab.lib import colors
-from reportlab.pdfgen import canvas
+from generate_premium_parameter_sheets import build_parameter_pdf
 from reportlab.lib.enums import TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -450,71 +450,37 @@ def write_pdf(path, story):
 
 
 def write_bentonite_tds(path):
-    pdf = canvas.Canvas(str(path), pagesize=A4, invariant=True)
-    pdf.setTitle("Bentonite Powder Technical Data Sheet | Jade Waves Enterprise")
-    pdf.setAuthor("Jade Waves Enterprise")
-    jade, ink, pale = "#164B42", "#202E2A", "#EDF4EF"
-
-    def label(value, x, y, size=10, font="Helvetica", color=ink):
-        pdf.setFont(font, size)
-        pdf.setFillColor(color)
-        pdf.drawString(x, y, value)
-
-    def paragraph(value, y, width=499, x=48):
-        style = ParagraphStyle("BentoniteBody", fontSize=10, leading=14, textColor=ink)
-        block = Paragraph(value, style)
-        _, height = block.wrap(width, 800)
-        block.drawOn(pdf, x, y - height)
-        return y - height
-
-    pdf.setFillColor(jade)
-    pdf.rect(0, 697, A4[0], A4[1] - 697, fill=1, stroke=0)
-    label("JADE WAVES ENTERPRISE", 48, 798, 11, "Helvetica-Bold", "#C2DFCB")
-    label("Bentonite Powder", 46, 747, 38, "Times-Bold", "#FFFFFF")
-    label("TECHNICAL DATA SHEET  /  DRILLING & PILING", 48, 719, 10, "Helvetica-Bold", "#FFFFFF")
-
-    y = paragraph("Bentonite's thixotropic suspension properties and low filtrate loss make it suited to piling and drilling. The slurry penetrates cracks, plugs pores and helps stabilize excavations.", 676)
-    y = paragraph("<b>Applications:</b> Oil and water well drilling, boring, diaphragm walling, bored piling, slurry trench cutoffs, grouting, horizontal drilling and microtunnelling.", y - 8)
-    rows = [
-        ("Moisture (%)", "14 max."),
-        ("pH at 2% bentonite suspension", "9-11"),
-        ("Liquid limit (%)", "450 min."),
-        ("Fineness passing through 200 BSS mesh", "85 min."),
-        ("Slurry density (g/cc)", "1 to 1.20"),
-        ("Gel index (mL)", "60 min."),
-        ("Cake after 24-hour maturation (mm)", "1 to 2"),
-        ("Filtrate loss (mL)", "18 max."),
-        ("Marsh funnel viscosity (seconds)", "50 min."),
-    ]
-    table = Table([("PARAMETER", "SPECIFICATION"), *rows], colWidths=[350, 149], rowHeights=20)
-    table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), jade),
-        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
-        ("FONTNAME", (1, 1), (1, -1), "Helvetica-Bold"),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [pale, colors.white]),
-        ("LEFTPADDING", (0, 0), (-1, -1), 12),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-    ]))
-    _, height = table.wrapOn(pdf, 499, 800)
-    y -= height + 14
-    table.drawOn(pdf, 48, y)
-
-    for heading, copy in [
-        ("Performance", "Retains thixotropic properties during high-temperature deep drilling. Lubrication helps withstand formation pressure and prevent water seepage. High water absorption and low filtrate loss help seal permeable formations and stabilize the borehole."),
-        ("Preparation", "Mix with water using a high-efficiency mixer. Allow 16 hours of aging for best properties. Keep the mud circulating during use."),
-        ("Packaging", "25 kg, 50 kg or 1 metric tonne bags. Custom packing is available on request."),
-        ("Storage & shelf life", "Store in a dry, ventilated space under ambient conditions. Shelf life is up to 24 months."),
-    ]:
-        y = paragraph(f"<b>{heading}</b><br/>{copy}", y - 12)
-    paragraph("<b>Deep Mehta</b> | Managing Partner", y - 13)
-    pdf.setFillColor(pale)
-    pdf.rect(0, 0, A4[0], 78, fill=1, stroke=0)
-    label("Jade Waves Enterprise", 48, 55, 10, "Helvetica-Bold", jade)
-    label("A-11 Florence, Science City Road, Ahmedabad 380060, Gujarat, India", 48, 39, 9)
-    label("+91-999-883-5503  |  info@jadewavesenterprise.com  |  jadewavesenterprise.com", 48, 23, 9)
-    pdf.linkURL("https://jadewavesenterprise.com/products/bentonite/", (350, 19, 547, 34))
-    pdf.save()
+    spec = {
+        "title": "Bentonite Powder",
+        "kicker": "TECHNICAL DATA SHEET  /  DRILLING & PILING",
+        "metrics": [("Moisture", "14% max."), ("pH", "9-11"), ("Liquid limit", "450% min.")],
+        "sections": [
+            {"title": "Bentonite Powder Specifications", "headers": ["Parameter", "Specification"], "rows": [
+                ("Moisture (%)", "14 max."),
+                ("pH at 2% bentonite suspension", "9-11"),
+                ("Liquid limit (%)", "450 min."),
+                ("Fineness passing through 200 BSS mesh", "85 min."),
+                ("Slurry density (g/cc)", "1 to 1.20"),
+                ("Gel index (mL)", "60 min."),
+                ("Cake after 24-hour maturation (mm)", "1 to 2"),
+                ("Filtrate loss (mL)", "18 max."),
+                ("Marsh funnel viscosity (seconds)", "50 min."),
+            ]},
+        ],
+        "reference": [],
+        "details": [
+            ("Overview", "Bentonite's thixotropic suspension properties and low filtrate loss make it suited to piling and drilling. The slurry penetrates cracks, plugs pores and helps stabilize excavations."),
+            ("Applications", "Oil and water well drilling, boring, diaphragm walling, bored piling, slurry trench cutoffs, grouting, horizontal drilling and microtunnelling."),
+            ("Performance", "Retains thixotropic properties during high-temperature deep drilling. Lubrication helps withstand formation pressure and prevent water seepage. High water absorption and low filtrate loss help seal permeable formations and stabilize the borehole."),
+            ("Preparation", "Mix with water using a high-efficiency mixer. Allow 16 hours of aging for best properties. Keep the mud circulating during use."),
+            ("Packaging", "25 kg, 50 kg or 1 metric tonne bags. Custom packing is available on request."),
+            ("Storage & shelf life", "Store in a dry, ventilated space under ambient conditions. Shelf life is up to 24 months."),
+        ],
+        "footer": "Deep Mehta | Managing Partner | Jade Waves Enterprise",
+        "address": "A-11 Florence, Science City Road, Ahmedabad 380060, Gujarat, India",
+        "contact": "+91-999-883-5503 | info@jadewavesenterprise.com | jadewavesenterprise.com",
+    }
+    build_parameter_pdf(spec, path)
 
 
 if __name__ == "__main__":
