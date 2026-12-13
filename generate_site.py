@@ -255,6 +255,8 @@ PRODUCTS = [
     },
     {
         "slug": "bentonite",
+        "show_sample_coa": False,
+        "parameter_docs_copy": "Review the technical data sheet for bentonite powder used in drilling and piling.",
         "name": "Bentonite",
         "family": "Clays & Functional Fillers",
         "anchor": "clays-fillers",

@@ -276,7 +276,7 @@ def _documents(g, product):
     if tds:
         links.append(("Technical data sheet", "TDS / PDF", tds))
     coa_names = {"quartz-sand-for-ceramics": "quartz-sand", "kaolin--china-clay": "china-clay"}
-    if product["slug"] in g["TDS_BY_SLUG"]:
+    if tds and product.get("show_sample_coa", True):
         coa_slug = coa_names.get(product["slug"], product["slug"])
         links.append(("Sample certificate of analysis", "COA / PDF", f"/assets/coas/{coa_slug}-sample-coa.pdf"))
     links.extend((label, "Parameter sheet / PDF", href) for label, href in product.get("parameter_docs", []))
