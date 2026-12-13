@@ -108,18 +108,13 @@ class Renderer:
     def buyer_resources(self):
         questions = [('Can I request a sample?', 'Share the product, grade and application. Sample availability, quantity and delivery arrangements are confirmed for the selected product.', '#contact', 'Ask about a sample'), ('What packing details should I confirm?', 'Confirm the packing format, order quantity, unloading requirements and delivery destination. Mineral product pages list available bag options; packing is agreed for the selected product.', '/products/', 'Check your product'), ('What do you need for a quotation?', 'Send the product, application, specification or size, quantity and destination. For decorative materials, include the colour; for piping, include the material, connection type and required rating where known.', '#contact', 'Prepare your enquiry')]
         faq = ''.join((f'<details class="buyer-faq"><summary>{escape(question)}</summary><p>{escape(answer)} <a href="{escape(href)}">{escape(label)} <span aria-hidden="true">↗</span></a></p></details>' for question, answer, href, label in questions))
-        return '<section class="ml-section home-buyer-resources" id="buyer-resources"><div class="ml-container buyer-resources-layout">\n      <div data-reveal><p class="ml-eyebrow">Buyer resources</p><h2>Buying details.</h2><a class="buyer-download-link" href="/downloads/">Catalogues &amp; technical downloads <span aria-hidden="true">↗</span></a><p class="buyer-download-caption">Product catalogues, TDS and sample COA references.</p></div>\n      <div aria-label="Samples, packing and quotations">' + faq + '</div></div></section>'
+        return '<section class="ml-section home-buyer-resources" id="buyer-resources"><div class="ml-container buyer-resources-layout">\n      <div data-reveal><p class="ml-eyebrow">Buyer resources</p><h2>Buying details.</h2><a class="buyer-download-link" href="/downloads/">Catalogues &amp; technical downloads <span aria-hidden="true">↗</span></a><p class="buyer-download-caption">Product catalogues and mineral parameter sheets.</p></div>\n      <div aria-label="Samples, packing and quotations">' + faq + '</div></div></section>'
 
     def downloads(self, catalogue):
         rows = []
-        coa_names = {'quartz-sand-for-ceramics': 'quartz-sand', 'kaolin--china-clay': 'china-clay'}
         for product in self.site.CATALOGUE_PRODUCTS:
             slug = product['slug']
-            links = []
-            if slug in self.site.TDS_BY_SLUG:
-                links.append(('Technical data sheet', self.site.TDS_BY_SLUG[slug]))
-                links.append(('Sample COA', f'/assets/coas/{coa_names.get(slug, slug)}-sample-coa.pdf'))
-            links.extend(product.get('parameter_docs', []))
+            links = product.get('parameter_docs', [])
             if not links:
                 continue
             for _, href in links:
@@ -127,8 +122,8 @@ class Renderer:
             rows.append('<div class="download-product"><h3>' + escape(SEO_NAMES[slug]) + '</h3><div>' + ''.join((f'''<a href="{escape(href)}" type="application/pdf" target="_blank" rel="noopener" aria-label="{escape(product['name'] + ': ' + label)} (PDF)">{escape(label)} <span aria-hidden="true">↗</span></a>''' for label, href in links)) + '</div></div>')
         content = '<section class="range-intro"><div class="ml-container"><p class="ml-eyebrow">Buyer resources</p><h1>Catalogues &amp;<br>technical documents.</h1><p>Find the reference for your product and grade.</p></div></section>\n      <section class="ml-section download-section" id="catalogues"><div class="ml-container"><p class="ml-eyebrow">Product catalogue</p>'
         content += f"""<a class="download-catalogue" href="/{catalogue['pdf']}" type="application/pdf" target="_blank" rel="noopener"><span>Pipes, fittings &amp; valves</span><span class="download-file-meta">PDF · 33 pages · 19.4 MB <span aria-hidden="true">↗</span></span></a>"""
-        content += '</div></section><section class="ml-section download-section" id="technical-documents"><div class="ml-container"><h2>Technical references.</h2><p class="download-reference-note">Sample COAs are reference documents. Confirm the applicable grade and request current lot documents before ordering.</p><div class="download-products">' + ''.join(rows) + '</div><p class="piping-note">For products without a published sheet, email us with the material and specification you need.</p></div></section>' + self.contact()
-        return self.document('Catalogues & Technical Downloads', '/downloads/', content, description='Download the Jade Waves piping catalogue, mineral technical data sheets and sample COA references. Review HDPE fittings, product sizes and grade information.')
+        content += '</div></section><section class="ml-section download-section" id="technical-documents"><div class="ml-container"><h2>Technical references.</h2><p class="download-reference-note">Review the published mineral parameter sheets and confirm the applicable grade before ordering.</p><div class="download-products">' + ''.join(rows) + '</div><p class="piping-note">For products without a published sheet, email us with the material and specification you need.</p></div></section>' + self.contact()
+        return self.document('Catalogues & Technical Downloads', '/downloads/', content, description='Download the Jade Waves piping catalogue, mineral parameter sheets. Review HDPE fittings, product sizes and grade information.')
 
     def hdpe_links(self, current=None):
         links = [(HDPE_PATH, 'All pipes & fittings')] + [(path, item['name']) for path, item in HDPE_PAGES.items()]
