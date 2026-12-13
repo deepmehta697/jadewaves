@@ -16,7 +16,7 @@
 .meet-tracking-note a { text-underline-offset:.2em; }
 .meet-deep__actions { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.35rem; margin-top:1.6rem; }
 .meet-note { display:grid; grid-template-columns:minmax(220px,.68fr) minmax(0,1fr); gap:clamp(2rem, 8vw, 8rem); align-items:start; }
-.meet-note__copy h2 { font-size:clamp(2.35rem, 4.05vw, 4.1rem); margin-bottom:1.35rem; }
+.meet-note__copy h1 { font-size:clamp(2.35rem, 4.05vw, 4.1rem); margin-bottom:1.35rem; }
 .meet-note__copy p + p { margin-top: .88rem; }
 .meet-note__portrait { margin:0; }
 .meet-note__portrait img { display:block; width:100%; height:auto; }

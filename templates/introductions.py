@@ -19,7 +19,7 @@ FONTS = "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;6
 
 
 def asset_tags():
-    return ('<link rel="stylesheet" href="assets/meet-deep/meet-deep.css?v=3">\n'
+    return ('<link rel="stylesheet" href="assets/meet-deep/meet-deep.css?v=4">\n'
             '<script defer src="assets/meet-deep/tracking.js?v=2"></script>\n')
 
 
@@ -108,23 +108,6 @@ def render_public(g, shell, heading, ledger, breadcrumbs):
     ]
     content = f'''
       <div data-video-campaign="public" data-video-key="brand-introduction">
-      <section class="meet-deep ml-section" aria-labelledby="meet-heading">
-        <div class="ml-container meet-deep__layout">
-          <div class="meet-deep__copy">
-            <p class="ml-eyebrow">A personal message from our Managing Partner</p>
-            <h1 id="meet-heading">Before you need us,<br><em>know us.</em></h1>
-            <p class="meet-deep__intro">I believe the best business relationships begin long before the first purchase order.</p>
-            <div class="meet-deep__actions">
-              <a class="button button--dark" href="#introduction-video" data-intro-watch>Watch My Introduction</a>
-              <a class="ml-text-link" href="#contact" data-intro-cta="contact">Connect with Deep <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div>
-            {player(PUBLIC_MEDIA, "A personal introduction from Deep Mehta", "1 min 16 sec · English captions")}
-            <p class="meet-tracking-note">Personalized email links record opens and viewing milestones. <a href="/privacy-policy/">Learn more</a>.</p>
-          </div>
-        </div>
-      </section>
       <section class="ml-section ml-section--chalk" aria-labelledby="personal-note">
         <div class="ml-container meet-note">
           <figure class="meet-note__portrait">
@@ -133,7 +116,7 @@ def render_public(g, shell, heading, ledger, breadcrumbs):
           </figure>
           <div class="ml-reading meet-note__copy">
             <p class="ml-eyebrow">A note from Deep Mehta</p>
-            <h2 id="personal-note">Business is personal. And I intend to keep it that way.</h2>
+            <h1 id="personal-note">Business is personal. And I intend to keep it that way.</h1>
             <p>International trade involves distances, different time zones and a fair amount of uncertainty. I believe the people involved shouldn't add to that uncertainty.</p>
             <p>At Jade Waves Enterprise, I remain personally involved in our customer relationships, from the initial conversation to the eventual shipment.</p>
             <p>I'd rather be transparent about what we cannot deliver than make a commitment we cannot honour. I'd rather have a difficult conversation early than leave a customer dealing with an unexpected problem later.</p>
