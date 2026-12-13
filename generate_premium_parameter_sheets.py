@@ -642,8 +642,6 @@ def build_parameter_pdf(spec, output_path):
     pdf.setAuthor("Jade Waves Enterprise")
     jade = colors.HexColor("#173C35")
     mint = colors.HexColor("#F1F5EF")
-    paper = colors.HexColor("#FCFAF4")
-    gold = colors.HexColor("#B89558")
     margin, gap = 44, 30
     width = (PAGE_WIDTH - 2 * margin - gap) / 2
 
@@ -652,7 +650,7 @@ def build_parameter_pdf(spec, output_path):
         pdf.setFont(font, size)
         pdf.drawString(x, y, value)
 
-    pdf.setFillColor(paper)
+    pdf.setFillColor(colors.white)
     pdf.rect(0, 0, PAGE_WIDTH, PAGE_HEIGHT, fill=1, stroke=0)
     pdf.setFillColor(jade)
     pdf.rect(0, PAGE_HEIGHT - 7, PAGE_WIDTH, 7, fill=1, stroke=0)
@@ -660,7 +658,7 @@ def build_parameter_pdf(spec, output_path):
     label(spec["title"], margin - 2, PAGE_HEIGHT - 88, 48, "Times-Roman", jade)
     pdf.drawImage(str(LOGO), PAGE_WIDTH - margin - 120, PAGE_HEIGHT - 97,
                   width=120, height=70, preserveAspectRatio=True, mask="auto")
-    pdf.setStrokeColor(gold)
+    pdf.setStrokeColor(jade)
     pdf.line(margin, PAGE_HEIGHT - 104, PAGE_WIDTH - margin, PAGE_HEIGHT - 104)
 
     band_width = PAGE_WIDTH - 2 * margin
@@ -682,10 +680,11 @@ def build_parameter_pdf(spec, output_path):
 
     def section(title, headers, rows, x, y):
         label(title, x, y, 17, "Times-Bold", jade)
-        fractions = {2: (0.43, 0.57), 3: (0.40, 0.30, 0.30), 4: (0.43, 0.15, 0.18, 0.24)}[len(rows[0])]
+        fractions = {2: (0.43, 0.57), 3: (0.40, 0.30, 0.30), 4: (0.46, 0.09, 0.17, 0.28)}[len(rows[0])]
         if len(rows[0]) == 4 and headers[-1] != "Protocol":
             fractions = (0.43, 0.19, 0.19, 0.19)
-        cells = [[Paragraph(value, body_style if index == 0 else result_style)
+        result_columns = {2} if headers and headers[-1] == "Protocol" else set(range(1, len(rows[0])))
+        cells = [[Paragraph(value, result_style if index in result_columns else body_style)
                   for index, value in enumerate(row)] for row in rows]
         if headers:
             cells.insert(0, [Paragraph(value, head_style) for value in headers])
