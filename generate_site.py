@@ -318,6 +318,9 @@ PRODUCTS = [
         "hero_copy": "Kaolin with high brightness and a cleaner impurity profile for ceramics, coatings, paper, rubber, and filler systems.",
         "short_copy": "High-brightness kaolin for ceramics, coatings, paper, rubber, and fillers.",
         "summary_spec": "Whiteness 86.17 / Fe2O3 0.29%",
+        "specification_copy": "These values are from the main China Clay sample. The parameter sheet lists MIX-82 results separately.",
+        "parameter_docs": [("China Clay", "/assets/grade-sheets/china-clay-parameter-sheet.pdf")],
+        "parameter_docs_copy": "Review physical properties, chemical analysis, and MIX-82 test results.",
         "applications": [
             "Ceramics and tiles",
             "Paints and coatings",
@@ -335,6 +338,9 @@ PRODUCTS = [
             "Al2O3 37.01%",
             "Fe2O3 0.29%",
             "LOI 13.21%",
+            "Whiteness: 86.17",
+            "L*: 94.48",
+            "Water absorption: 22.81%",
         ],
         "booking_points": [
             "Brightness target",

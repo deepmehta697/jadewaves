@@ -823,11 +823,41 @@ SILICA_FLOUR_DOCS = [
 ]
 
 
+CHINA_CLAY_DOC = {
+    "filename": "china-clay-parameter-sheet.pdf",
+    "title": "China Clay",
+    "metrics": [("Whiteness", "86.17"), ("Silica", "SiO<sub>2</sub> 47.43%"),
+                ("Iron oxide", "Fe<sub>2</sub>O<sub>3</sub> 0.29%")],
+    "sections": [
+        {"title": "Physical Properties", "headers": ["Name of test", "Result"], "rows": [
+            ("Shrinkage (%)", "4.52"), ("Loss on Ignition (%)", "13.15"),
+            ("Dry M.O.R (kg/cm²)", "Lamination"),
+            ("Fired M.O.R (kg/cm²)", "73.4 (surface crack)"),
+            ("Water Absorption (%)", "22.81"), ("Water of Plasticity (%)", "34.6"),
+            ("T.D.S", "310"), ("Residue (240 # %, 2 min grinding)", "0.13"),
+            ("L*", "94.48"), ("a*", "0.73"), ("b*", "2.79"), ("Whiteness", "86.17"),
+            ("Temperature (°C)", "1201/1215"), ("Cycle (min)", "51"),
+        ]},
+        {"title": "Chemical Analysis", "headers": ["Compound", "Result (%)"], "rows": [
+            ("SiO<sub>2</sub>", "47.43"), ("Al<sub>2</sub>O<sub>3</sub>", "37.01"),
+            ("Fe<sub>2</sub>O<sub>3</sub>", "0.29"), ("TiO<sub>2</sub>", "0.93"),
+            ("CaO", "0.21"), ("MgO", "0.18"), ("K<sub>2</sub>O", "0.09"),
+            ("Na<sub>2</sub>O", "0.32"), ("Loss on Ignition", "13.21"),
+        ]},
+        {"title": "MIX-82", "headers": ["Name of test", "Result"], "rows": [
+            ("Shrinkage (%)", "11.34"), ("L*", "85.78"), ("a*", "0.89"),
+            ("b*", "7.22"), ("Whiteness", "67.54"),
+        ]},
+    ],
+    "reference": [],
+}
+
+
 def main():
     for spec in DOCS:
         path = build_pdf(spec)
         print(f"Created {path}")
-    for spec in SILICA_FLOUR_DOCS:
+    for spec in [*SILICA_FLOUR_DOCS, CHINA_CLAY_DOC]:
         path = OUTPUT_DIR / spec["filename"]
         build_parameter_pdf(spec, path)
         print(f"Created {path}")
