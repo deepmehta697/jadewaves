@@ -319,7 +319,7 @@ def render_product_page(g, product):
     image, alt = _visual(g, product["slug"])
     content = _photo_hero(g, product["name"], product.get("short_copy", product["hero_copy"]), image, alt, "Jade Waves Enterprise / " + product["family"], secondary="Read specification", secondary_href="#specification", material=True, proof=[product.get("summary_spec", product["specs"][0]), product["packing"], "COA & TDS", "FCL export handling"])
     content += f'''<section class="ml-section" id="specification"><div class="ml-container ml-spec-layout">
-      <div>{_heading(g, "Specification snapshot", "Read the grade before the quote.", "Published references are a starting point. Confirm the required grade and sample COA against your application.")}</div>
+      <div>{_heading(g, "Specification snapshot", "Read the grade before the quote.", product.get("specification_copy", "Published references are a starting point. Confirm the required grade and sample COA against your application."))}</div>
       <div class="ml-table-wrap" data-reveal><table class="ml-spec-table"><caption>{escape(product["name"])} · Grade, form, and supply reference</caption><tbody>{_specification_rows(g, product)}</tbody></table></div>
     </div></section>'''
     if product['slug'] == 'rubber-granules':
