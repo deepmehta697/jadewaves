@@ -186,6 +186,11 @@ PRODUCTS = [
             "Packing and order volume",
         ],
         "forms": ["80 mesh silica flour", "300 mesh silica flour", "500 mesh silica flour", "Custom micron grading"],
+        "parameter_docs": [
+            ("Silica Flour Grade A", "/assets/grade-sheets/silica-flour-grade-a-parameter-sheet.pdf"),
+            ("Silica Flour Grade B", "/assets/grade-sheets/silica-flour-grade-b-parameter-sheet.pdf"),
+        ],
+        "parameter_docs_copy": "Compare physical properties and chemical analysis for Silica Flour Grades A and B.",
         "packing": "50 Kg/Jumbo Bags",
         "commercial_fit": "For buyers who care more about particle discipline than generic silica supply.",
         "industries": ["Ceramics", "Construction", "Coatings", "Chemicals"],

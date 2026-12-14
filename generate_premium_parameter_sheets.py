@@ -786,9 +786,50 @@ def build_pdf(spec):
     return output_path
 
 
+def silica_flour_spec(grade, physical_rows, chemical_results):
+    compounds = ["SiO<sub>2</sub>", "Al<sub>2</sub>O<sub>3</sub>", "Fe<sub>2</sub>O<sub>3</sub>",
+                 "TiO<sub>2</sub>", "CaO", "MgO", "K<sub>2</sub>O", "Na<sub>2</sub>O",
+                 "Loss on Ignition"]
+    return {
+        "filename": f"silica-flour-grade-{grade.lower()}-parameter-sheet.pdf",
+        "title": f"Silica Flour Grade {grade}",
+        "metrics": [
+            ("Silica", f"SiO<sub>2</sub> {chemical_results[0]}%"),
+            ("Whiteness", dict(physical_rows)["Whiteness"]),
+            ("Iron oxide", f"Fe<sub>2</sub>O<sub>3</sub> {chemical_results[2]}%"),
+        ],
+        "sections": [
+            {"title": "Physical Properties", "headers": ["Name of test", "Result"], "rows": physical_rows},
+            {"title": "Chemical Analysis", "headers": ["Compound", "Result (%)"],
+             "rows": list(zip(compounds, chemical_results))},
+        ],
+        "reference": [],
+    }
+
+
+SILICA_FLOUR_DOCS = [
+    silica_flour_spec("A", [
+        ("Shrinkage (%)", "EXP - 0.05"),
+        ("Loss on Ignition (%)", "0.47"),
+        ("Residue 300 # (%)", "0.42"),
+        ("L*", "96.85"), ("a*", "0.61"), ("b*", "1.72"),
+        ("Whiteness", "91.82"), ("Temperature (°C)", "1190/1201"), ("Cycle (min)", "48"),
+    ], ["99.04", "0.34", "0.02", "Trace", "0.04", "Trace", "0.04", "0.07", "0.36"]),
+    silica_flour_spec("B", [
+        ("Shrinkage (%)", "0.05"),
+        ("L*", "95.13"), ("a*", "0.75"), ("b*", "2.53"),
+        ("Whiteness", "88.23"), ("Temperature (°C)", "1188/1200"), ("Cycle (min)", "48"),
+    ], ["98.87", "0.14", "0.02", "Trace", "0.08", "0.02", "0.04", "0.48", "0.25"]),
+]
+
+
 def main():
     for spec in DOCS:
         path = build_pdf(spec)
+        print(f"Created {path}")
+    for spec in SILICA_FLOUR_DOCS:
+        path = OUTPUT_DIR / spec["filename"]
+        build_parameter_pdf(spec, path)
         print(f"Created {path}")
 
 
