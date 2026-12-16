@@ -4,6 +4,7 @@ No routes or catalogue identities are changed. Numeric evidence is attached to
 an identified reference, never promoted to a universal shipment guarantee.
 """
 from html import escape as e
+from templates import salt_gallery
 
 PRODUCTS = {}
 
@@ -116,16 +117,21 @@ product('talc','Industrial Talc Powder Supplier & Exporter India','Industrial Ta
  ['Particle size','Whiteness','MgO','SiO2','Impurities'])
 
 product('salt','Industrial Salt Supplier & Bulk Salt Exporter India','Industrial Salt Supplier from India',
- 'Jade Waves is an industrial salt supplier and exporter from India. Compare non-iodized, refined and raw salt for water treatment, chemical processing, industrial brine and de-icing requirements, with grade and grain size agreed for the application.',
+ 'Jade Waves is an industrial salt supplier and exporter from India. Compare non-iodized salt, coarse salt, salt tablets, Salt Brine, PDV Salt, double refined and triple refined salt. Confirm the selected form, technical requirements and sample before ordering.',
  [('Non-Iodized Salt','For non iodized salt supply, specify iodine, NaCl, moisture, insolubles and grain distribution. Non-consumption grades are listed with iodine NIL; confirm the selected reference and test basis.'),
-  ('Refined and Raw Salt','As a refined salt exporter and raw salt supplier from India, we distinguish the processing form from end-use approval. The published NaCl reference is not a guarantee for every raw or refined grade.'),
+  ('Coarse Salt','Coarse salt is available for enquiries alongside the existing salt grades. Share the required crystal-size distribution, NaCl and impurity limits, moisture, iodine requirement and end use. Coarse describes the grain form; confirm the selected grade and sample rather than assuming it has the same chemistry or iodine level as another salt.'),
+  ('Salt Tablets','For salt tablet enquiries, share the application or equipment, tablet dimensions and unit weight, dissolution requirements, purity and packing format. Confirm the proposed tablet specification and evaluation sample before ordering.'),
+  ('Salt Brine','For Salt Brine enquiries, specify the intended process, required concentration, chemistry and impurity limits. Confirm whether the requirement is for salt used to prepare brine or for a prepared solution, together with the agreed supply form, handling and delivery format. The photograph is the supplied salt sample reference, not a concentration specification.'),
+  ('PDV Salt','Discuss PDV Salt supply from India with the required purity, moisture, grain distribution, iodine requirement and any additive limits. Agree the identified grade, available documents and sample acceptance; the grade name alone does not establish end-use approval.'),
+  ('Double Refined Salt','For double refined salt supply, share the required NaCl and impurity limits, moisture, grain size, iodine requirement and packing. Confirm the actual grade analysis and sample rather than inferring specification from the refining description.'),
+  ('Triple Refined Salt','For triple refined salt supply, agree chemistry, grain size, iodine and any additive requirements for the intended application. Double and triple refined salt are separate enquiry categories; the shared sample photograph is not evidence that their specifications are identical.'),
   ('Industrial Salt Grades and Specifications','The gallery retains the published salt variants and customizable iodine content. Industrial and food-grade requirements are separate: food or fisheries suitability, regulatory compliance and supporting documents must be verified for the exact grade.')],
  'Salt for Water Treatment and Chemical Processing',
  [('Salt for Water Treatment','Specify NaCl, insolubles, moisture, particle size and dissolving or equipment requirements. Confirm suitability with the water-treatment system operator.'),
   ('Salt for Chemical Industries','Salt for chemical processing requires process-specific impurity limits and brine preparation checks. Share your chemistry specification and analytical methods.'),
   ('De-Icing and Industrial Brine Applications','When evaluating a de-icing salt supplier or industrial brine salt supplier, agree grain size, purity, moisture, handling and destination requirements. Confirm any application standards before approval.')],
  'Industrial Salt Technical References','Industrial Salt Packaging and Export',
- [('What does a bulk industrial salt supplier need for quotation?','Share the end use, raw or refined form, non-iodized requirement, chemistry, grain size, packing, quantity and destination. The agreed grade and acceptance basis govern the offer.'),
+ [('What does a bulk industrial salt supplier need for quotation?','Share the end use, selected salt category, supplied form, chemistry, grain size or tablet requirements, iodine requirement, packing, quantity and destination. The agreed grade and acceptance basis govern the offer.'),
   ('Does an iodized gallery reference establish food-grade approval?','No. Iodine customization is a product parameter, not proof of food or fisheries suitability. Food-related enquiries require separate grade, regulatory and document verification.')],
  [('Industrial salt purity and grain-size buyer guide','/blog/industrial-salt-purity-grain-size-buyer-guide/')],
  ['NaCl','Moisture','Iodine','Grain size'])
@@ -283,6 +289,7 @@ def apply_product_data(products):
             p['summary_spec']='Drilling / piling reference · pH 9–11'
             p['commercial_fit']='Agree application-specific tests; drilling values do not qualify foundry or absorbent grades.'
         if p['slug']=='salt':
+            p['forms'] = [entry['name'] for entry in salt_gallery.catalogue()]
             p['specs']=['Selected industrial reference NaCl: 99.00% min','Published whiteness reference: 92','Iodine NIL for non-consumption grades','Iodine reference: 25-30 PPM for edible grades; food-grade approval requires separate verification', 'Other salt grades: Confirm grade-specific chemistry and end-use requirements']
             p['commercial_fit']='Industrial grade, grain size and end-use requirements are agreed separately from food-grade approval.'
         if p['slug']=='rubber-granules':
@@ -304,7 +311,7 @@ def description(slug):
      'feldspar':'Sodium and potassium feldspar from India in lumps and powder. Review soda and potash grades, 200/325 mesh options, ceramic trials and export requirements.',
      'kaolin--china-clay':'Kaolin and china clay from India in lump and powder forms. Review chemistry, whiteness, LOI and sample requirements for ceramics, coatings and paper.',
      'talc':'Industrial talc powder from India for plastics, paints, ceramics, rubber and cable compounds. Discuss particle size, whiteness and grade-specific evidence.',
-     'salt':'Industrial salt from India: raw, refined and non-iodized options for process requirements. Iodine content is customizable to client requirements.',
+     'salt':'Industrial salt from India: tablets, brine, PDV, coarse, non-iodized, double and triple refined grades. Iodine content is customizable to client requirements.',
      'fly-ash':'Dry and bulk fly ash from India for cement, concrete, bricks and blocks. Review chemical composition, fineness, LOI and trial acceptance requirements.',
      'copper-slag':'Copper slag abrasive from India for sandblasting and surface preparation. Compare grit sizes, material references and trial requirements before bulk supply.',
      'rubber-granules':'SBR rubber granules and crumb rubber from India. Review composition, grading, colours and trial requirements for artificial turf and sports surface systems.',

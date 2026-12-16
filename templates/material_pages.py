@@ -364,7 +364,7 @@ def render_product_page(g, product):
         schema[0]['image'] = [g['BASE_URL'] + image] + [g['BASE_URL'] + '/' + entry['src'] for entry in rubber_granules.catalogue()]
         schema[0]['color'] = [entry['name'] for entry in rubber_granules.catalogue()]
     elif product['slug'] == 'salt':
-        schema[0]['image'] = [g['BASE_URL'] + image] + [g['BASE_URL'] + '/' + entry['src'] for entry in salt_gallery.catalogue()]
+        schema[0]['image'] = g['product_sitemap_images'](path)
         schema[0]['additionalProperty'] = [{'@type': 'PropertyValue', 'name': 'Iodine content', 'value': 'Customizable as per client requirements'}]
     html = _shell(g, product["seo_title"], product["meta_description"], path, content, schema, "page-product")
     if product['slug'] == 'rubber-granules': return rubber_granules.add_assets(g, html)

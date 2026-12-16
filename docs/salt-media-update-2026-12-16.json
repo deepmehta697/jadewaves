@@ -1,0 +1,79 @@
+[
+  {
+    "asset": "assets/salt/coarse-salt-sample.webp",
+    "source": "User-supplied screenshot, 16 December 2026",
+    "source_sha256": "921ee8207e08b3dd79a5d44ee27bad245fa3604bbc8c654c845580a294c7fdd6",
+    "asset_sha256": "2288b3727c47f440d73fed4731433ea76ca16f5610e124608ef317932905a51a",
+    "width": 1044,
+    "height": 680,
+    "bytes": 234410,
+    "processing": "Lossless WebP encoding only; no crop, retouching or generated content.",
+    "pixels_unchanged": true
+  },
+  {
+    "asset": "assets/salt/non-iodized-salt-sample.webp",
+    "source": "User-supplied screenshot, 16 December 2026",
+    "source_sha256": "a7ea21f05094b8d7bf311bf6947083fb7d0301da2ef4535c36a35afaa15b125a",
+    "asset_sha256": "6cd33a8d2f99c85a95de4dd026a0d49eae2186e3d4f9a2d0d1dc7b8a99ae35ff",
+    "width": 818,
+    "height": 478,
+    "bytes": 190066,
+    "processing": "Lossless WebP encoding only; no crop, retouching or generated content.",
+    "pixels_unchanged": true
+  },
+  {
+    "asset": "assets/salt/salt-tablets-sample.webp",
+    "source": "User-supplied screenshot, 16 December 2026",
+    "source_sha256": "493a78da071735d334c6b2a0378b7343476660a53275d2bae579a783b9f0ed71",
+    "asset_sha256": "bc3a4363d0f3ab1c14e7072d8f1affd51d92d59bbcf801fe098fecbeed2be58b",
+    "width": 826,
+    "height": 496,
+    "bytes": 100848,
+    "processing": "Lossless WebP encoding only; no crop, retouching or generated content.",
+    "pixels_unchanged": true
+  },
+  {
+    "asset": "assets/salt/salt-brine-sample.webp",
+    "source": "User-supplied screenshot, 16 December 2026",
+    "source_sha256": "4503bd6f22ea1f80597951e0bfa3f85379e58a7e0b8307298cb1df891c2d2bce",
+    "asset_sha256": "3a46bd10e48dadcb354b8639d869b06f79271a2695103eb29bd0204ea1a18c4e",
+    "width": 1082,
+    "height": 666,
+    "bytes": 204826,
+    "processing": "Lossless WebP encoding only; no crop, retouching or generated content.",
+    "pixels_unchanged": true
+  },
+  {
+    "asset": "assets/salt/pdv-salt-sample.webp",
+    "source": "User-supplied screenshot, 16 December 2026",
+    "source_sha256": "41b41c39ebce179a42a736dbd0d197a64f5b924af8315830712e545efe521d75",
+    "asset_sha256": "f5807eb503005fc505a1c072d446f6164de65012d2f67b6827cc2de532573950",
+    "width": 1054,
+    "height": 710,
+    "bytes": 151232,
+    "processing": "Lossless WebP encoding only; no crop, retouching or generated content.",
+    "pixels_unchanged": true
+  },
+  {
+    "asset": "assets/salt/refined-salt-sample.webp",
+    "source": "User-supplied screenshot, 16 December 2026",
+    "source_sha256": "f919e7878cb2ba35edc99155c3612ee826a07300607472cdb8f3bb741c7ad889",
+    "asset_sha256": "3a7dafe06886034020e37f3761caabb538fb3e0ba8c82646b1cbe345e139e097",
+    "width": 1082,
+    "height": 738,
+    "bytes": 187232,
+    "processing": "Lossless WebP encoding only; no crop, retouching or generated content.",
+    "pixels_unchanged": true
+  },
+  {
+    "asset": "assets/salt/iodized-salt-sample.webp",
+    "source": "User-supplied iodized salt screenshot, 16 December 2026",
+    "source_sha256": "c66cb2383041256243288596aa266e1a48fb961f3fb8173ec1e33486e321a60b",
+    "asset_sha256": "edb49f6113a1cab830f6e9775355547e86a3fedc8d11346fdedcdd2de057933a",
+    "width": 1078,
+    "height": 704,
+    "bytes": 204544,
+    "pixels_unchanged": true,
+    "processing": "Lossless WebP encoding only."
+  }
+]

@@ -19,12 +19,23 @@ class SaltGalleryTests(unittest.TestCase):
         cls.html = site.render_product_page(site.PRODUCTS_BY_SLUG['salt'])
         cls.tags = Tags(cls.html).tags
 
-    def test_all_five_supplied_photos_keep_their_order_and_label_names(self):
-        self.assertEqual(len(self.entries), 5)
-        self.assertEqual([e['id'] for e in self.entries], ['view-1','view-2','view-3','view-4','view-5'])
+    def test_nine_approved_categories_keep_their_order_and_correct_photo_dimensions(self):
+        self.assertEqual(len(self.entries), 9)
+        self.assertEqual([e['id'] for e in self.entries], ['view-1','view-2','view-3','view-5','coarse-salt','salt-tablets','pdv-salt','double-refined-salt','triple-refined-salt'])
         self.assertEqual([e['name'] for e in self.entries],
-                         ['Non-iodized salt','Raw salt','Iodized salt','Oversized salt','Industrial salt'])
-        self.assertTrue(all((e['width'],e['height']) == (1200,1600) for e in self.entries))
+                         ['Non-iodized salt','Salt Brine','Iodized salt','Industrial salt','Coarse salt','Salt Tablets','PDV Salt','Double Refined Salt','Triple Refined Salt'])
+        self.assertEqual((self.entries[0]['width'], self.entries[0]['height']), (818,478))
+        self.assertTrue(all((e['width'],e['height']) == (1200,1600) for e in self.entries[3:4]))
+        self.assertEqual((self.entries[4]['width'], self.entries[4]['height']), (1044,680))
+        self.assertIn('Coarse Salt', self.html)
+        self.assertIn('Coarse salt', site.PRODUCTS_BY_SLUG['salt']['forms'])
+        self.assertIn('01 / 09', self.html)
+        self.assertNotIn('Raw salt', self.html)
+        self.assertNotIn('Oversized salt', self.html)
+        self.assertEqual(self.entries[7]['src'], self.entries[8]['src'])
+        self.assertEqual(self.entries[1]['src'], 'assets/salt/salt-brine-sample.webp')
+        self.assertEqual(self.entries[5]['src'], 'assets/salt/salt-tablets-sample.webp')
+        self.assertEqual(self.entries[6]['src'], 'assets/salt/pdv-salt-sample.webp')
 
     def test_iodine_customization_is_visible_without_changing_published_grade_values(self):
         gallery = self.html.split('id="salt-gallery"', 1)[1].split('</section>', 1)[0]
@@ -38,7 +49,7 @@ class SaltGalleryTests(unittest.TestCase):
     def test_one_full_photo_and_manual_accessible_controls_are_server_rendered(self):
         photos = [a for t,a in self.tags if t == 'img' and 'data-salt-photo' in a]
         self.assertEqual(len(photos), 1)
-        self.assertEqual(photos[0]['src'], 'assets/salt/salt-view-1.webp')
+        self.assertEqual(photos[0]['src'], 'assets/salt/non-iodized-salt-sample.webp')
         self.assertEqual(photos[0]['loading'], 'lazy')
         carousel = next(a for t,a in self.tags if 'data-salt-carousel' in a)
         self.assertEqual(carousel['role'], 'region')
@@ -50,8 +61,8 @@ class SaltGalleryTests(unittest.TestCase):
 
     def test_converted_images_are_small_webp_without_exif_or_xmp_chunks(self):
         total = 0
-        for entry in self.entries:
-            data = (ROOT/entry['src']).read_bytes(); total += len(data)
+        for src in dict.fromkeys(entry['src'] for entry in self.entries):
+            data = (ROOT/src).read_bytes(); total += len(data)
             self.assertEqual(data[:4], b'RIFF'); self.assertEqual(data[8:12], b'WEBP')
             self.assertLess(len(data), 300_000)
             offset, chunks = 12, []
@@ -59,12 +70,12 @@ class SaltGalleryTests(unittest.TestCase):
                 size = int.from_bytes(data[offset+4:offset+8], 'little')
                 chunks.append(data[offset:offset+4]); offset += 8+size+(size % 2)
             self.assertNotIn(b'EXIF', chunks); self.assertNotIn(b'XMP ', chunks)
-        self.assertLess(total, 1_200_000)
+        self.assertLess(total, 1_800_000)
 
-    def test_schema_and_sitemap_cover_the_hero_and_five_actual_photos(self):
+    def test_schema_and_sitemap_cover_unique_photos_with_shared_refined_reference(self):
         schemas = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html, re.S).group(1))
         product = next(s for s in schemas if s['@type'] == 'Product')
-        self.assertEqual(product['image'], [site.BASE_URL+site.PRODUCT_VISUALS['salt']['hero']] + [site.BASE_URL+'/'+e['src'] for e in self.entries])
+        self.assertEqual(product['image'], list(dict.fromkeys([site.BASE_URL+site.PRODUCT_VISUALS['salt']['hero']] + [site.BASE_URL+'/'+e['src'] for e in self.entries])))
         self.assertEqual(site.product_sitemap_images('/products/salt/'), product['image'])
         self.assertEqual(product['additionalProperty'], [{'@type':'PropertyValue','name':'Iodine content','value':'Customizable as per client requirements'}])
         self.assertEqual(site.page_lastmod('/products/salt/'), '2026-12-16')

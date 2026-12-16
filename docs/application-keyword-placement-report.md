@@ -18,7 +18,7 @@ The required H2s follow the reviewed sequence on each English page, including th
 
 **Opening paragraph:** Silica sand for power plants, with boiler bed silica sand evaluated against your CFB or fluidized bed boiler requirements.
 
-**Generated HTML SHA-256:** `dd5743daaa6e3759d59757c000b1dabb2fb8b0fe0fc9666bade2a24ad9fedff3`
+**Generated HTML SHA-256:** `20b937d783302a0a8414b1ce94dd683cfd4fc134753b285beb1cddbf27a73e1a`
 
 ### Actual H2/H3 hierarchy
 
@@ -106,7 +106,7 @@ International boiler application intent; a dedicated Philippines section address
 
 **Opening paragraph:** Quartz sand for ceramics and quartz sand for tiles, supplied from India with grade selection guided by your formulation and firing trials.
 
-**Generated HTML SHA-256:** `475e560c59011ec88f771d71f2a8096ff0a93eeeb2b6588d36c17b2d34c4c409`
+**Generated HTML SHA-256:** `94a15b17079afd4044391458173a334a85c7dea1ffb14768cbb054b248044211`
 
 ### Actual H2/H3 hierarchy
 
@@ -203,7 +203,7 @@ International ceramics/tile application intent; a dedicated Vietnam section cove
 
 **Opening paragraph:** Cát thạch anh cho gốm sứ và cát thạch anh cho gạch men từ Ấn Độ, lựa chọn theo phối liệu và kết quả thử nghiệm nung.
 
-**Generated HTML SHA-256:** `7b27d9b3378e692666efb20880be36e7ae760d60c91bdadff40bc68afe22bbb8`
+**Generated HTML SHA-256:** `7ab521b5b62bb9b9bfa03011ae314190d888d1cacd090f1ecd7fb300bf1677e6`
 
 ### Actual H2/H3 hierarchy
 

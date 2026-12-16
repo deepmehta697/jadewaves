@@ -20,10 +20,10 @@ def render():
       <div class="ml-section-head" data-reveal><div><p class="ml-eyebrow">Sample gallery</p><h2 id="salt-gallery-heading">Salt grades.</h2></div></div>
       <div class="salt-carousel" role="region" aria-roledescription="carousel" aria-label="Salt sample photographs" tabindex="0" data-salt-carousel>
         <div class="salt-stage" data-reveal>
-          <figure class="salt-photo" role="group" aria-roledescription="slide" aria-label="1 of 5: {escape(first['name'])}" data-salt-frame>
+          <figure class="salt-photo" role="group" aria-roledescription="slide" aria-label="1 of {len(entries)}: {escape(first['name'])}" data-salt-frame>
             <img src="/{first['src']}" alt="{escape(first['alt'])}" width="{first['width']}" height="{first['height']}" loading="lazy" decoding="async" data-salt-photo>
           </figure>
-          <div class="salt-controls" data-salt-controls hidden><span data-salt-counter>01 / 05</span><div>
+          <div class="salt-controls" data-salt-controls hidden><span data-salt-counter>01 / {len(entries):02d}</span><div>
             <button type="button" aria-label="Previous salt photo" data-salt-prev>←</button>
             <button type="button" aria-label="Next salt photo" data-salt-next>→</button>
           </div></div>

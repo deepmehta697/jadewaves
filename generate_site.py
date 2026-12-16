@@ -492,7 +492,7 @@ PRODUCTS = [
             "Industrial salt",
             "De-icing salt",
             "Crystalline salt",
-            "Raw salt",
+            "Salt Brine",
         ],
         "packing": "50 Kg/Jumbo Bags",
         "commercial_fit": "For buyers managing multiple grades, steady volumes, and flexible packing requirements.",
@@ -1257,7 +1257,7 @@ BLOGS = [
                 "heading": "What we offer",
                 "body": "If your team is looking for an industrial salt exporter, the first step is to align the required grade against the actual end use before quotation begins.",
                 "points": [
-                    "Current portfolio includes industrial salt, raw salt, crystalline salt, de-icing salt, and iodized grades",
+                    "Current portfolio includes industrial salt, Salt Brine, salt tablets, PDV Salt, double refined salt, triple refined salt, coarse salt and iodized/non-iodized grades",
                     "Commercial discussion is aligned to grade, purity direction, and shipment basis together",
                     "Packing and dispatch planning are handled in the same conversation as the grade discussion",
                 ],
@@ -2038,7 +2038,7 @@ def product_sitemap_images(path: str) -> list[str]:
             images += [BASE_URL + '/' + entry['src'] for entry in rubber_granules.catalogue()]
         elif slug == 'salt':
             images += [BASE_URL + '/' + entry['src'] for entry in salt_gallery.catalogue()]
-        return images
+        return list(dict.fromkeys(images))
     else:
         return []
     return [BASE_URL + '/' + photo['src'].lstrip('/') for photo in photos]

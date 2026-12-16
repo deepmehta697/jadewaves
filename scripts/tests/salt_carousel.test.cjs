@@ -19,24 +19,24 @@ function setup(reduced = false) {
 test('starts at the first supplied photo with manual controls and no initial announcement',()=>{
   const h=setup();assert.equal(h.get('photo').src,entries[0].src);assert.equal(h.get('name').textContent,'Non-iodized salt');
   assert.equal(h.get('select').disabled,false);assert.equal(h.get('controls').hidden,false);
-  assert.equal(h.get('counter').textContent,'01 / 05');assert.equal(h.get('announcement').textContent,'');
+  assert.equal(h.get('counter').textContent,'01 / 09');assert.equal(h.get('announcement').textContent,'');
 });
-test('all five choices align photo, alt text, dimensions, reference and counter',()=>{
+test('all nine choices align photo, alt text, dimensions, reference and counter',()=>{
   const h=setup();entries.forEach((e,i)=>{
     h.get('select').value=e.id;h.fire('select','change');assert.equal(h.get('photo').src,e.src);
     assert.equal(h.get('photo').alt,e.alt);assert.equal(h.get('photo').width,e.width);assert.equal(h.get('photo').height,e.height);
-    assert.equal(h.get('name').textContent,e.name);assert.equal(h.get('counter').textContent,`0${i+1} / 05`);
+    assert.equal(h.get('name').textContent,e.name);assert.equal(h.get('counter').textContent,`${String(i+1).padStart(2,'0')} / 09`);
     assert.ok(h.get('announcement').textContent.includes(e.name));
   });
 });
 test('manual arrows wrap and invalid choices do not corrupt the displayed sample',()=>{
-  const h=setup();h.fire('prev','click');assert.equal(h.get('select').value,'view-5');h.fire('next','click');assert.equal(h.get('select').value,'view-1');
+  const h=setup();h.fire('prev','click');assert.equal(h.get('select').value,'triple-refined-salt');h.fire('next','click');assert.equal(h.get('select').value,'view-1');
   h.get('select').value='wrong';h.fire('select','change');assert.equal(h.get('select').value,'view-1');
 });
 test('keyboard navigation leaves native controls alone',()=>{
   const h=setup();let prevented=0;
   const key=(key,control=false)=>h.fire('carousel','keydown',{key,target:{closest:()=>control},preventDefault(){prevented++;}});
-  key('End');assert.equal(h.get('select').value,'view-5');key('ArrowRight');assert.equal(h.get('select').value,'view-1');
+  key('End');assert.equal(h.get('select').value,'triple-refined-salt');key('ArrowRight');assert.equal(h.get('select').value,'view-1');
   key('ArrowRight',true);assert.equal(h.get('select').value,'view-1');key('Home');assert.equal(prevented,3);
 });
 test('horizontal touch changes photo but vertical, mouse and cancelled gestures do not',()=>{
@@ -49,7 +49,13 @@ test('horizontal touch changes photo but vertical, mouse and cancelled gestures 
 test('sample action preserves typed notes and replaces only its own previous reference',()=>{
   const h=setup();h.notes().value='Iodine target to be confirmed';h.fire('enquire','click');
   assert.equal(h.notes().value,'Salt sample reference: Non-iodized salt\nIodine target to be confirmed');
-  h.fire('next','click');h.fire('enquire','click');assert.equal(h.notes().value,'Salt sample reference: Raw salt\nIodine target to be confirmed');
+  h.fire('next','click');h.fire('enquire','click');assert.equal(h.notes().value,'Salt sample reference: Salt Brine\nIodine target to be confirmed');
+  h.get('select').value='coarse-salt';h.fire('select','change');h.fire('enquire','click');
+  assert.equal(h.notes().value,'Salt sample reference: Coarse salt\nIodine target to be confirmed');
+  ['salt-tablets','pdv-salt','double-refined-salt','triple-refined-salt'].forEach(id=>{
+    h.get('select').value=id;h.fire('select','change');h.fire('enquire','click');
+    assert.equal(h.notes().value,`Salt sample reference: ${entries.find(e=>e.id===id).name}\nIodine target to be confirmed`);
+  });
   h.notes().value='x'.repeat(4000);h.fire('enquire','click');assert.equal(h.notes().value,'x'.repeat(4000));
 });
 test('reduced motion, error feedback and no automatic transmission',()=>{

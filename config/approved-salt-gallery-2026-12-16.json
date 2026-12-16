@@ -1,0 +1,77 @@
+{
+  "authorization": "User requests on 16 December 2026: add coarse salt; replace non-iodized photo; replace Raw salt with Salt Brine; add Salt Tablets, PDV Salt, Double Refined Salt and Triple Refined Salt with supplied photos. Latest request: replace Iodized Salt photo and remove Oversized Salt and Raw Salt.",
+  "entries": [
+    {
+      "id": "view-1",
+      "name": "Non-iodized salt",
+      "src": "assets/salt/non-iodized-salt-sample.webp",
+      "width": 818,
+      "height": 478,
+      "alt": "Non-iodized salt piled in a red bowl with loose salt crystals in the foreground"
+    },
+    {
+      "id": "view-2",
+      "name": "Salt Brine",
+      "src": "assets/salt/salt-brine-sample.webp",
+      "width": 1082,
+      "height": 666,
+      "alt": "Salt crystals in a clear glass bowl, supplied as the Salt Brine category reference"
+    },
+    {
+      "id": "view-3",
+      "name": "Iodized salt",
+      "src": "assets/salt/iodized-salt-sample.webp",
+      "width": 1078,
+      "height": 704,
+      "alt": "Iodized salt sample in a clear glass bowl"
+    },
+    {
+      "id": "view-5",
+      "name": "Industrial salt",
+      "src": "assets/salt/salt-view-5.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Industrial salt sample in a blue bowl with its handwritten reference label"
+    },
+    {
+      "id": "coarse-salt",
+      "name": "Coarse salt",
+      "src": "assets/salt/coarse-salt-sample.webp",
+      "width": 1044,
+      "height": 680,
+      "alt": "Coarse white salt crystals in a clear glass bowl"
+    },
+    {
+      "id": "salt-tablets",
+      "name": "Salt Tablets",
+      "src": "assets/salt/salt-tablets-sample.webp",
+      "width": 826,
+      "height": 496,
+      "alt": "White salt tablets stacked in a pyramid"
+    },
+    {
+      "id": "pdv-salt",
+      "name": "PDV Salt",
+      "src": "assets/salt/pdv-salt-sample.webp",
+      "width": 1054,
+      "height": 710,
+      "alt": "Fine white PDV salt crystals in a clear glass bowl"
+    },
+    {
+      "id": "double-refined-salt",
+      "name": "Double Refined Salt",
+      "src": "assets/salt/refined-salt-sample.webp",
+      "width": 1082,
+      "height": 738,
+      "alt": "White refined salt sample in a clear glass bowl, shown for Double Refined Salt"
+    },
+    {
+      "id": "triple-refined-salt",
+      "name": "Triple Refined Salt",
+      "src": "assets/salt/refined-salt-sample.webp",
+      "width": 1082,
+      "height": 738,
+      "alt": "White refined salt sample in a clear glass bowl, shown for Triple Refined Salt"
+    }
+  ]
+}

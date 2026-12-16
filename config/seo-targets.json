@@ -328,7 +328,12 @@
         "Bulk industrial salt supplier",
         "Non iodized salt supplier",
         "Refined salt exporter India",
-        "Raw salt supplier India"
+        "Coarse salt supplier India",
+        "Salt tablets supplier India",
+        "Salt Brine supplier India",
+        "PDV Salt supplier India",
+        "Double refined salt supplier India",
+        "Triple refined salt supplier India"
       ],
       "application": [
         "Salt for water treatment",
@@ -336,7 +341,9 @@
         "De-icing salt supplier",
         "Industrial brine salt supplier"
       ],
-      "technical": []
+      "technical": [
+        "Coarse salt grain size"
+      ]
     },
     {
       "path": "/products/fly-ash/",

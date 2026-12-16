@@ -250,7 +250,7 @@ PRODUCT_GUIDES = [
         "sections": [
             {
                 "heading": "State the industrial application and grade",
-                "body": "The salt portfolio covers industrial, crystalline, raw, de-icing, and iodized grades. For an industrial RFQ, identify the process and request the specific grade being offered. The portfolio's grade names are starting points; the quotation should state the material and requirements for your own use.",
+                "body": "The salt portfolio includes industrial salt, Salt Brine, salt tablets, PDV Salt, coarse salt, double refined salt, triple refined salt and iodized/non-iodized grades. For an industrial RFQ, identify the process and request the specific grade being offered. The portfolio's grade names are starting points; the quotation should state the material and requirements for your own use.",
                 "points": [
                     "Describe the chemical, water-treatment, utility, or other industrial application.",
                     "State whether your specification requires non-iodized material and how that requirement will be verified.",
