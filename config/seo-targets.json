@@ -1,5 +1,11 @@
 {
   "priority_pages": [
+    "/products/bentonite/",
+    "/products/silica-sand/",
+    "/products/quartz-sand-for-ceramics/",
+    "/products/silica-flour/",
+    "/applications/silica-sand-for-power-plants/",
+    "/applications/quartz-sand-for-ceramics-and-tiles/",
     "/products/hdpe-pipes-fittings/",
     "/products/hdpe-pipes/",
     "/products/hdpe-butt-fusion-fittings/",
@@ -13,18 +19,414 @@
     "/downloads/"
   ],
   "keyword_targets": [
-    {"path": "/", "primary": "industrial minerals supplier india", "secondary": ["hdpe pipes and fittings supplier india", "decorative materials supplier india"]},
-    {"path": "/products/", "primary": "minerals and hdpe pipes supplier india", "secondary": ["industrial minerals supplier", "decorative materials supplier"]},
-    {"path": "/products/hdpe-pipes-fittings/", "primary": "hdpe pipes and fittings supplier india", "secondary": ["hdpe fittings exporter", "hdpe piping catalogue"]},
-    {"path": "/products/hdpe-pipes/", "primary": "hdpe pipe supplier india", "secondary": ["hdpe pipes exporter", "hdpe pipe sizes"]},
-    {"path": "/products/hdpe-butt-fusion-fittings/", "primary": "hdpe butt fusion fittings supplier", "secondary": ["hdpe elbow supplier india", "hdpe tees and reducers"]},
-    {"path": "/products/hdpe-electrofusion-fittings/", "primary": "hdpe electrofusion fittings supplier", "secondary": ["hdpe electrofusion coupler", "electrofusion fittings india"]},
-    {"path": "/products/pebbles/", "primary": "decorative pebbles supplier india", "secondary": ["polished pebbles supplier", "landscaping pebbles exporter"]},
-    {"path": "/products/marble-chips/", "primary": "marble chips supplier india", "secondary": ["white marble chips", "decorative marble chips"]},
-    {"path": "/products/glass-chips/", "primary": "glass chips supplier india", "secondary": ["decorative glass chips", "terrazzo glass chips"]},
-    {"path": "/products/grout-sand/", "primary": "grouting sand supplier india", "secondary": ["coloured grout sand", "grout sand colours"]},
-    {"path": "/products/colour-coated-silica-sand/", "primary": "colour coated silica sand supplier", "secondary": ["coloured silica sand india", "decorative coloured sand"]},
-    {"path": "/products/rubber-granules/", "primary": "rubber granules supplier india", "secondary": ["coloured rubber granules", "black rubber granules"]},
-    {"path": "/downloads/", "primary": "jade waves product catalogue", "secondary": ["hdpe pipe fittings catalogue", "mineral technical data sheets"]}
+    {
+      "path": "/",
+      "primary": "industrial materials exporter india",
+      "secondary": [
+        "industrial minerals supplier India",
+        "industrial raw materials exporter India",
+        "industrial materials supplier from India"
+      ]
+    },
+    {
+      "path": "/products/",
+      "primary": "industrial minerals and materials supplier India",
+      "secondary": [
+        "decorative materials exporter",
+        "industrial piping products supplier"
+      ]
+    },
+    {
+      "path": "/products/hdpe-pipes-fittings/",
+      "primary": "hdpe pipes and fittings supplier india",
+      "secondary": [
+        "HDPE pipes exporter India",
+        "HDPE fittings exporter India",
+        "Industrial plastic piping supplier",
+        "HDPE pipe fittings supplier"
+      ],
+      "application": [
+        "HDPE piping for industrial applications",
+        "HDPE pipes for water supply",
+        "HDPE pipes for irrigation"
+      ],
+      "technical": []
+    },
+    {
+      "path": "/products/hdpe-pipes/",
+      "primary": "hdpe pipe supplier india",
+      "secondary": [
+        "hdpe pipes exporter",
+        "hdpe pipe sizes"
+      ]
+    },
+    {
+      "path": "/products/hdpe-butt-fusion-fittings/",
+      "primary": "hdpe butt fusion fittings supplier",
+      "secondary": [
+        "hdpe elbow supplier india",
+        "hdpe tees and reducers"
+      ]
+    },
+    {
+      "path": "/products/hdpe-electrofusion-fittings/",
+      "primary": "hdpe electrofusion fittings supplier",
+      "secondary": [
+        "hdpe electrofusion coupler",
+        "electrofusion fittings india"
+      ]
+    },
+    {
+      "path": "/products/pebbles/",
+      "primary": "decorative pebbles supplier india",
+      "secondary": [
+        "Pebbles exporter India",
+        "Natural stone pebbles supplier",
+        "Polished pebbles supplier India",
+        "Tumbled stone pebbles",
+        "White decorative pebbles",
+        "Black polished pebbles"
+      ],
+      "application": [
+        "Landscaping pebbles supplier",
+        "Pebbles for architectural landscaping"
+      ],
+      "technical": []
+    },
+    {
+      "path": "/products/marble-chips/",
+      "primary": "marble chips supplier india",
+      "secondary": [
+        "Marble chips exporter India",
+        "Decorative marble chips supplier",
+        "Marble aggregate supplier India",
+        "Coloured marble chips"
+      ],
+      "application": [
+        "Marble chips for terrazzo",
+        "Terrazzo marble aggregate",
+        "Marble chips for decorative flooring",
+        "Marble chips for precast terrazzo"
+      ],
+      "technical": []
+    },
+    {
+      "path": "/products/glass-chips/",
+      "primary": "glass chips supplier india",
+      "secondary": [
+        "Glass chips exporter India",
+        "Decorative glass chips supplier",
+        "Coloured glass chips supplier",
+        "Crushed glass aggregate supplier"
+      ],
+      "application": [
+        "Glass chips for terrazzo",
+        "Terrazzo glass chips supplier",
+        "Glass aggregate for epoxy flooring",
+        "Glass chips for decorative concrete"
+      ],
+      "technical": []
+    },
+    {
+      "path": "/products/grout-sand/",
+      "primary": "grouting sand supplier india",
+      "secondary": [
+        "Grout sand exporter India",
+        "Grout filler sand supplier",
+        "Coloured filler sand"
+      ],
+      "application": [
+        "Silica sand for tile grout",
+        "Sand for grout manufacturing",
+        "Sand for tile joint fillers"
+      ],
+      "technical": [
+        "Grout filler sand 100 mesh",
+        "Grout filler sand 150 mesh"
+      ]
+    },
+    {
+      "path": "/products/colour-coated-silica-sand/",
+      "primary": "colour coated silica sand supplier india",
+      "secondary": [
+        "Coloured silica sand exporter",
+        "Colored quartz sand supplier",
+        "Decorative coloured sand supplier"
+      ],
+      "application": [
+        "Coloured silica sand for epoxy flooring",
+        "Coloured sand for terrazzo",
+        "Quartz sand for decorative flooring",
+        "Decorative quartz aggregate"
+      ],
+      "technical": [
+        "Coloured silica sand 0.5–1 mm"
+      ]
+    },
+    {
+      "path": "/products/rubber-granules/",
+      "primary": "rubber granules supplier india",
+      "secondary": [
+        "Rubber granules exporter India",
+        "SBR rubber granules supplier",
+        "Crumb rubber supplier India",
+        "Recycled rubber granules supplier"
+      ],
+      "application": [
+        "Rubber granules for artificial turf",
+        "Artificial turf infill rubber granules",
+        "Rubber granules for sports fields",
+        "Rubber granules for playground flooring"
+      ],
+      "technical": []
+    },
+    {
+      "path": "/downloads/",
+      "primary": "industrial mineral technical data sheets",
+      "secondary": [
+        "mineral TDS",
+        "certificates of analysis",
+        "industrial product specifications"
+      ]
+    },
+    {
+      "path": "/products/silica-sand/",
+      "primary": "silica sand supplier india",
+      "secondary": [
+        "Silica sand exporter India",
+        "Industrial silica sand supplier",
+        "Bulk silica sand supplier"
+      ],
+      "application": [
+        "Silica sand for glass manufacturing",
+        "Silica sand for water filtration",
+        "Silica sand for artificial turf",
+        "Foundry silica sand supplier"
+      ],
+      "technical": []
+    },
+    {
+      "path": "/products/silica-flour/",
+      "primary": "silica flour supplier india",
+      "secondary": [
+        "Silica flour exporter India",
+        "Ground silica powder supplier",
+        "Micronized silica powder"
+      ],
+      "application": [
+        "Silica flour for ceramics",
+        "Silica flour for paints and coatings"
+      ],
+      "technical": [
+        "Silica flour 80 mesh",
+        "Silica flour 300 mesh",
+        "Silica flour 500 mesh"
+      ]
+    },
+    {
+      "path": "/products/quartz-sand-for-ceramics/",
+      "primary": "quartz sand supplier india",
+      "secondary": [
+        "Quartz sand exporter India",
+        "Quartz powder supplier India",
+        "Quartz grits supplier India",
+        "High purity quartz sand supplier"
+      ],
+      "application": [
+        "Quartz sand for glass manufacturing",
+        "Quartz powder for engineered stone"
+      ],
+      "technical": [
+        "Quartz powder 200 mesh",
+        "Quartz powder 325 mesh",
+        "Quartz powder 400 mesh"
+      ]
+    },
+    {
+      "path": "/products/bentonite/",
+      "primary": "bentonite supplier india",
+      "secondary": [
+        "Bentonite exporter India",
+        "Sodium bentonite supplier India",
+        "Calcium bentonite supplier India",
+        "Bentonite powder supplier",
+        "Bulk bentonite supplier"
+      ],
+      "application": [
+        "Bentonite for foundries",
+        "Bentonite for drilling fluids",
+        "Bentonite for piling",
+        "Bentonite for cat litter"
+      ],
+      "technical": [
+        "Bentonite technical specifications",
+        "Bentonite technical data sheet"
+      ]
+    },
+    {
+      "path": "/products/kaolin--china-clay/",
+      "primary": "kaolin supplier india",
+      "secondary": [
+        "Kaolin exporter India",
+        "China clay supplier India",
+        "China clay exporter India",
+        "Kaolin powder supplier"
+      ],
+      "application": [
+        "Kaolin for ceramics",
+        "China clay for ceramic tiles",
+        "Kaolin for paints and coatings",
+        "Kaolin for paper manufacturing",
+        "Kaolin for porcelain"
+      ],
+      "technical": []
+    },
+    {
+      "path": "/products/feldspar/",
+      "primary": "feldspar supplier india",
+      "secondary": [
+        "Feldspar exporter India",
+        "Sodium feldspar supplier India",
+        "Potassium feldspar supplier India",
+        "Soda feldspar powder supplier",
+        "Potash feldspar powder supplier"
+      ],
+      "application": [
+        "Feldspar for ceramics",
+        "Feldspar for ceramic tiles",
+        "Feldspar for sanitaryware",
+        "Feldspar for glass manufacturing"
+      ],
+      "technical": [
+        "Feldspar powder 200 mesh",
+        "Feldspar powder 325 mesh"
+      ]
+    },
+    {
+      "path": "/products/talc/",
+      "primary": "talc powder supplier india",
+      "secondary": [
+        "Talc powder exporter India",
+        "Industrial talc powder supplier",
+        "Micronized talc powder supplier",
+        "Soapstone powder supplier"
+      ],
+      "application": [
+        "Talc powder for plastics",
+        "Talc powder for paints",
+        "Talc powder for ceramics",
+        "Talc powder for rubber",
+        "Talc powder for cable compounds"
+      ],
+      "technical": []
+    },
+    {
+      "path": "/products/salt/",
+      "primary": "industrial salt supplier india",
+      "secondary": [
+        "Industrial salt exporter India",
+        "Bulk industrial salt supplier",
+        "Non iodized salt supplier",
+        "Refined salt exporter India",
+        "Raw salt supplier India"
+      ],
+      "application": [
+        "Salt for water treatment",
+        "Salt for chemical industries",
+        "De-icing salt supplier",
+        "Industrial brine salt supplier"
+      ],
+      "technical": []
+    },
+    {
+      "path": "/products/fly-ash/",
+      "primary": "fly ash supplier india",
+      "secondary": [
+        "Fly ash exporter India",
+        "Bulk fly ash supplier",
+        "Dry fly ash supplier"
+      ],
+      "application": [
+        "Fly ash for cement manufacturing",
+        "Fly ash for concrete",
+        "Fly ash for bricks and blocks"
+      ],
+      "technical": [
+        "Fly ash chemical composition",
+        "Fly ash specifications"
+      ]
+    },
+    {
+      "path": "/products/copper-slag/",
+      "primary": "copper slag abrasive supplier india",
+      "secondary": [
+        "Copper slag abrasive exporter India",
+        "Copper slag for sandblasting",
+        "Copper slag blasting abrasive",
+        "Copper slag grit supplier",
+        "Copper slag blasting media"
+      ],
+      "application": [
+        "Copper slag for abrasive blasting",
+        "Copper slag for surface preparation"
+      ],
+      "technical": [
+        "Copper slag abrasive grit sizes",
+        "Copper slag abrasive specifications"
+      ]
+    },
+    {
+      "path": "/export-markets/",
+      "primary": "industrial materials export from India",
+      "secondary": [
+        "Indian industrial mineral exporter",
+        "international mineral supply"
+      ]
+    },
+    {
+      "path": "/applications/silica-sand-for-power-plants/",
+      "primary": "Silica sand for power plants",
+      "secondary": [
+        "Boiler bed silica sand",
+        "Silica sand for CFB boilers",
+        "Boiler bed material supplier",
+        "CFB boiler bed material",
+        "Fluidized bed boiler sand",
+        "Silica sand for thermal power plants",
+        "Boiler bed sand specifications",
+        "Boiler bed material replenishment",
+        "Silica sand for power plants in the Philippines"
+      ]
+    },
+    {
+      "path": "/applications/quartz-sand-for-ceramics-and-tiles/",
+      "primary": "Quartz sand for ceramics",
+      "secondary": [
+        "Quartz sand for tiles",
+        "Quartz sand for ceramic tiles",
+        "Ceramic grade quartz sand",
+        "Quartz powder for ceramic manufacturing",
+        "Quartz powder for tiles",
+        "Quartz for porcelain tiles",
+        "Quartz for ceramic bodies",
+        "Quartz for ceramic glazes",
+        "Quartz sand for Vietnam's ceramic industry"
+      ]
+    },
+    {
+      "path": "/vi/ung-dung/cat-thach-anh-cho-gom-su-va-gach-men/",
+      "primary": "Cát thạch anh cho gốm sứ",
+      "secondary": [
+        "Cát thạch anh cho gạch men",
+        "Cát thạch anh",
+        "Bột thạch anh",
+        "Cát thạch anh dùng trong sản xuất gốm sứ",
+        "Bột thạch anh cho ngành gốm sứ",
+        "Nguyên liệu sản xuất gạch men",
+        "Nguyên liệu sản xuất gốm sứ",
+        "Bột thạch anh nhập khẩu từ Ấn Độ",
+        "Bột thạch anh cho gạch men"
+      ]
+    }
   ]
 }

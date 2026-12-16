@@ -31,7 +31,7 @@ class MediaSEOTests(unittest.TestCase):
                 metas = {a.get('property', a.get('name')): a.get('content') for t, a in tags if t == 'meta'}
                 self.assertEqual(metas['og:image'], photo)
                 self.assertEqual(metas['twitter:image'], photo)
-                self.assertEqual(metas['twitter:title'], site.product_ranges.SEO_NAMES[product['slug']]+' Supplier India | Jade Waves')
+                self.assertEqual(metas['twitter:title'], site.sitewide_seo.PRODUCTS[product['slug']]['title'])
                 self.assertEqual(metas['twitter:description'], product['meta_description'])
                 self.assertTrue(metas['og:image:alt'])
                 self.assertEqual(metas['og:image:alt'], metas['twitter:image:alt'])
@@ -106,7 +106,7 @@ class MediaSEOTests(unittest.TestCase):
     def test_pebbles_has_all_31_photos_and_natural_supplier_metadata(self):
         product = next(item for item in schemas(site.render_product_page(pebbles.PRODUCT)) if item['@type'] == 'Product')
         self.assertEqual(product['image'], [site.BASE_URL+'/'+photo['src'] for photo in pebbles.catalogue()])
-        self.assertIn('Supplier in India', pebbles.PRODUCT['seo_title'])
+        self.assertIn('Supplier India', pebbles.PRODUCT['seo_title'])
         for field in ('offers', 'aggregateRating', 'review'): self.assertNotIn(field, product)
 
     def test_core_product_sitemap_uses_the_current_hero_including_bentonite(self):

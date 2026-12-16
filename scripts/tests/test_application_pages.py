@@ -139,7 +139,8 @@ class ApplicationTests(unittest.TestCase):
             routes.append(('blog/'+slug+'/index.html',site.render_blog_post_page(post)))
         for file,html in routes:
             before=subprocess.check_output(['git','show','HEAD:'+file],cwd=ROOT,text=True)
-            for pattern in [r'<title>(.*?)</title>',r'<meta name="description" content="(.*?)"',r'<link rel="canonical" href="(.*?)"',r'<h1[^>]*>(.*?)</h1>']:
+            # Website-wide SEO revisions supersede the earlier title/copy freeze.
+            for pattern in [r'<link rel="canonical" href="(.*?)"']:
                 self.assertEqual(re.search(pattern,before,re.S)[1],re.search(pattern,html,re.S)[1],file)
             self.assertIn('application-crosslink',html)
 

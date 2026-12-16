@@ -45,7 +45,7 @@ class DecorativeGrowthTests(unittest.TestCase):
         self.assertEqual(set(data), set(baseline.SLUGS) - {'pebbles'})
         for slug, questions in data.items():
             html = self.pages[slug]
-            details = re.findall(r'<details\b.*?</details>', html, re.S)
+            details = re.findall(r'<details class="coated-sand-notes".*?</details>', html, re.S)
             self.assertEqual(len(details), 1)
             self.assertNotIn('open', next(a for t, a in Tags(html).tags if t == 'details'))
             self.assertEqual(len(questions), 3)

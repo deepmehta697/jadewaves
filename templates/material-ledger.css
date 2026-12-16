@@ -705,3 +705,9 @@ html.js-reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
   html.js-reveal-ready [data-reveal] { opacity: 1; transform: none; }
   .ml-family-media:hover img, a:hover .ml-arrow, .ml-directory-row:hover .ml-directory-arrow, .ml-family-links a:hover span:last-child { transform: none; }
 }
+
+/* Scoped to the new sourced comparisons; keep two-column references readable. */
+.sitewide-grade-table th { width: auto; }
+.ml-table-wrap .sitewide-grade-table--2 { min-width: 0; }
+.sitewide-grade-table--2 th, .sitewide-grade-table--2 td { width: 50%; overflow-wrap: anywhere; }
+.sitewide-grade-table caption { white-space: normal; }

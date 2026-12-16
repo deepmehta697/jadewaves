@@ -66,7 +66,7 @@ class CopperSlagMediaTests(unittest.TestCase):
         poster = (ROOT/'assets/copper-slag/copper-slag-footage-poster.webp').read_bytes()
         self.assertEqual(poster[:4], b'RIFF')
         self.assertEqual(poster[8:12], b'WEBP')
-        self.assertEqual(site.page_lastmod('/products/copper-slag/'), '2026-10-21')
+        self.assertEqual(site.page_lastmod('/products/copper-slag/'), '2026-12-16')
         html = site.render_product_page(site.PRODUCTS_BY_SLUG['copper-slag'])
         # Publication date is not invented from the phone's recording timestamp.
         self.assertNotIn('"@type": "VideoObject"', html)

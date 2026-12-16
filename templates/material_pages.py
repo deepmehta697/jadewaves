@@ -6,7 +6,7 @@ inquiry behaviour, and the document shell remain a single source of truth.
 
 from html import escape
 import re
-from templates import introductions, rubber_granules, salt_gallery
+from templates import introductions, rubber_granules, salt_gallery, sitewide_seo
 
 
 def _shell(g, title, description, path, content, schema, page_class):
@@ -317,31 +317,29 @@ def _product_evidence(product):
 
 def render_product_page(g, product):
     image, alt = _visual(g, product["slug"])
-    content = _photo_hero(g, product["name"], product.get("short_copy", product["hero_copy"]), image, alt, "Jade Waves Enterprise / " + product["family"], secondary="Read specification", secondary_href="#specification", material=True, proof=[product.get("summary_spec", product["specs"][0]), product["packing"], "COA & TDS", "FCL export handling"])
+    c = product["seo"]
+    content = _photo_hero(g, product.get("seo_h1", product["name"]), product.get("short_copy", product["hero_copy"]), image, alt, "Jade Waves Enterprise / " + product["family"], secondary="Read specification", secondary_href="#specification", material=True, proof=[product.get("summary_spec", product["specs"][0]), product["packing"], "COA & TDS", "FCL export handling"])
     content += f'''<section class="ml-section" id="specification"><div class="ml-container ml-spec-layout">
-      <div>{_heading(g, "Specification snapshot", "Read the grade before the quote.", product.get("specification_copy", "Published references are a starting point. Confirm the required grade and sample COA against your application."))}</div>
+      <div>{_heading(g, "Specification snapshot", sitewide_seo.SPEC_HEADINGS[product["slug"]], product.get("specification_copy", "Published references are a starting point. Confirm the required grade and sample COA against your application."))}</div>
       <div class="ml-table-wrap" data-reveal><table class="ml-spec-table"><caption>{escape(product["name"])} · Grade, form, and supply reference</caption><tbody>{_specification_rows(g, product)}</tbody></table></div>
     </div></section>'''
+    content += sitewide_seo.grade_content(product['slug'])
     if product['slug'] == 'rubber-granules':
         content += rubber_granules.render_colours()
     elif product['slug'] == 'salt':
         content += salt_gallery.render()
-    applications = [(item, "") for item in product["applications"]]
-    checks = ''.join(f'<li>{escape(point)}</li>' for point in product.get("booking_points", product["specs"]))
     evidence = _product_evidence(product)
     documents_class = '' if evidence else ' ml-document-layout--documents-only'
-    content += f'''<section class="ml-section ml-section--applications"><div class="ml-container ml-use-layout">
-      <div>{_heading(g, "Application fit", "Where this material works.")}{_ledger(g, applications)}</div>
-      <aside class="ml-buying-checks" data-reveal><p class="ml-eyebrow">Before ordering</p><h3>Build the technical brief.</h3><ul>{checks}</ul><p>{escape(product["commercial_fit"])}</p></aside>
-    </div></section>
-    <section class="ml-section ml-section--documents" id="technical-documents"><div class="ml-container ml-document-layout{documents_class}">
-      <div>{_heading(g, "Technical evidence", "Documents for your review.", product.get("parameter_docs_copy", "Confirm the applicable grade before approval." if product["slug"] in PARAMETER_SHEETS_ONLY else "TDS and sample COA references for the discussed material. Confirm the applicable grade before approval."))}{_documents(g, product)}</div>
+    content += sitewide_seo.application_content(product['slug'])
+    content += f'''     <section class="ml-section ml-section--documents" id="technical-documents"><div class="ml-container ml-document-layout{documents_class}">
+      <div>{_heading(g, "Technical evidence", c["documents"], product.get("parameter_docs_copy", "Confirm the applicable grade before approval." if product["slug"] in PARAMETER_SHEETS_ONLY else "TDS and sample COA references for the discussed material. Confirm the applicable grade before approval."))}{_documents(g, product)}</div>
       {evidence}
     </div></section>'''
+    content += sitewide_seo.supply_content(product["slug"], "Published packing: " + product["packing"])
     content += _process(g, product, show_photo=False)
     faq_markup, faq_schema = g["render_faq"](product)
     faq_markup = faq_markup.replace('class="faq-item"', 'class="ml-faq"')
-    content += f'<section class="ml-section"><div class="ml-container">{_heading(g, "Buyer questions", "Before you confirm supply.")}<div class="ml-faq-list">{faq_markup}</div></div></section>'
+    content += f'<section class="ml-section"><div class="ml-container">{_heading(g, "Buyer questions", c["h1"].split(" Supplier")[0] + " Purchasing FAQs")}<div class="ml-faq-list">{faq_markup}</div></div></section>'
     guides = [post for post in _current_posts(g) if post["product_slug"] == product["slug"]]
     if guides:
         content += f'<section class="ml-section ml-section--guides"><div class="ml-container">{_heading(g, "Buyer guides", "Prepare your material brief.", "Review grade selection, sample checks, and the questions to include in your inquiry.")}{_journal_rows(g, guides)}</div></section>'
@@ -375,19 +373,19 @@ def render_product_page(g, product):
 
 
 def render_export_markets_page(g):
-    content = _editorial_hero(g, "Markets open for enquiries", "Discuss your destination.", "Supply enquiries are welcome from buyers across the Gulf, Southeast Asia, Mauritius and Maldives. Confirm product availability, destination requirements and shipment terms with our team.", "/assets/container-loading-wide.jpeg", "Bagged minerals · Container loading")
+    content = _editorial_hero(g, "Markets open for enquiries", "Discuss your destination.", "Discuss industrial materials export from India for Vietnam, the Philippines, Maldives, Mauritius and other international markets. Confirm product availability, destination requirements and shipment terms with our team.", "/assets/container-loading-wide.jpeg", "Bagged minerals · Container loading")
     regions = [
         ("Gulf", "UAE · Saudi Arabia · Oman · Qatar · Bahrain", "Confirm specification, packing, shipment basis, and the destination port before cargo planning.", ["Application and chemistry limits", "Bag size and unloading requirements", "Commercial terms and dispatch timing"]),
         ("Southeast Asia", "Vietnam · Thailand · Philippines · Malaysia · Singapore", "Start with the end use, then narrow the chemistry and sizing for your glass, ceramic, or industrial process.", ["Required grain or mesh range", "Sample and technical review", "Trial and repeat order volume"]),
         ("Indian Ocean", "Mauritius · Maldives", "Align the shipment quantity and packing with available storage, unloading, and vessel planning.", ["Discharge port and handling constraints", "Packing and container loading plan", "Document set and delivery window"]),
     ]
-    content += f'<section class="ml-section"><div class="ml-container">{_heading(g, "Destination briefing", "Different ports. The same attention to detail.")}<div class="ml-regions">'
+    content += f'<section class="ml-section"><div class="ml-container">{_heading(g, "Destination briefing", "Different ports. The same attention to detail.", "International mineral supply starts with an agreed grade, sample and destination brief. Confirm the import document requirements and shipment basis with our team in India.")}<div class="ml-regions">'
     for index, (region, countries, copy, checks) in enumerate(regions, start=1):
         content += f'<article class="ml-region" data-reveal><span class="ml-ledger-number">{index:02d}</span><div><h3>{escape(region)}</h3><p class="ml-region-countries">{escape(countries)}</p></div><div><p>{escape(copy)}</p><ul>{"".join(f"<li>{escape(item)}</li>" for item in checks)}</ul></div></article>'
-    content += '</div></div></section>' + _process(g) + _brief(g)
+    content += '</div></div></section><div class="ml-container"><p>Before preparing a destination enquiry, review our <a href="/industrial-minerals-exporter-india/">company profile and specification-led export process</a>.</p></div>' + _process(g) + _brief(g)
     description = "Discuss industrial mineral supply enquiries for Gulf, Southeast Asian and Indian Ocean markets. Confirm product availability, packing and destination requirements."
     schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Markets Open for Enquiries", "description": description, "url": g["BASE_URL"] + "/export-markets/"}, _breadcrumbs(g, [("Markets Open for Enquiries", "/export-markets/")])]
-    return _shell(g, "Export Market Enquiries | Jade Waves Enterprise", description, "/export-markets/", content, schema, "page-export-markets")
+    return _shell(g, "Industrial Materials Export from India | Market Enquiries", description, "/export-markets/", content, schema, "page-export-markets")
 
 
 def render_exporter_profile_page(g):
@@ -407,9 +405,9 @@ def render_exporter_profile_page(g):
       <figure class="ml-editorial-media" data-reveal><img src="/assets/optimized/manual-sorting.jpg" alt="Sorting quartz material before processing" loading="lazy" /><figcaption>Material sorting / Grade preparation</figcaption></figure>
     </div></section>'''
     content += _process(g) + _brief(g)
-    description = "Industrial mineral exporter from India with clear specification handling and dependable export follow-through."
-    schema = [{"@context": "https://schema.org", "@type": "AboutPage", "name": "Industrial Minerals Exporter India", "description": description, "url": g["BASE_URL"] + "/industrial-minerals-exporter-india/"}, _organization(g), _breadcrumbs(g, [("Industrial Minerals Exporter India", "/industrial-minerals-exporter-india/")])]
-    return _shell(g, "Industrial Minerals Exporter from India | Jade Waves Enterprise", description, "/industrial-minerals-exporter-india/", content, schema, "page-exporter-profile")
+    description = "Meet Jade Waves Enterprise in Ahmedabad. Review our specification-led material evaluation, packing and export coordination process before an enquiry."
+    schema = [{"@context": "https://schema.org", "@type": "AboutPage", "name": "Jade Waves Enterprise Company Profile", "description": description, "url": g["BASE_URL"] + "/industrial-minerals-exporter-india/"}, _organization(g), _breadcrumbs(g, [("Industrial Minerals Exporter India", "/industrial-minerals-exporter-india/")])]
+    return _shell(g, "Jade Waves Company Profile | Industrial Materials Export Process", description, "/industrial-minerals-exporter-india/", content, schema, "page-exporter-profile")
 
 
 def render_meet_deep_redirect(g):
@@ -462,7 +460,7 @@ def render_blog_post_page(g, post):
     content = f'''<header class="ml-article-header"><div class="ml-container">
       <nav class="ml-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Buyer guides</a></nav>
       <p class="ml-eyebrow" data-reveal>{escape(post["eyebrow"])}</p><h1 data-reveal>{visible_title}</h1><p class="ml-article-summary" data-reveal>{escape(post["summary"])}</p>
-      <div class="ml-article-meta"><span>Jade Waves Enterprise / Buyer guide</span>{date_markup}<a class="ml-text-link" href="/products/{escape(product["slug"])}/">{escape(product["name"])} technical reference <span aria-hidden="true">↗</span></a></div>
+      <div class="ml-article-meta"><span>Jade Waves Enterprise / Buyer guide</span>{date_markup}<a class="ml-text-link" href="/products/{escape(product["slug"])}/">{escape(product["seo_h1"])} <span aria-hidden="true">↗</span></a></div>
     </div></header>
     <section class="ml-section ml-section--article"><div class="ml-container ml-article-layout"><article class="ml-reading ml-article">'''
     for section in post["sections"]:
@@ -482,6 +480,7 @@ def render_blog_post_page(g, post):
     if post['slug'] in {'quartz-sand-supplier-india-vietnam-buyers-guide', 'silica-sand-exporter-from-india'}:
         from templates.application_pages import contextual_link
         content += contextual_link(product['slug'])
+    content += '<div class="ml-container application-crosslink"><p>Continue the technical review: ' + ' · '.join(f'<a href="{href}">{escape(label)}</a>' for label,href in product["seo"]["links"]) + '</p></div>'
     content += _brief(g, product["name"])
     path = f'/blog/{post["slug"]}/'
     schema = [

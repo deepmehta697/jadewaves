@@ -66,9 +66,9 @@ class ColourCoatedSandTests(unittest.TestCase):
         self.assertNotIn('noindex', self.html)
         self.assertIn('rel="canonical" href="' + site.BASE_URL + coated.PATH + '"', self.html)
         self.assertIn(site.GA4_MEASUREMENT_ID, self.html)
-        self.assertEqual(site.page_lastmod(coated.PATH), '2026-10-20')
-        self.assertEqual(site.page_lastmod('/products/silica-sand/'), '2026-10-20')
-        self.assertEqual(site.page_lastmod('/products/feldspar/'), '2026-10-20')
+        self.assertEqual(site.page_lastmod(coated.PATH), '2026-12-16')
+        self.assertEqual(site.page_lastmod('/products/silica-sand/'), '2026-12-16')
+        self.assertEqual(site.page_lastmod('/products/feldspar/'), '2026-12-16')
 
     def test_image_and_script_paths_follow_the_real_site_base(self):
         self.assertIn("document.write('<base href=\"' + baseHref + '\">');", self.html)

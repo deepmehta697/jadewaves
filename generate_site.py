@@ -675,6 +675,8 @@ PRODUCTS_BY_SLUG = {product["slug"]: product for product in PRODUCTS}
 # Preserve the eleven core minerals and their buyer-guide contracts. Decorative
 # materials are additional, independently rendered catalogue pages.
 CATALOGUE_PRODUCTS = PRODUCTS + [pebbles.PRODUCT, colour_coated_sand.PRODUCT] + decorative_products.PRODUCTS
+from templates import sitewide_seo
+sitewide_seo.apply_product_data(CATALOGUE_PRODUCTS)
 CATALOGUE_BY_SLUG = {product['slug']: product for product in CATALOGUE_PRODUCTS}
 
 PRODUCT_FAMILIES = [
@@ -732,7 +734,7 @@ HOME_FEATURED = ["silica-sand", "quartz-sand-for-ceramics", "feldspar"]
 BLOGS = [
     {
         "slug": "quartz-sand-supplier-india-vietnam-buyers-guide",
-        "title": "Quartz Sand Supplier from India: Buyer Checklist for Vietnam Ceramics and Glass Teams",
+        "title": "Quartz Procurement Checklist for Vietnam Ceramics and Glass Teams",
         "eyebrow": "Quartz Sand / Vietnam / Ceramics-Glass",
         "summary": "What import buyers should confirm before RFQ when sourcing quartz sand, grits, and powder from India.",
         "marquee_title": "Quartz Sand for Vietnam Buyers",
@@ -751,7 +753,7 @@ BLOGS = [
             },
             {
                 "heading": "Lock sizing and consistency before commercial terms",
-                "body": "Most trial failures happen due to particle distribution mismatch, not because the product name was wrong.",
+                "body": "Particle distribution can affect trial acceptance. Define incoming form, sieve distribution and process requirements rather than relying on a product name.",
                 "points": [
                     "Specify required grain/mesh range and tolerance.",
                     "Confirm moisture expectation at dispatch stage.",
@@ -958,7 +960,7 @@ BLOGS = [
     },
     {
         "slug": "potassium-feldspar-supplier-for-ceramic-tiles",
-        "title": "Potassium Feldspar Supplier for Ceramic Tiles: Export-Ready Supply for Manufacturers",
+        "title": "Potassium Feldspar for Ceramic Tiles: Formulation and Import Checks",
         "display_title_lines": [
             "Potassium Feldspar for Ceramic Tiles",
             "Export-Ready Supply",
@@ -966,7 +968,7 @@ BLOGS = [
         "eyebrow": "Potassium Feldspar / Ceramic Tiles",
         "summary": "A direct buyer guide for ceramic tile manufacturers reviewing potassium feldspar grade fit, particle size alignment, and export handling from India.",
         "marquee_title": "Potassium Feldspar for Ceramic Tiles",
-        "seo_title": "Potassium Feldspar for Ceramic Tiles from India | Jade Waves",
+        "seo_title": "Potassium Feldspar for Tiles: Technical Buyer Guide | Jade Waves",
         "meta_description": "Review potassium feldspar from India for ceramic tiles. Confirm K2O, iron limits, mesh, sample alignment, packing, and shipment plans before placing an order.",
         "product_slug": "feldspar",
         "sections": [
@@ -1299,11 +1301,11 @@ BLOGS = [
     },
     {
         "slug": "quartz-powder-supplier-for-engineered-stone",
-        "title": "Quartz Powder Supplier for Engineered Stone: What We Supply",
+        "title": "Quartz Powder for Engineered Stone: Grade and Trial Checklist",
         "eyebrow": "Quartz Powder / Engineered Stone",
         "summary": "A direct supply guide for engineered stone buyers reviewing available forms, sizes, quality focus, and export handling from India.",
         "marquee_title": "Quartz Powder for Engineered Stone",
-        "seo_title": "Quartz Powder for Engineered Stone: Buyer Guide | Jade Waves",
+        "seo_title": "Quartz Powder for Engineered Stone: Trial Guide | Jade Waves",
         "meta_description": "Review quartz powder from India for engineered stone. Confirm particle size, chemistry, whiteness, trial requirements, packing, and export terms before order.",
         "product_slug": "quartz-sand-for-ceramics",
         "sections": [
@@ -1354,11 +1356,11 @@ BLOGS = [
     },
     {
         "slug": "silica-sand-exporter-from-india",
-        "title": "Silica Sand Exporter from India: What We Supply",
+        "title": "Silica Sand Export Checklist: Grades, Packing and Shipment Terms",
         "eyebrow": "Silica Sand / Export Supply",
         "summary": "A direct supply guide for import buyers reviewing silica sand forms, application fit, quality focus points, and export handling from India.",
         "marquee_title": "Silica Sand Exporter from India",
-        "seo_title": "Silica Sand Exports from India: Buyer Guide | Jade Waves",
+        "seo_title": "Silica Sand Export Checklist & Buyer Guide | Jade Waves",
         "meta_description": "A guide to silica sand export supply from India. Review available forms, application fit, grain size, chemistry, packing, and shipment planning for imports.",
         "product_slug": "silica-sand",
         "sections": [
@@ -1468,6 +1470,17 @@ ALL_BLOGS = BLOGS
 BLOGS = [post for post in BLOGS if post["slug"] in CORE_BLOG_SLUGS] + PRODUCT_GUIDES
 
 CURRENT_BLOG_SLUGS = CORE_BLOG_SLUGS + PRODUCT_GUIDE_SLUGS
+for post in BLOGS:
+    post["date_modified"] = "2026-12-16"
+    if post['slug']=='silica-sand-exporter-from-india':
+        post.update(summary='Prepare a silica sand export brief that connects an accepted sample to the packing, document and receiving plan.', meta_description='Silica sand export checklist for import teams: sample identity, agreed grade, packing, shipment terms, receiving checks and document requirements.')
+        post['sections'].append({'heading':'Carry acceptance evidence into the shipment brief','body':'Record the accepted sample identifier, sieve distribution, chemistry limits and test methods in the purchase specification. List the required invoice, packing list, origin documentation and any agreed lot report. Your importer or customs adviser should confirm destination-specific requirements; a sample COA does not establish the content of every future shipment.','points':['Assign responsibility for sampling and any independent verification.','Agree moisture protection, unloading and the receiving inspection plan.','Confirm shipment terms and document availability before booking.']})
+    elif post['slug']=='quartz-powder-supplier-for-engineered-stone':
+        post.update(summary='Build a quartz powder trial brief around the binder system, filler distribution, colour and acceptance evidence.', meta_description='Quartz powder for engineered stone: compare incoming form, particle distribution, colour, binder compatibility and trial evidence before bulk acceptance.')
+        post['sections'].append({'heading':'Separate powder qualification from the grit blend','body':'Define the powder residue or particle-distribution method independently of the coarse grit blend. Record resin type, preparation and processing conditions with the sample identifier. Evaluate dispersion, colour and the tests set by your formulation team; a quartz purity reference alone cannot establish the behaviour of the finished slab.','points':['Compare powder and grits using their separate parameter sheets.','Agree moisture, foreign-particle and colour acceptance methods.','Retain the accepted formulation and sample record for repeat-order review.']})
+    elif post['slug']=='potassium-feldspar-supplier-for-ceramic-tiles':
+        post.update(summary='Evaluate potash feldspar in a tile formulation before agreeing the chemistry, fineness and import brief.', meta_description='Potassium feldspar for ceramic tiles: define alkali contribution, iron, fineness, firing-trial conditions and sample acceptance for your formulation.')
+        post['sections'].append({'heading':'Record the firing-trial basis','body':'Identify body or glaze use, preparation route, fineness and the firing cycle. Keep the selected feldspar grade and sample identity alongside fired colour, shrinkage and absorption observations required by your technical team. Reference firing results are not a prediction for a different formulation or kiln cycle.','points':['Compare the selected potash grade with the sodium alternative only through a defined trial.','State chemistry and size acceptance separately.','Agree the evidence needed for subsequent supply.']})
 
 # Persist editorial dates in source; builds must never imply republication.
 # These are the first documented publication of these exact guide URLs in this
@@ -1558,6 +1571,7 @@ PAGE_LASTMOD = {
     "/products/salt/": "2026-10-21",
 }
 
+PAGE_LASTMOD.update({path: "2026-12-16" for path in ["/", "/products/", "/downloads/", "/export-markets/", "/industrial-minerals-exporter-india/", "/blog/", product_ranges.HDPE_PATH, *application_pages.PAGES, *[f"/products/{p['slug']}/" for p in CATALOGUE_PRODUCTS]]})
 
 def page_lastmod(path: str) -> str | None:
     post = next((post for post in BLOGS if path == f"/blog/{post['slug']}/"), None)
@@ -1697,7 +1711,14 @@ def analytics_snippet() -> str:
           window.dataLayer = window.dataLayer || [];
           function gtag(){{dataLayer.push(arguments);}}
           gtag('js', new Date());
-          gtag('config', '{GA4_MEASUREMENT_ID}');
+          // Retain campaign-code attribution without passing arbitrary query text.
+          var measurementUrl = new URL(window.location.origin + window.location.pathname);
+          var campaignParams = new URLSearchParams(window.location.search);
+          ['utm_source','utm_medium','utm_campaign','utm_id','utm_content','utm_term'].forEach(function(key){{
+            var value = campaignParams.get(key) || '';
+            if (/^[a-zA-Z0-9._~-]{{1,80}}$/.test(value)) measurementUrl.searchParams.set(key,value);
+          }});
+          gtag('config', '{GA4_MEASUREMENT_ID}', {{page_location:measurementUrl.href, page_referrer:document.referrer ? new URL(document.referrer).origin : ''}});
         </script>
         """
     ).strip()
@@ -1730,6 +1751,10 @@ def page_shell(title: str, meta_description: str, path: str, body: str, schema: 
                   ('' if 'id=' in match.group(1) else ' id="main-content"') +
                   ('' if 'tabindex=' in match.group(1) else ' tabindex="-1"') + '>', body, count=1)
     body = enhance_images(body)
+    if not any(item.get('@type') in {'WebPage','CollectionPage','AboutPage','ContactPage'} for item in schema):
+        schema.append({'@context':'https://schema.org','@type':'WebPage','@id':page_url+'#page','url':page_url,'name':title,'description':meta_description,'isPartOf':{'@id':BASE_URL+'/#website'}})
+    if path == '/':
+        schema.append({'@context':'https://schema.org','@type':'WebSite','@id':BASE_URL+'/#website','name':CONTACT['company'],'url':BASE_URL+'/'})
     schema_blob = json.dumps(schema, ensure_ascii=False)
     tracking_markup = analytics_snippet()
     decorative_path = path in {'/products/pebbles/', '/products/glass-chips/',
@@ -1883,6 +1908,8 @@ def sentence_fragment(text: str) -> str:
 
 
 def render_faq(product: dict) -> tuple[str, list[dict]]:
+    if product.get("seo"):
+        return sitewide_seo.faq(product["slug"])
     booking_points = product.get("booking_points", product["specs"])
     faqs = [
         {
@@ -1973,7 +2000,7 @@ def render_blog_post_page(post: dict) -> str:
 
 
 STYLES = (ROOT / "templates" / "material-ledger.css").read_text(encoding="utf-8").strip() + '\n' + (ROOT / 'templates/product-ranges.css').read_text().strip()
-SCRIPT = (ROOT / "templates" / "material-ledger.js").read_text(encoding="utf-8").strip()
+SCRIPT = (ROOT / "templates" / "material-ledger.js").read_text(encoding="utf-8").strip() + "\n" + (ROOT / "templates" / "buyer-analytics.js").read_text(encoding="utf-8").strip()
 
 
 def render_robots() -> str:

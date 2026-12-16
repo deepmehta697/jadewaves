@@ -26,12 +26,13 @@ POWER = {
   ('Boiler & fuel','Material behaviour depends on the combustion system and fuel ash.','OEM/model, CFB or BFB, fuel mix and known bed issues.'),
   ('Particle size distribution','Fines and oversize influence fluidization, carryover and bed inventory.','Sieve-by-sieve limits, test method and permitted out-of-range fractions.'),
   ('Chemical composition','SiO₂ alone does not establish suitability; impurities and fuel interaction also matter.','Required SiO₂ and impurity limits, including alkalis, with analytical methods.'),
+  ('Bulk density','Bed inventory and receiving calculations need an agreed density basis.','Required loose or tapped bulk density, method and acceptance limits.'),
   ('Thermal behaviour','Silica can interact with alkali-rich ash and contribute to agglomeration.','Operating envelope and any plant-required sintering or compatibility assessment.'),
   ('Moisture & handling','Receiving, storage and feeding arrangements affect acceptance.','Moisture limit, contamination controls and unloading conditions.')],
  'details':[
   ('Particle size distribution','Specify a distribution, not just a mesh name.','Provide the required sieve series, retained/passing limits and sampling method. The plant should assess fines generation and carryover during its trial; the published silica size options are a starting point for discussion, not proof of boiler compatibility.'),
   ('Chemical composition','Read the chemistry in its operating context.','Compare a current, identified sample with your agreed limits. For biomass or other alkali-rich fuels, the boiler team should review ash–bed interaction. High silica content is not a guarantee against sintering or agglomeration.')],
- 'quality_title':'Batch consistency & quality assurance',
+ 'quality_title':'Quality Assurance and Material Evaluation',
  'loading_title':'Initial Bed Loading and Bed Material Replenishment',
  'loading':[
   'Identify whether the requirement is for initial bed loading, a trial consignment or ongoing boiler bed material replenishment. Your plant or OEM defines the initial charge and accepted bed-material specification.',
@@ -93,6 +94,7 @@ QUARTZ = {
   ('Iron & colouring impurities','Colour-sensitive bodies and glazes require controlled impurity levels.','Fe₂O₃ and other relevant limits, plus your fired-colour criteria.'),
   ('Whiteness / colour','An incoming L value or visual reference differs from the fired result.','Measurement method, sample preparation and an approved reference.'),
   ('Particle size & residue','Coarse grains and fine powder behave differently during preparation and firing.','Sieve/residue limits or laser PSD method; do not rely on mesh alone.'),
+  ('Loss on ignition','LOI describes mass change under defined heating conditions and needs its own method.','Required LOI limit, temperature and reporting basis; confirm the selected grade result.'),
   ('Moisture & contamination','Handling and unwanted foreign material can affect preparation.','Moisture limits, receiving controls and agreed packing.')],
  'details':[
   ('Quartz sand, grains & powder','Choose the form for your preparation route.','The quartz product range includes sand, grits and powder, with separate published parameter files for Quartz Grits Q1, Quartz Grits Q2 and Quartz Powder. Discuss whether you mill incoming grains or require a finer feed; a form or grade label alone does not establish its suitability for your body or glaze.'),
@@ -155,6 +157,7 @@ VI = {
   ('Sắt & tạp chất tạo màu','Xương và men nhạy màu cần kiểm soát các tạp chất liên quan.','Giới hạn Fe₂O₃, các tạp chất khác và tiêu chí màu sau nung.'),
   ('Độ trắng / màu','Giá trị L hoặc màu nguyên liệu đầu vào khác với kết quả sau nung.','Phương pháp đo, cách chuẩn bị mẫu và mẫu chuẩn đã chấp thuận.'),
   ('Cỡ hạt & lượng sót sàng','Hạt thô và bột mịn có hành vi khác nhau khi chuẩn bị, nung.','Giới hạn sàng, lượng sót hoặc phương pháp đo PSD bằng laser; không chỉ nêu số mesh.'),
+  ('Hao hụt khi nung (LOI)','Đánh giá thay đổi khối lượng theo điều kiện nung và phương pháp thử xác định.','Giới hạn LOI, nhiệt độ thử và kết quả của cấp chất lượng được đề xuất.'),
   ('Độ ẩm & nhiễm bẩn','Điều kiện bảo quản và vật lạ có thể ảnh hưởng đến chuẩn bị phối liệu.','Giới hạn độ ẩm, kiểm soát khi nhận hàng và quy cách đóng bao.')],
  'details':[
   ('Cát, hạt & bột thạch anh','Chọn dạng vật liệu theo quy trình chuẩn bị.','Danh mục thạch anh gồm cát, hạt và bột, với tài liệu thông số riêng cho Quartz Grits Q1, Quartz Grits Q2 và Quartz Powder. Hãy cho biết nhà máy nghiền hạt đầu vào hay cần nguyên liệu mịn hơn. Tên dạng hoặc cấp vật liệu chưa chứng minh độ phù hợp cho xương hoặc men.'),
@@ -193,4 +196,6 @@ VI = {
   ('Thông số Quartz Powder (tiếng Anh)','/assets/grade-sheets/quartz-powder-c-parameter-sheet.pdf'),
   ('Hướng dẫn nhập khẩu cho Việt Nam (tiếng Anh)','/blog/quartz-sand-supplier-india-vietnam-buyers-guide/')],
 }
+VI['market'].append('Với nhu cầu cát thạch anh nhập khẩu từ Ấn Độ hoặc bột thạch anh nhập khẩu từ Ấn Độ, hãy gửi chỉ tiêu hóa học, cỡ hạt và cảng đến. Nhà cung cấp cát thạch anh cần xác nhận cấp chất lượng, mẫu đối chiếu và điều kiện giao hàng cho từng yêu cầu.')
+VI['overview'][2].append('Cát thạch anh dùng trong sản xuất gốm sứ và bột thạch anh cho ngành gốm sứ cần được đánh giá theo phối liệu và chu trình nung. Đây là nguyên liệu sản xuất gạch men và nguyên liệu sản xuất gốm sứ; tiêu chí nghiệm thu phải phù hợp với quy trình của nhà máy.')
 PAGES = {p['path']:p for p in (POWER,QUARTZ,VI)}

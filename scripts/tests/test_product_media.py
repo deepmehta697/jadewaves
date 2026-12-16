@@ -53,7 +53,7 @@ class ProductMediaTests(unittest.TestCase):
                 if product['slug'] != 'bentonite':
                     self.assertEqual((video['width'], video['height']), ('540', '960'))
                     self.assertIn('ml-product-video--portrait', html)
-                expected_date = '2026-10-21' if product['slug'] == 'copper-slag' else '2026-10-20'
+                expected_date = '2026-12-16'
                 self.assertEqual(site.page_lastmod(f"/products/{product['slug']}/"), expected_date)
 
     def test_img_3350_is_exclusive_to_quartz_across_all_product_pages(self):

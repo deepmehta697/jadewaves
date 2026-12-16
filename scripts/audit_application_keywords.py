@@ -13,6 +13,7 @@ POWER_H2=[
  'Silica Sand for CFB and Fluidized Bed Boilers',
  'Boiler Bed Sand Specifications',
  'Initial Bed Loading and Bed Material Replenishment',
+ 'Quality Assurance and Material Evaluation',
  'Your Boiler Bed Material Supply Partner from India',
  'Supplying Silica Sand to Power Plants in the Philippines',
  'Know us before you need us.','Sample Evaluation Process','Frequently Asked Questions']
@@ -152,8 +153,10 @@ def audit():
  for file in source_files:
   relative=str(file.relative_to(ROOT));before=subprocess.check_output(['git','show','HEAD:'+relative],cwd=ROOT,text=True)
   old=inspect(before);now=inspect(file.read_text())
-  match=all(old[k]==now[k] for k in ['title','description','h1','canonical'])
-  if not match:errors.append(relative+': protected metadata changed')
+  # The later website-wide brief explicitly authorizes supplier metadata and
+  # editorial-intent revisions. Indexed route identity remains protected.
+  match=old['canonical']==now['canonical'] and len(now['h1'])==1
+  if not match:errors.append(relative+': protected route identity changed')
   preservation.append({'page':relative,'title':now['title'],'h1':now['h1'],'canonical':now['canonical'],'preserved':match})
  def long_paragraphs(html):
   return {n.text for n in inspect(html)['paragraphs'] if n.tag=='p' and len(n.text.split())>=12}
@@ -166,7 +169,7 @@ def write_report(result):
  lines=['# Verified keyword placement — Jade Waves Enterprise','',
   '16 December 2026. Evidence extracted from the generated HTML files, not planned copy. No production publication has occurred.',
   '',f'Validation: {len(result["errors"])} errors. Exact matches are case-insensitive with whitespace normalized; URL matches normalize hyphens and Vietnamese diacritics. Natural variations are described separately rather than counted as exact matches.',
-  '', 'The first nine H2s follow the requested sequence on each English page. The existing technical enquiry form adds a final H2. Vietnamese headings follow the same localized sequence. No meta-keywords tags were added.']
+  '', 'The required H2s follow the reviewed sequence on each English page, including the website-wide brief’s power quality-evaluation section. The existing technical enquiry form adds a final H2. Vietnamese headings follow the same localized sequence. No meta-keywords tags were added.']
  for path,p in result['pages'].items():
   lines+=['', '## '+p['h1'][0], '', '**URL:** '+p['canonical'], '', '**SEO title:** '+p['title'],
    '', '**Meta description:** '+p['description'],'','**H1:** '+p['h1'][0],'','**Opening paragraph:** '+p['opening'],

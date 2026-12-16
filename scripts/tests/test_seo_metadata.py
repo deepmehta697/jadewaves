@@ -50,7 +50,7 @@ class SEORegressionTests(unittest.TestCase):
         for post in PRODUCT_GUIDES:
             with self.subTest(post=post['slug']):
                 self.assertEqual(site.article_dates(post).get('datePublished'), '2026-10-13')
-                self.assertEqual(site.article_dates(post).get('dateModified'), '2026-10-13')
+                self.assertEqual(site.article_dates(post).get('dateModified'), '2026-12-16')
 
     def test_unknown_dates_are_omitted(self):
         self.assertEqual(site.article_dates({'slug': 'not-a-published-guide'}), {})

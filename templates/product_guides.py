@@ -40,7 +40,7 @@ PRODUCT_GUIDES = [
             },
             {
                 "heading": "Read chemistry as a grade reference",
-                "body": "The published product record reports SiO2 at 99.10% and Fe2O3 at 0.036%. These are reference figures for discussion. Ask which chemistry limits apply to the powder being quoted and whether the sample documentation contains measured results for that specific grade.",
+                "body": "The current Grade A parameter sheet reports SiO2 at 99.04% and Fe2O3 at 0.02%; Grade B reports SiO2 at 98.87% and Fe2O3 at 0.02%. Compare the identified sheet and sample. Grade A physical LOI (0.47%) and chemical LOI (0.36%) are separately reported; agree the method and acceptance basis rather than selecting one without context.",
                 "points": [
                     "List your required SiO2 and impurity limits, including Fe2O3 where it is part of your acceptance brief.",
                     "Confirm how whiteness and moisture will be reported if your formulation requires those checks.",
@@ -88,7 +88,7 @@ PRODUCT_GUIDES = [
             },
             {
                 "heading": "Clarify the conditions behind a reported value",
-                "body": "The reference sheet lists moisture at 14% maximum, liquid limit at 450 minimum, gel index at 60 minimum, and Marsh funnel viscosity at 50 seconds minimum. The product record also names pH at a 2% suspension. Ask the supplier to confirm the applicable grade, units, methods, and preparation conditions before adopting any of these as acceptance limits.",
+                "body": "The drilling and piling TDS lists moisture at 14% maximum, liquid limit at 450% minimum, gel index at 60 mL minimum, and Marsh funnel viscosity at 50 seconds minimum. These values do not qualify foundry or absorbent grades. The product record also names pH at a 2% suspension. Ask the supplier to confirm the applicable grade, units, methods, and preparation conditions before adopting any of these as acceptance limits.",
                 "points": [
                     "Request units and test methods for liquid limit, gel index, and any filtrate-loss requirement.",
                     "For slurry trials, record the concentration, preparation sequence, water used, and measurement timing in your test brief.",
@@ -97,7 +97,7 @@ PRODUCT_GUIDES = [
             },
             {
                 "heading": "Use an application-specific acceptance sheet",
-                "body": "Make the trial answer a defined buying question. For a drilling or civil slurry, your team can specify the required slurry checks. For foundry, sealing, or absorbent work, ask the process owner to set the relevant evaluation. The representative sample COA is a starting document for that discussion.",
+                "body": "Make the trial answer a defined buying question. For a drilling or civil slurry, your team can specify the required slurry checks. For foundry, sealing, or absorbent work, ask the process owner to set the relevant evaluation. Request grade-specific evidence for that discussion; the drilling and piling TDS is not a foundry or absorbent approval.",
                 "points": [
                     "Have the process owner list the measurements and observations required for approval.",
                     "Record the sample identifier, offered grade, form, and preparation conditions with the results.",
@@ -145,7 +145,7 @@ PRODUCT_GUIDES = [
             },
             {
                 "heading": "Ask what the whiteness figures describe",
-                "body": "The published product record reports whiteness at 86.17 and L* at 94.48. Treat those as separately named reference measurements and request their methods and sample preparation. The representative china clay COA lists appearance and form; ask for measured optical results if your approval depends on them.",
+                "body": "The published product record reports whiteness at 86.17 and L* at 94.48. Treat those as separately named reference measurements and request their methods and sample preparation. The main China Clay sample and MIX-82 results are separate references. Request measured optical results and the exact sample identity if your approval depends on them.",
                 "points": [
                     "Name the whiteness or brightness measurement and minimum result required by your process.",
                     "Ask whether the offered grade's optical report uses the same method as your existing specification.",
@@ -154,7 +154,7 @@ PRODUCT_GUIDES = [
             },
             {
                 "heading": "Pair chemistry with particle checks",
-                "body": "Published reference values include Fe2O3 at 0.29% and Al2O3 at 37.01%. The product record also gives a residue figure at 240# after two minutes of grinding. Ask which chemistry limits and particle test conditions apply to the supplied form being quoted, then obtain results for the proposed sample.",
+                "body": "Published reference values include Fe2O3 at 0.29% and Al2O3 at 37.01%. The China Clay sheet also reports 0.13% residue at 240# after two minutes of grinding, which is a preparation-specific result rather than a universal supplied-powder specification. Ask which chemistry limits and particle test conditions apply to the supplied form being quoted, then obtain results for the proposed sample.",
                 "points": [
                     "List the SiO2, Al2O3, Fe2O3, or other chemistry checks your approval process requires.",
                     "If using the residue reference, ask for the sieve designation, units, grinding preparation, and test method.",
@@ -220,7 +220,7 @@ PRODUCT_GUIDES = [
             },
             {
                 "heading": "Translate the formulation trial into an order specification",
-                "body": "Agree the test formulation and observations before evaluating the sample. Retain the sample identity, particle report, optical report, and process results together. The current product packing reference is jumbo bags, while the TDS also lists 50 kg bags. Ask the supplier to confirm the offered format and documents for the selected grade.",
+                "body": "Agree the test formulation and observations before evaluating the sample. Retain the sample identity, particle report, optical report, and process results together. The current product packing reference is jumbo bags, while the older TDS also lists 50 kg bags. Ask the supplier to confirm the offered format and documents for the selected grade.",
                 "points": [
                     "Have the process owner define the formulation trial and the criteria for approval.",
                     "Record the approved powder grade and request confirmation of the limits intended for repeat supply.",
@@ -334,7 +334,7 @@ PRODUCT_GUIDES = [
             },
             {
                 "heading": "Specify the receiving and dispatch arrangement",
-                "body": "The product record lists dry and bulk fly ash with a current packing reference of jumbo bags. The TDS also lists 50 kg bags. Clarify whether the inquiry means loose bulk handling or bagged material and confirm the offered arrangement. The published sample COA is a representative reference, so agree the lot documents separately.",
+                "body": "The product record lists dry and bulk fly ash with a current packing reference of jumbo bags. The TDS also lists 50 kg bags. Clarify whether the inquiry means loose bulk handling or bagged material and confirm the offered arrangement. Historical sample COAs do not establish current lot acceptance; agree the required lot documents separately.",
                 "points": [
                     "Describe the unloading and storage arrangement and request confirmation of the supplied form and packing.",
                     "Agree the sampling basis, required pre-dispatch reports, and receiving checks.",
@@ -391,7 +391,7 @@ PRODUCT_GUIDES = [
             },
             {
                 "heading": "Measure the trial and agree repeat-order controls",
-                "body": "Plan a trial with your blasting team and document the operating conditions alongside the sample identifier. Record the achieved surface result using the project's agreed inspection method. The current product packing reference is jumbo bags, while the TDS also lists 50 kg bags. Confirm the offered packing and lot documentation in the quotation.",
+                "body": "Plan a trial with your blasting team and document the operating conditions alongside the sample identifier. Record the achieved surface result using the project's agreed inspection method. The current product packing reference is jumbo bags, while the older TDS also lists 50 kg bags. Confirm the offered packing and lot documentation in the quotation.",
                 "points": [
                     "Agree the trial area, grit quantity, equipment conditions, and inspection criteria before starting.",
                     "Record surface profile and cleanliness results, and any consumption or handling observations your team needs for approval.",

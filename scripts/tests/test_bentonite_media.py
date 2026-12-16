@@ -99,7 +99,7 @@ class BentoniteMediaTests(unittest.TestCase):
         self.assertEqual((manifest['width'], manifest['height']), (1000, 1000))
         self.assertEqual([v['width'] for v in manifest['variants']], [160, 480, 960, 1000])
         for variant in manifest['variants']: self.assertTrue((ROOT/variant['src'].lstrip('/')).is_file())
-        self.assertEqual(site.page_lastmod('/products/bentonite/'), '2026-10-20')
+        self.assertEqual(site.page_lastmod('/products/bentonite/'), '2026-12-16')
 
 
 if __name__ == '__main__': unittest.main()

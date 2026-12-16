@@ -117,7 +117,9 @@ def inquiry_form(g,p,u):
 
 
 def render(g,path):
-    p=PAGES[path];u=UI[p['lang']];vi=p['lang']=='vi'
+    p=PAGES[path];u=dict(UI[p['lang']]);vi=p['lang']=='vi'
+    if p['key']=='power': u['share']='Share Your Bed Material Specifications'
+    translated_tagline='<p lang="vi">Hãy tìm hiểu chúng tôi trước khi quý khách cần.</p>' if vi else ''
     hero=f'''<section class="ml-hero app-hero app-hero--{p['key']}" aria-labelledby="page-heading">
       <img class="ml-hero-media" src="/assets/applications/{p['image']}-1200.webp" srcset="/assets/applications/{p['image']}-640.webp 640w, /assets/applications/{p['image']}-1200.webp 1200w, /assets/applications/{p['image']}-1920.webp {'1616' if p['key']=='power' else '1920'}w" sizes="100vw" width="{'1616' if p['key']=='power' else '1920'}" height="{'993' if p['key']=='power' else '1280'}" alt="{e(p['alt'])}" fetchpriority="high" loading="eager" decoding="async">
       <div class="ml-hero-overlay" aria-hidden="true"></div><div class="ml-container app-hero-inner">
@@ -125,7 +127,7 @@ def render(g,path):
       <div class="app-hero-copy" data-reveal><p class="ml-eyebrow">Jade Waves Enterprise / {e(p['eyebrow'])}</p>
       <h1 id="page-heading">{e(p['h1'])}</h1><p class="app-hero-description">{e(p['intro'])}</p>
       <div class="app-actions">{cta(u['share'],'TDS',True)}{cta(u['sample'],'Sample',True)}</div>
-      <p class="app-hero-tagline">Know us before you need us.</p></div></div></section>'''
+      <p class="app-hero-tagline">Know us before you need us.</p>{translated_tagline}</div></div></section>'''
     jump_items=[('overview',u['overview'])]
     if p['key']=='quartz':
         jump_items.append(('material-grades','Cỡ hạt & thông số' if vi else 'Grades & specifications'))
@@ -149,14 +151,15 @@ def render(g,path):
       <div class="app-details">'''+''.join(f'<article data-reveal>{heading(eye,title,3)}<p>{e(copy)}</p></article>' for eye,title,copy in p['details'])+'</div></div></section>'
     if p['key']=='power':
         body+=f'<section class="ml-section" id="bed-loading"><div class="ml-container app-intro"><div data-reveal>{heading("Plant requirements",p["loading_title"])}</div><div class="app-prose" data-reveal>{paragraphs(p["loading"])}</div></div></section>'
+    body+=f'<section class="ml-section app-quality" id="quality-assurance"><div class="ml-container app-intro"><div data-reveal>{heading("Cơ sở nghiệm thu" if vi else "Acceptance basis",p["quality_title"],2)}<p>{e(p["quality_intro"])}</p></div><ol class="app-checks">'+''.join(f'<li data-reveal><h3>{e(title)}</h3><p>{e(copy)}</p></li>' for title,copy in p['quality'])+'</ol></div></section>'
+    if p['key']=='power':
         body+=f'<section class="ml-section app-partner" id="supply-partner"><div class="ml-container app-intro"><div data-reveal>{heading("Supply from India",p["partner_title"])}</div><div class="app-prose" data-reveal><p>{e(p["partner_intro"])}</p></div></div></section>'
-    body+=f'<section class="ml-section app-quality" id="quality-assurance"><div class="ml-container app-intro"><div data-reveal>{heading("Cơ sở nghiệm thu" if vi else "Acceptance basis",p["quality_title"],3 if p["key"]=="power" else 2)}<p>{e(p["quality_intro"])}</p></div><ol class="app-checks">'+''.join(f'<li data-reveal><h3>{e(title)}</h3><p>{e(copy)}</p></li>' for title,copy in p['quality'])+'</ol></div></section>'
     if 'complementary' in p:
         title,copy=p['complementary']
         body+=f'<section class="ml-section app-complementary"><div class="ml-container app-intro"><h2 data-reveal>{e(title)}</h2><div class="app-prose" data-reveal><p>{e(copy)}</p><div class="app-resource-links">'+''.join(f'<a href="/products/{slug}/">{e(label)} ↗</a>' for slug,label in zip(['feldspar','kaolin--china-clay'],u['complementary_links']))+'</div></div></div></section>'
     body+=f'''<section class="ml-section" id="packing"><div class="ml-container app-packing"><figure data-reveal><img src="/assets/homepage-photography/bulk-bags-1280.webp" width="1280" height="720" alt="{'Bao jumbo trong khu vực chuẩn bị hàng' if vi else 'Bulk bags in a material handling yard'}" loading="lazy" decoding="async"></figure><div data-reveal>{heading('Từ Ấn Độ' if vi else 'Supply from India',p['packing_title'],3)}<p>{e(p['packing'])}</p></div></div></section>'''
     body+=f'<section class="ml-section app-market" id="destination"><div class="ml-container app-intro"><div data-reveal>{heading("Trao đổi theo thị trường" if vi else "Destination planning",p["market_title"])}</div><div class="app-prose" data-reveal>{paragraphs(p["market"])}</div></div></section>'
-    body+=f'<section class="ml-section app-relationship"><div class="ml-container" data-reveal>{heading("Jade Waves Enterprise",u["relationship"])}<p>{e(u["relationship_copy"])}</p><div class="app-actions">{cta(u["share"],"TDS",True)}{cta(u["sample"],"Sample",True)}</div></div></section>'
+    body+=f'<section class="ml-section app-relationship"><div class="ml-container" data-reveal>{heading("Jade Waves Enterprise",u["relationship"])}<p>{e(u["relationship_copy"])}</p>{translated_tagline}<div class="app-actions">{cta(u["share"],"TDS",True)}{cta(u["sample"],"Sample",True)}</div></div></section>'
     body+=f'<section class="ml-section" id="sample-evaluation"><div class="ml-container">{heading(u["evaluation"],u["sample_title"])}<ol class="app-steps">'+''.join(f'<li data-reveal><span class="app-number">{i:02d}</span><h3>{e(title)}</h3><p>{e(copy)}</p></li>' for i,(title,copy) in enumerate(p['sample_steps'],1))+'</ol></div></section>'
     body+=f'<section class="ml-section app-faq" id="application-faq"><div class="ml-container app-intro"><div>{heading(u["faq"],u["faq_title"])}</div><div class="ml-faq-list">'+''.join(f'<details class="ml-faq"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in p['faqs'])+'</div></div></section>'
     body+='<section class="ml-section app-references"><div class="ml-container"><h3>'+e(u['references'])+'</h3><div class="app-resource-links">'+''.join(f'<a href="{href}"'+(' target="_blank" rel="noopener"' if href.endswith('.pdf') else '')+'>'+e(label)+' ↗</a>' for label,href in p['links'])+'</div></div></section>'

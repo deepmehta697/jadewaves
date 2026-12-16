@@ -36,10 +36,10 @@ class DecorativeSEOTests(unittest.TestCase):
         for slug, html in self.pages.items():
             title = unescape(re.search(r'<title>(.*?)</title>', html).group(1))
             titles.append(title)
-            self.assertIn('Supplier', title); self.assertIn('Jade Waves', title)
-            self.assertEqual(title, site.product_ranges.SEO_NAMES[slug]+' Supplier India | Jade Waves')
+            self.assertIn('Supplier', title)
+            self.assertEqual(title, site.sitewide_seo.PRODUCTS[slug]['title'])
             self.assertLess(len(title), 90)
-            self.assertIn('supplied from India', html)
+            self.assertIn('from India', html)
         self.assertEqual(len(titles), len(set(titles)))
 
     def test_descriptions_are_distinct_and_fact_specific_not_keyword_lists(self):

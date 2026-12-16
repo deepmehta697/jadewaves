@@ -705,6 +705,12 @@ html.js-reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
   html.js-reveal-ready [data-reveal] { opacity: 1; transform: none; }
   .ml-family-media:hover img, a:hover .ml-arrow, .ml-directory-row:hover .ml-directory-arrow, .ml-family-links a:hover span:last-child { transform: none; }
 }
+
+/* Scoped to the new sourced comparisons; keep two-column references readable. */
+.sitewide-grade-table th { width: auto; }
+.ml-table-wrap .sitewide-grade-table--2 { min-width: 0; }
+.sitewide-grade-table--2 th, .sitewide-grade-table--2 td { width: 50%; overflow-wrap: anywhere; }
+.sitewide-grade-table caption { white-space: normal; }
 .whatsapp-contact { position: fixed; right: calc(1.25rem + env(safe-area-inset-right, 0px)); bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 25; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-width: 52px; min-height: 52px; padding: .8rem 1.15rem; border: 1px solid rgba(251,250,246,.3); border-radius: 28px; background: var(--ml-jade); color: var(--ml-chalk); font-size: .85rem; font-weight: 500; text-decoration: none; transition: background-color .2s ease; }
 .whatsapp-contact:hover { background: #174d47; color: var(--ml-chalk); }
 .whatsapp-contact:focus-visible { outline: 3px solid var(--ml-jade); outline-offset: 4px; box-shadow: 0 0 0 4px var(--ml-chalk); }
@@ -818,7 +824,7 @@ html.js-reveal-ready .range-block:nth-child(3) { transition-delay: .16s; }
 .download-product a { font-size: .85rem; color: var(--ml-jade); text-underline-offset: .3em; }
 .range-tabs { display: flex; gap: 1.7rem; overflow-x: auto; border-bottom: 1px solid #ccd0c7; padding: 1rem 0; }
 .range-tabs a { white-space: nowrap; padding: .6rem 0; }
-.industry-toolbar { display: flex; align-items: end; gap: 1rem; margin: 1.5rem 0 2rem; }
+.industry-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 1.5rem 0 2rem; }
 .industry-toolbar label { display: grid; gap: .5rem; min-width: min(100%, 19rem); }
 .industry-toolbar select, .piping-selects select { width: 100%; min-height: 48px; padding: .7rem; background: transparent; border: 1px solid #a9b5ad; border-radius: 0; color: #233d35; font: inherit; }
 .industry-toolbar p { margin: .7rem 0; color: #617167; font-size: .9rem; }

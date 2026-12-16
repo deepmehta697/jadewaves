@@ -67,7 +67,7 @@ class SaltGalleryTests(unittest.TestCase):
         self.assertEqual(product['image'], [site.BASE_URL+site.PRODUCT_VISUALS['salt']['hero']] + [site.BASE_URL+'/'+e['src'] for e in self.entries])
         self.assertEqual(site.product_sitemap_images('/products/salt/'), product['image'])
         self.assertEqual(product['additionalProperty'], [{'@type':'PropertyValue','name':'Iodine content','value':'Customizable as per client requirements'}])
-        self.assertEqual(site.page_lastmod('/products/salt/'), '2026-10-21')
+        self.assertEqual(site.page_lastmod('/products/salt/'), '2026-12-16')
         for field in ('offers','aggregateRating','review'): self.assertNotIn(field, product)
 
     def test_the_gallery_does_not_replace_documents_or_leak_to_other_products(self):

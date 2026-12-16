@@ -46,11 +46,7 @@
         },
         {
           "level": "h2",
-          "text": "Your Boiler Bed Material Supply Partner from India"
-        },
-        {
-          "level": "h3",
-          "text": "Batch consistency & quality assurance"
+          "text": "Quality Assurance and Material Evaluation"
         },
         {
           "level": "h3",
@@ -63,6 +59,10 @@
         {
           "level": "h3",
           "text": "Repeat-order alignment"
+        },
+        {
+          "level": "h2",
+          "text": "Your Boiler Bed Material Supply Partner from India"
         },
         {
           "level": "h3",
@@ -122,7 +122,7 @@
       ],
       "canonical": "https://jadewavesenterprise.com/applications/silica-sand-for-power-plants/",
       "alternates": {},
-      "sha256": "48a8224f72144ad5aa1308d64b3a712b97cd59aff08e10515bc3bf9bfe06657c",
+      "sha256": "dd5743daaa6e3759d59757c000b1dabb2fb8b0fe0fc9666bade2a24ad9fedff3",
       "keywords": [
         {
           "keyword": "Silica sand for power plants",
@@ -143,11 +143,19 @@
           "inbound": [
             {
               "source": "products/silica-sand/index.html",
+              "anchor": "Silica sand for power plants and boiler bed evaluation"
+            },
+            {
+              "source": "products/silica-sand/index.html",
               "anchor": "Silica sand for power plants: boiler bed evaluation ↗"
             },
             {
               "source": "blog/silica-sand-exporter-from-india/index.html",
               "anchor": "Silica sand for power plants: boiler bed evaluation ↗"
+            },
+            {
+              "source": "blog/silica-sand-exporter-from-india/index.html",
+              "anchor": "Silica sand for power plants and boiler bed evaluation"
             }
           ]
         },
@@ -314,11 +322,19 @@
       "inbound": [
         {
           "source": "products/silica-sand/index.html",
+          "anchor": "Silica sand for power plants and boiler bed evaluation"
+        },
+        {
+          "source": "products/silica-sand/index.html",
           "anchor": "Silica sand for power plants: boiler bed evaluation ↗"
         },
         {
           "source": "blog/silica-sand-exporter-from-india/index.html",
           "anchor": "Silica sand for power plants: boiler bed evaluation ↗"
+        },
+        {
+          "source": "blog/silica-sand-exporter-from-india/index.html",
+          "anchor": "Silica sand for power plants and boiler bed evaluation"
         }
       ],
       "faq": [
@@ -494,7 +510,7 @@
         "vi": "https://jadewavesenterprise.com/vi/ung-dung/cat-thach-anh-cho-gom-su-va-gach-men/",
         "x-default": "https://jadewavesenterprise.com/applications/quartz-sand-for-ceramics-and-tiles/"
       },
-      "sha256": "78bcafd25299f07590af928b2d969ca28f03006829550e364397af1ba9617244",
+      "sha256": "475e560c59011ec88f771d71f2a8096ff0a93eeeb2b6588d36c17b2d34c4c409",
       "keywords": [
         {
           "keyword": "Quartz sand for ceramics",
@@ -517,11 +533,23 @@
           "inbound": [
             {
               "source": "products/quartz-sand-for-ceramics/index.html",
+              "anchor": "Quartz sand for ceramics and tiles: evaluation and firing requirements"
+            },
+            {
+              "source": "products/quartz-sand-for-ceramics/index.html",
               "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
             },
             {
               "source": "products/feldspar/index.html",
+              "anchor": "Quartz sand for ceramics and tiles"
+            },
+            {
+              "source": "products/feldspar/index.html",
               "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+            },
+            {
+              "source": "products/kaolin--china-clay/index.html",
+              "anchor": "Quartz sand for ceramics and tile formulations"
             },
             {
               "source": "products/kaolin--china-clay/index.html",
@@ -530,6 +558,10 @@
             {
               "source": "blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html",
               "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+            },
+            {
+              "source": "blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html",
+              "anchor": "Quartz sand for ceramics and tiles: evaluation and firing requirements"
             }
           ]
         },
@@ -691,11 +723,23 @@
       "inbound": [
         {
           "source": "products/quartz-sand-for-ceramics/index.html",
+          "anchor": "Quartz sand for ceramics and tiles: evaluation and firing requirements"
+        },
+        {
+          "source": "products/quartz-sand-for-ceramics/index.html",
           "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
         },
         {
           "source": "products/feldspar/index.html",
+          "anchor": "Quartz sand for ceramics and tiles"
+        },
+        {
+          "source": "products/feldspar/index.html",
           "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+        },
+        {
+          "source": "products/kaolin--china-clay/index.html",
+          "anchor": "Quartz sand for ceramics and tile formulations"
         },
         {
           "source": "products/kaolin--china-clay/index.html",
@@ -704,6 +748,10 @@
         {
           "source": "blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html",
           "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+        },
+        {
+          "source": "blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html",
+          "anchor": "Quartz sand for ceramics and tiles: evaluation and firing requirements"
         }
       ],
       "faq": [
@@ -879,7 +927,7 @@
         "vi": "https://jadewavesenterprise.com/vi/ung-dung/cat-thach-anh-cho-gom-su-va-gach-men/",
         "x-default": "https://jadewavesenterprise.com/applications/quartz-sand-for-ceramics-and-tiles/"
       },
-      "sha256": "28ee49b6960db44677f884e32ab00147441920409f8f76cf537381f3ed4cb280",
+      "sha256": "7b27d9b3378e692666efb20880be36e7ae760d60c91bdadff40bc68afe22bbb8",
       "keywords": [
         {
           "keyword": "Cát thạch anh cho gốm sứ",
@@ -936,6 +984,7 @@
           ],
           "heading_variations": [],
           "body_sections": [
+            "Cung ứng thạch anh cho ngành gốm sứ Việt Nam (#destination)",
             "Cát thạch anh cho gạch men (#overview)",
             "Câu hỏi thường gặp (#application-faq)",
             "Hero"
@@ -960,6 +1009,7 @@
           "body_sections": [
             "Bột thạch anh cho sản xuất gốm sứ (#quartz-powder)",
             "Cung ứng thạch anh cho ngành gốm sứ Việt Nam (#destination)",
+            "Cát thạch anh cho gạch men (#overview)",
             "Thông số cát thạch anh dùng trong sản xuất gốm sứ (#material-grades)"
           ],
           "faq_questions": [
@@ -998,7 +1048,9 @@
           "opening": false,
           "headings": [],
           "heading_variations": [],
-          "body_sections": [],
+          "body_sections": [
+            "Cát thạch anh cho gạch men (#overview)"
+          ],
           "faq_questions": [
             "Có thể đánh giá bột thạch anh cho ngành gốm sứ, đặc biệt là men không?"
           ],
@@ -1015,6 +1067,7 @@
           "headings": [],
           "heading_variations": [],
           "body_sections": [
+            "Cát thạch anh cho gạch men (#overview)",
             "Nguyên liệu bổ trợ cho phối liệu gốm sứ"
           ],
           "faq_questions": [],
@@ -1031,6 +1084,7 @@
           "headings": [],
           "heading_variations": [],
           "body_sections": [
+            "Cát thạch anh cho gạch men (#overview)",
             "Nguyên liệu bổ trợ cho phối liệu gốm sứ"
           ],
           "faq_questions": [],
@@ -1107,7 +1161,7 @@
   "preservation": [
     {
       "page": "products/silica-sand/index.html",
-      "title": "Silica Sand Supplier India | Jade Waves",
+      "title": "Silica Sand Supplier & Exporter from India | Jade Waves",
       "h1": [
         "Silica Sand Supplier from India"
       ],
@@ -1116,7 +1170,7 @@
     },
     {
       "page": "products/quartz-sand-for-ceramics/index.html",
-      "title": "Quartz Sand, Grits & Powder Supplier India | Jade Waves",
+      "title": "Quartz Sand, Grits & Powder Supplier from India",
       "h1": [
         "Quartz Sand, Grits & Powder Supplier from India"
       ],
@@ -1125,16 +1179,16 @@
     },
     {
       "page": "products/feldspar/index.html",
-      "title": "Potash & Soda Feldspar Supplier India | Jade Waves",
+      "title": "Sodium & Potassium Feldspar Supplier from India",
       "h1": [
-        "Potash & Soda Feldspar Supplier from India"
+        "Sodium & Potassium Feldspar Supplier from India"
       ],
       "canonical": "https://jadewavesenterprise.com/products/feldspar/",
       "preserved": true
     },
     {
       "page": "products/kaolin--china-clay/index.html",
-      "title": "Kaolin & China Clay Supplier India | Jade Waves",
+      "title": "Kaolin & China Clay Supplier and Exporter India",
       "h1": [
         "Kaolin & China Clay Supplier from India"
       ],
@@ -1143,9 +1197,9 @@
     },
     {
       "page": "blog/silica-sand-exporter-from-india/index.html",
-      "title": "Silica Sand Exports from India: Buyer Guide | Jade Waves",
+      "title": "Silica Sand Export Checklist & Buyer Guide | Jade Waves",
       "h1": [
-        "Silica Sand Exporter from India: What We Supply"
+        "Silica Sand Export Checklist: Grades, Packing and Shipment Terms"
       ],
       "canonical": "https://jadewavesenterprise.com/blog/silica-sand-exporter-from-india/",
       "preserved": true
@@ -1154,7 +1208,7 @@
       "page": "blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html",
       "title": "Quartz Sand from India: Vietnam Buyer Guide | Jade Waves",
       "h1": [
-        "Quartz Sand Supplier from India: Buyer Checklist for Vietnam Ceramics and Glass Teams"
+        "Quartz Procurement Checklist for Vietnam Ceramics and Glass Teams"
       ],
       "canonical": "https://jadewavesenterprise.com/blog/quartz-sand-supplier-india-vietnam-buyers-guide/",
       "preserved": true

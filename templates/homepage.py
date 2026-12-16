@@ -136,14 +136,14 @@ def qualification_form(site):
 def render(renderer):
     site = renderer.site
     ranges = renderer.ranges(introduction=True).replace('Find your<br>product range.', 'Explore our products.').replace(
-        'Work directly with our export desk to align the product, technical references, packing and shipment details.',
+        'Work with an industrial minerals supplier and industrial raw materials exporter from India to align the product, technical references, packing and shipment details.',
         'Explore our product ranges, available grades and technical specifications for your application.')
     content = (hero() + ranges + renderer.home_dispatch() + supply_relationships() + renderer.industries() + credibility()
                + renderer.market_strip() + renderer.buyer_resources()
                + qualification_form(site))
     html = renderer.document('Industrial Minerals & HDPE Pipes Supplier India', '/', content,
-        seo_title='Industrial Minerals & HDPE Pipes Supplier India | Jade Waves',
-        description='Supplier of industrial minerals, decorative materials and HDPE pipes and fittings from India. Explore product specifications, technical documents and catalogues.')
+        seo_title='Industrial Materials Supplier & Exporter India | Jade Waves',
+        description='Industrial materials supplier and exporter from India. Explore industrial minerals, decorative materials and piping, technical references and sample evaluation.')
     return html.replace('</head>',
         f'<link rel="stylesheet" href="assets/homepage-qualification.css?v={site.BUILD_VERSION}">'
         f'<script defer src="assets/homepage-qualification.js?v={site.BUILD_VERSION}"></script>'

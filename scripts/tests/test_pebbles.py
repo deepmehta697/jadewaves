@@ -38,8 +38,8 @@ class PebbleIntegrationTests(unittest.TestCase):
         self.assertIn('content="index,follow"', self.html)
         self.assertNotIn('noindex', self.html)
         self.assertIn('/products/pebbles/', site.render_sitemap())
-        self.assertEqual(site.page_lastmod('/products/pebbles/'), '2026-10-20')
-        self.assertEqual(site.page_lastmod('/products/feldspar/'), '2026-10-20')
+        self.assertEqual(site.page_lastmod('/products/pebbles/'), '2026-12-16')
+        self.assertEqual(site.page_lastmod('/products/feldspar/'), '2026-12-16')
 
     def test_discovery_from_home_and_material_portfolio(self):
         self.assertIn('href="products/#decorative-range"', site.render_homepage())

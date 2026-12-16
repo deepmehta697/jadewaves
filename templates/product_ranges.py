@@ -10,6 +10,7 @@ from urllib.parse import urlencode
 import json
 import re
 from templates.piping_catalogue import GROUPS, APPLICATIONS
+from templates import sitewide_seo
 ROOT = Path(__file__).resolve().parents[1]
 
 def catalogue_index():
@@ -54,7 +55,7 @@ HDPE_PAGES = {
     },
 }
 SEO_NAMES = {'silica-sand': 'Silica Sand', 'silica-flour': 'Silica Flour', 'quartz-sand-for-ceramics': 'Quartz Sand, Grits & Powder', 'bentonite': 'Bentonite', 'kaolin--china-clay': 'Kaolin & China Clay', 'talc': 'Talc Powder', 'feldspar': 'Potash & Soda Feldspar', 'salt': 'Industrial Salt', 'fly-ash': 'Fly Ash', 'copper-slag': 'Copper Slag Abrasive', 'rubber-granules': 'Rubber Granules', 'pebbles': 'Decorative Pebbles', 'colour-coated-silica-sand': 'Colour-Coated Silica Sand', 'glass-chips': 'Glass Chips', 'grout-sand': 'Grouting Sand', 'marble-chips': 'Marble Chips'}
-INDUSTRIES = {'Ceramics & sanitaryware': ['quartz-sand-for-ceramics', 'feldspar', 'kaolin--china-clay', 'talc', 'silica-flour'], 'Glass manufacturing': ['silica-sand', 'quartz-sand-for-ceramics', 'feldspar'], 'Construction & infrastructure': ['silica-sand', 'fly-ash', 'bentonite', 'silica-flour', 'copper-slag', 'quartz-sand-for-ceramics', 'rubber-granules'], 'Foundry & surface preparation': ['silica-sand', 'bentonite', 'copper-slag'], 'Paints, coatings & fillers': ['kaolin--china-clay', 'talc', 'silica-flour', 'silica-sand', 'grout-sand'], 'Water treatment': ['silica-sand', 'salt', 'bentonite'], 'Drilling & sealing': ['bentonite', 'silica-flour'], 'Decorative finishes': ['pebbles', 'marble-chips', 'glass-chips', 'colour-coated-silica-sand', 'grout-sand'], 'Sports & surface systems': ['rubber-granules', 'silica-sand'], 'Chemical & food processing': ['salt']}
+INDUSTRIES = {'Ceramics & sanitaryware': ['quartz-sand-for-ceramics', 'feldspar', 'kaolin--china-clay', 'talc', 'silica-flour'], 'Glass manufacturing': ['silica-sand', 'quartz-sand-for-ceramics', 'feldspar'], 'Construction & infrastructure': ['silica-sand', 'fly-ash', 'bentonite', 'silica-flour', 'copper-slag', 'quartz-sand-for-ceramics', 'rubber-granules'], 'Foundry & surface preparation': ['silica-sand', 'bentonite', 'copper-slag'], 'Paints, coatings & fillers': ['kaolin--china-clay', 'talc', 'silica-flour', 'silica-sand', 'grout-sand'], 'Water treatment': ['silica-sand', 'salt', 'bentonite'], 'Drilling & sealing': ['bentonite', 'silica-flour'], 'Decorative finishes': ['pebbles', 'marble-chips', 'glass-chips', 'colour-coated-silica-sand', 'grout-sand'], 'Sports & surface systems': ['rubber-granules', 'silica-sand'], 'Chemical processing & industrial salt': ['salt']}
 
 
 
@@ -83,7 +84,7 @@ class Renderer:
 
     def ranges(self, introduction=False):
         definitions = [('01', 'Industrial minerals', 'Industrial Minerals & Raw Materials', '/assets/quartz-lumps-texture.jpg', 'Close-up of natural white quartz lumps', '/products/#industrial-minerals'), ('02', 'Decorative materials', 'Decorative & Surface Materials', self.site.PRODUCT_VISUALS['marble-chips']['hero'], 'Marble chip colour reference', '/products/#decorative-range'), ('03', 'HDPE pipes & fittings', 'HDPE Pipes & Fittings', '/assets/product-ranges/hdpe-pipes.webp', 'Close-up of black HDPE pipes with blue stripes', HDPE_PATH)]
-        intro = '<div class="range-company-intro" data-reveal>\n      <div><p class="ml-eyebrow">Based in Ahmedabad, India</p><h2>Find your<br>product range.</h2></div>\n      <p>Work directly with our export desk to align the product, technical references, packing and shipment details.</p>\n      </div>' if introduction else ''
+        intro = '<div class="range-company-intro" data-reveal>\n      <div><p class="ml-eyebrow">Based in Ahmedabad, India</p><h2>Find your<br>product range.</h2></div>\n      <p>As an industrial minerals supplier and raw materials exporter from India, we align products, technical references, packing and shipment details with your requirements.</p>\n      </div>' if introduction else ''
         dimensions = {'/assets/quartz-lumps-texture.jpg':(829,540), self.site.PRODUCT_VISUALS['marble-chips']['hero']:(717,714), '/assets/product-ranges/hdpe-pipes.webp':(1200,1600)}
         catalogue_link = '<div class="range-download-row"><a href="/assets/catalogues/jade-waves-fusion-piping-catalogue.pdf" type="application/pdf" target="_blank" rel="noopener">Download piping catalogue <span aria-hidden="true">↗</span></a></div>'
         return '<section class="ml-section range-section" id="product-ranges" aria-label="Product ranges"><div class="ml-container">' + intro + (self.search_form('home') if introduction else '') + '<div class="range-grid">' + ''.join((f'<a class="range-block" href="{href}" aria-label="Explore {escape(full_name)}" data-reveal><div class="range-image"><img src="{image}" alt="{escape(alt)}" width="{dimensions[image][0]}" height="{dimensions[image][1]}" loading="lazy"></div><div class="range-caption"><span class="range-number" aria-hidden="true">{number}</span><h2>{escape(name)}</h2><span class="range-arrow" aria-hidden="true">↗</span></div></a>' for number, name, full_name, image, alt, href in definitions)) + '</div>' + catalogue_link + '</div></section>'
@@ -103,7 +104,7 @@ class Renderer:
 
     def product_search(self, entries):
         data = json.dumps(self.search_index(entries), ensure_ascii=False).replace('<', '\\u003c')
-        return '<section class="ml-section product-search-section" id="search-products" aria-labelledby="product-search-heading"><div class="ml-container" data-search-browser>\n      <h1 id="product-search-heading">Explore our products.</h1>' + self.search_form('directory') + '\n      <div class="product-search-results" data-search-panel hidden><div class="product-search-status"><p role="status" aria-live="polite" data-search-status></p><button type="button" data-search-clear>Clear search</button></div>\n      <ul data-search-results aria-label="Matching products"></ul><button class="ml-text-link search-more" type="button" data-search-more hidden>Show more results ↓</button></div>\n      <noscript><p>Use the product directory below, or browse the full piping catalogue. Search requires JavaScript.</p></noscript>\n      <script type="application/json" id="product-search-data">' + data + '</script></div></section>'
+        return '<section class="ml-section product-search-section" id="search-products" aria-labelledby="product-search-heading"><div class="ml-container" data-search-browser>\n      <h1 id="product-search-heading">Industrial Minerals &amp; Materials Supplier from India</h1><p>Jade Waves is an industrial minerals and materials supplier from India, with decorative materials and industrial piping products for international buyers. Select a product and review its application and technical references.</p>' + self.search_form('directory') + '\n      <div class="product-search-results" data-search-panel hidden><div class="product-search-status"><p role="status" aria-live="polite" data-search-status></p><button type="button" data-search-clear>Clear search</button></div>\n      <ul data-search-results aria-label="Matching products"></ul><button class="ml-text-link search-more" type="button" data-search-more hidden>Show more results ↓</button></div>\n      <noscript><p>Use the product directory below, or browse the full piping catalogue. Search requires JavaScript.</p></noscript>\n      <script type="application/json" id="product-search-data">' + data + '</script></div></section>'
 
     def buyer_resources(self):
         questions = [('Can I request a sample?', 'Share the product, grade and application. Sample availability, quantity and delivery arrangements are confirmed for the selected product.', '#contact', 'Ask about a sample'), ('What packing details should I confirm?', 'Confirm the packing format, order quantity, unloading requirements and delivery destination. Mineral product pages list available bag options; packing is agreed for the selected product.', '/products/', 'Check your product'), ('What do you need for a quotation?', 'Send the product, application, specification or size, quantity and destination. For decorative materials, include the colour; for piping, include the material, connection type and required rating where known.', '#contact', 'Prepare your enquiry')]
@@ -120,10 +121,10 @@ class Renderer:
             for _, href in links:
                 assert (self.root / href.lstrip('/')).is_file(), href
             rows.append('<div class="download-product"><h3>' + escape(SEO_NAMES[slug]) + '</h3><div>' + ''.join((f'''<a href="{escape(href)}" type="application/pdf" target="_blank" rel="noopener" aria-label="{escape(product['name'] + ': ' + label)} (PDF)">{escape(label)} <span aria-hidden="true">↗</span></a>''' for label, href in links)) + '</div></div>')
-        content = '<section class="range-intro"><div class="ml-container"><p class="ml-eyebrow">Buyer resources</p><h1>Catalogues &amp;<br>technical documents.</h1><p>Find the reference for your product and grade.</p></div></section>\n      <section class="ml-section download-section" id="catalogues"><div class="ml-container"><p class="ml-eyebrow">Product catalogue</p>'
+        content = '<section class="range-intro"><div class="ml-container"><p class="ml-eyebrow">Buyer resources</p><h1>Catalogues &amp;<br>technical documents.</h1><p>Review industrial mineral technical data sheets, mineral TDS and product specifications. Published parameter sheets identify material references; request current certificates of analysis for the selected lot where available and agreed.</p></div></section>\n      <section class="ml-section download-section" id="catalogues"><div class="ml-container"><p class="ml-eyebrow">Product catalogue</p>'
         content += f"""<a class="download-catalogue" href="/{catalogue['pdf']}" type="application/pdf" target="_blank" rel="noopener"><span>Pipes, fittings &amp; valves</span><span class="download-file-meta">PDF · 33 pages · 19.4 MB <span aria-hidden="true">↗</span></span></a>"""
-        content += '</div></section><section class="ml-section download-section" id="technical-documents"><div class="ml-container"><h2>Technical references.</h2><p class="download-reference-note">Review the published mineral parameter sheets and confirm the applicable grade before ordering.</p><div class="download-products">' + ''.join(rows) + '</div><p class="piping-note">For products without a published sheet, email us with the material and specification you need.</p></div></section>' + self.contact()
-        return self.document('Catalogues & Technical Downloads', '/downloads/', content, description='Download the Jade Waves piping catalogue, mineral parameter sheets. Review HDPE fittings, product sizes and grade information.')
+        content += '<p><a href="/assets/tds/bentonite-technical-data-sheet.pdf">Bentonite drilling and piling technical data sheet</a> · <a href="/products/bentonite/">Bentonite supplier from India: application-specific grades</a></p></div></section><section class="ml-section download-section" id="technical-documents"><div class="ml-container"><h2>Technical references.</h2><p class="download-reference-note">Review the published mineral parameter sheets and confirm the applicable grade before ordering.</p><div class="download-products">' + ''.join(rows) + '</div><p class="piping-note">For products without a published sheet, email us with the material and specification you need.</p></div></section>' + self.contact()
+        return self.document('Catalogues & Technical Downloads', '/downloads/', content, seo_title='Mineral Technical Data Sheets & Product Specifications | Jade Waves', description='Review industrial mineral technical data sheets, grade parameter references and the piping catalogue. Confirm current COA and specification requirements.')
 
     def hdpe_links(self, current=None):
         links = [(HDPE_PATH, 'All pipes & fittings')] + [(path, item['name']) for path, item in HDPE_PAGES.items()]
@@ -193,8 +194,8 @@ class Renderer:
         compatibility = ''.join((f'''<span id="{f['id']}"></span>''' for f in self.site.PRODUCT_FAMILIES if f['id'] not in {'decorative-range', 'rubber-surface-media'}))
         content += '<div id="industrial-minerals" data-directory-group>' + compatibility + '<p class="ml-eyebrow">Industrial Minerals & Raw Materials</p>' + self.product_rows(self.minerals) + '</div>'
         content += '<div id="decorative-range" data-directory-group style="margin-top:3rem"><span id="decorative-stone"></span><span id="rubber-surface-media"></span><p class="ml-eyebrow">Decorative & Surface Materials</p>' + self.product_rows(self.surfaces) + '</div>'
-        content += '<p class="piping-note">Application groupings help you find a product. Confirm the selected grade and suitability for your process.</p></div></section>' + self.contact()
-        return self.document('Minerals, Decorative Materials & HDPE Pipes', '/products/', content, seo_title='Minerals, Decorative Materials & HDPE Pipes | Jade Waves', description='Browse industrial minerals, decorative materials and HDPE pipes and fittings from India. Find products by application and review technical references.')
+        content += '<p>For piping requirements, review our <a href="/products/hdpe-pipes-fittings/">HDPE pipes and fittings supplier range from India</a>. Decorative materials export enquiries can use the colour and size selectors on the individual product pages.</p><p class="piping-note">Application groupings help you find a product. Confirm the selected grade and suitability for your process.</p></div></section>' + self.contact()
+        return self.document('Minerals, Decorative Materials & HDPE Pipes', '/products/', content, seo_title='Industrial Minerals & Materials Supplier India | Jade Waves', description='Browse industrial minerals, decorative materials and HDPE pipes and fittings from India. Find products by application and review technical references.')
 
     def piping(self, entries, catalogue):
         first = entries[0]
@@ -216,8 +217,8 @@ class Renderer:
         groups = ''.join(f'<option>{escape(group)}</option>' for group in GROUPS if group.endswith('fittings'))
         material_options = ''.join(f'<option>{escape(material)}</option>' for material in materials)
         content = f'''<section class="pipe-directory ml-container" id="catalogue">
-          <div class="pipe-directory-heading"><div><p class="ml-eyebrow">Piping catalogue</p><h1>HDPE pipes &amp; fittings</h1>
-          <p>Browse HDPE and other piping materials, valves, accessories and joining equipment.</p></div>
+          <div class="pipe-directory-heading"><div><p class="ml-eyebrow">Piping catalogue</p><h1>HDPE Pipes &amp; Fittings Supplier from India</h1>
+          <p>Jade Waves is an HDPE pipes and fittings supplier and exporter from India. Browse pipes, butt-fusion and electrofusion fittings, then confirm grade, SDR, pressure rating and connection requirements for your project.</p></div>
           <a class="ml-text-link" href="/{catalogue['pdf']}" target="_blank" rel="noopener">Download catalogue (PDF) ↗</a></div>
           <div id="pipe-grid-top"><div class="pipe-filters" hidden>
           <div class="pipe-categories" role="group" aria-label="Product category">{shortcuts}</div>
@@ -234,10 +235,10 @@ class Renderer:
         sectors = '<details class="catalogue-details"><summary>Application sectors in the catalogue</summary><p>Chemical processing · Water treatment · Pharmaceuticals · Food &amp; beverages · Irrigation · Textile industries · HVAC systems · General industry</p></details>'
         content += '<section class="ml-section" id="other-piping-materials"><div class="ml-container"><div class="ml-section-head"><div><p class="ml-eyebrow">Across the full catalogue</p><h2>Other Piping Materials.</h2><p>Choose a material in the catalogue to see its listed products. Accessories and joining equipment have their own category filters.</p></div></div><div class="piping-application-list">' + ''.join((f'<div><h3>{escape(material)}</h3><ul>' + ''.join((f'<li>{escape(application)}</li>' for application in applications)) + '</ul></div>' for material, applications in APPLICATIONS.items() if material != 'HDPE')) + '</div><p class="piping-note">Applications listed in the catalogue are selection starting points. Material compatibility, approvals and operating limits must be verified for the specific product and service.</p>' + sectors + '</div></section>'
         methods = [('Butt fusion', 'Pipe ends are joined using controlled heating and pressure.'), ('Electrofusion', 'Electrical resistance elements heat the fitting to form the joint.'), ('Socket fusion', 'Pipe and socket are heated, then joined by insertion.'), ('Compression', 'Mechanical connections for compatible PE pipe systems without heat fusion.')]
-        content += '<section class="ml-section"><div class="ml-container"><div class="ml-section-head"><div><p class="ml-eyebrow">Jointing options</p><h2>Match the connection to the system.</h2></div></div><div class="piping-methods">' + ''.join((f'<div><h3>{name}</h3><p>{copy}</p></div>' for name, copy in methods)) + '</div></div></section>' + self.contact()
+        content += '<section class="ml-section"><div class="ml-container"><div class="ml-section-head"><div><p class="ml-eyebrow">Jointing options</p><h2>Match the connection to the system.</h2></div></div><div class="piping-methods">' + ''.join((f'<div><h3>{name}</h3><p>{copy}</p></div>' for name, copy in methods)) + '</div></div></section>' + sitewide_seo.hdpe_content() + self.contact()
         data = json.dumps(entries, ensure_ascii=False).replace('<', '\\u003c')
         content += '<script type="application/json" id="piping-data">' + data + '</script><script defer src="/assets/product-ranges/piping-grid.js"></script>'
-        html = self.document('HDPE Pipes & Fittings Supplier from India', HDPE_PATH, content, seo_title='HDPE Pipes & Fittings Supplier India | Jade Waves', description='Source HDPE pipes and butt-fusion, electrofusion, spigot and fabricated fittings from India. Review sizes, catalogue references and other piping materials.')
+        html = self.document('HDPE Pipes & Fittings Supplier from India', HDPE_PATH, content, seo_title='HDPE Pipes & Fittings Supplier and Exporter India', description='Source HDPE pipes and butt-fusion, electrofusion, spigot and fabricated fittings from India. Review sizes, catalogue references and other piping materials.')
         return html.replace('</head>', f'<link rel="stylesheet" href="assets/product-ranges/piping-grid.css?v={self.site.BUILD_VERSION}"></head>')
 
 def render_homepage(g):
@@ -254,12 +255,26 @@ def render_downloads(g):
     return Renderer(g).downloads(catalogue_index())
 
 def product_metadata(product,html):
-    name=SEO_NAMES[product['slug']]
-    heading=name+' Supplier from India'
-    title=name+' Supplier India | Jade Waves'
+    c=sitewide_seo.PRODUCTS[product['slug']]
+    heading=c['h1']
+    title=c['title']
     html=re.sub(r'<title>.*?</title>',lambda _: '<title>'+escape(title)+'</title>',html,count=1,flags=re.S)
     html=re.sub(r'(<meta\b[^>]*(?:name|property)="(?:og:title|twitter:title)"[^>]*content=")[^"]*',lambda match: match[1]+escape(title),html)
+    html=re.sub(r'(<meta\b[^>]*(?:name|property)="(?:description|og:description|twitter:description)"[^>]*content=")[^"]*',lambda m:m[1]+escape(product['meta_description']),html)
     html=re.sub(r'(<h1\b[^>]*>).*?(</h1>)',lambda match: match[1]+escape(heading)+match[2],html,count=1,flags=re.S)
+    if product['slug'] in {'pebbles','colour-coated-silica-sand','glass-chips','grout-sand','marble-chips'}:
+        html=re.sub(r'(<p class="(?:decorative-lead|pebble-lead)">).*?(</p>)',lambda m:m[1]+escape(c['intro'])+m[2],html,count=1,flags=re.S)
+        extra=sitewide_seo.special_content(product['slug'], product.get('packing', 'Confirm packing for the selected product'))
+        # page_shell has already made fragment URLs page-specific.
+        extra=extra.replace('href="#', 'href="/products/'+product['slug']+'/#').replace('href="/', 'href="')
+        html=html.replace('<section class="decorative-enquiry ml-section"',extra+'<section class="decorative-enquiry ml-section"',1)
+    def revised_schema(match):
+        data=json.loads(match[1])
+        for item in data:
+            if item.get('@type')=='Product':item['description']=product['meta_description']
+            elif item.get('@type')=='WebPage':item.update(name=title,description=product['meta_description'])
+        return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+    html=re.sub(r'<script type="application/ld\+json">(.*?)</script>',revised_schema,html,count=1,flags=re.S)
     return html.replace('page-product ', 'page-product product-seo ',1)
 
 

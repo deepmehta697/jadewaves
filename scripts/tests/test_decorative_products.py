@@ -48,12 +48,12 @@ class DecorativeProductTests(unittest.TestCase):
                 self.assertIn('content="index,follow"', html); self.assertNotIn('noindex', html)
                 self.assertIn(site.GA4_MEASUREMENT_ID, html)
                 schemas = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
-                self.assertEqual({s['@type'] for s in schemas}, {'Product', 'BreadcrumbList'})
+                self.assertEqual({s['@type'] for s in schemas}, {'Product', 'BreadcrumbList', 'WebPage'})
                 product = next(s for s in schemas if s['@type'] == 'Product')
                 self.assertEqual(product['url'], site.BASE_URL + path)
                 self.assertIn('content="' + product['image'][0] + '"', html)
                 for field in ('offers', 'review', 'aggregateRating', 'manufacturer'): self.assertNotIn(field, product)
-                self.assertEqual(site.page_lastmod(path), '2026-10-20')
+                self.assertEqual(site.page_lastmod(path), '2026-12-16')
 
     def test_one_heading_one_carousel_and_collapsed_notes(self):
         for html in self.pages.values():

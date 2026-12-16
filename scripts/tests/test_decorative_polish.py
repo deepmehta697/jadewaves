@@ -77,7 +77,7 @@ class DecorativePolishTests(unittest.TestCase):
 
     def test_published_analytics_script_matches_template_and_only_expands_fixed_labels(self):
         source = (ROOT / 'templates/material-ledger.js').read_text().strip()
-        self.assertEqual((ROOT / 'script.js').read_text().strip(), source)
+        self.assertEqual((ROOT / 'script.js').read_text().strip(), site.SCRIPT)
         for slug in self.slugs: self.assertIn('"' + site.CATALOGUE_BY_SLUG[slug]['name'] + '"', source)
         self.assertIn('result?.success !== true', source)
         self.assertIn('trackSuccessfulInquiry(data, form);', source)

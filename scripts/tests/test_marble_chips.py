@@ -40,7 +40,7 @@ class MarbleChipsTests(unittest.TestCase):
     def test_one_photo_one_heading_and_one_collapsed_notes_panel(self):
         self.assertEqual(len([a for t, a in self.tags if 'data-product-photo' in a]), 1)
         self.assertEqual(len([a for t, a in self.tags if t == 'h1']), 1)
-        notes = [a for t, a in self.tags if t == 'details']
+        notes = [a for t, a in self.tags if t == 'details' and a.get('class') == 'coated-sand-notes']
         self.assertEqual(len(notes), 1); self.assertNotIn('open', notes[0])
         self.assertNotIn('buyer-question-list', self.html)
         self.assertNotIn('decorative-colour-grid', self.html)
@@ -76,7 +76,7 @@ class MarbleChipsTests(unittest.TestCase):
             image = next(a for t, a in Tags(html).tags if t == 'img' and a.get('src') == 'assets/marble-chips/white.webp')
             self.assertEqual((image['width'], image['height']), ('717', '714'))
         self.assertIn('products/marble-chips/', site.render_products_index())
-        self.assertEqual(site.page_lastmod('/products/marble-chips/'), '2026-10-20')
+        self.assertEqual(site.page_lastmod('/products/marble-chips/'), '2026-12-16')
         self.assertIn('content="index,follow"', self.html)
         self.assertIn('rel="canonical" href="https://jadewavesenterprise.com/products/marble-chips/"', self.html)
         schemas = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html, re.S).group(1))

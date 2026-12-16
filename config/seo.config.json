@@ -11,7 +11,7 @@
   "google_service_account_key_path": "",
   "analytics": {
     "measurement_id": "G-9BRL4JKNN6",
-    "form_submit_event_name": "submit_lead_form",
+    "form_submit_event_name": "generate_lead",
     "lead_event_name": "generate_lead"
   },
   "trends": {

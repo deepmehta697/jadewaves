@@ -4,7 +4,7 @@
 
 Validation: 0 errors. Exact matches are case-insensitive with whitespace normalized; URL matches normalize hyphens and Vietnamese diacritics. Natural variations are described separately rather than counted as exact matches.
 
-The first nine H2s follow the requested sequence on each English page. The existing technical enquiry form adds a final H2. Vietnamese headings follow the same localized sequence. No meta-keywords tags were added.
+The required H2s follow the reviewed sequence on each English page, including the website-wide brief’s power quality-evaluation section. The existing technical enquiry form adds a final H2. Vietnamese headings follow the same localized sequence. No meta-keywords tags were added.
 
 ## Silica Sand for Power Plants & Boiler Bed Applications
 
@@ -18,7 +18,7 @@ The first nine H2s follow the requested sequence on each English page. The exist
 
 **Opening paragraph:** Silica sand for power plants, with boiler bed silica sand evaluated against your CFB or fluidized bed boiler requirements.
 
-**Generated HTML SHA-256:** `48a8224f72144ad5aa1308d64b3a712b97cd59aff08e10515bc3bf9bfe06657c`
+**Generated HTML SHA-256:** `dd5743daaa6e3759d59757c000b1dabb2fb8b0fe0fc9666bade2a24ad9fedff3`
 
 ### Actual H2/H3 hierarchy
 
@@ -31,11 +31,11 @@ The first nine H2s follow the requested sequence on each English page. The exist
 - H3: Specify a distribution, not just a mesh name.
 - H3: Read the chemistry in its operating context.
 - H2: Initial Bed Loading and Bed Material Replenishment
-- H2: Your Boiler Bed Material Supply Partner from India
-- H3: Batch consistency & quality assurance
+- H2: Quality Assurance and Material Evaluation
 - H3: Reference review
 - H3: Agreed verification
 - H3: Repeat-order alignment
+- H2: Your Boiler Bed Material Supply Partner from India
 - H3: Packaging, export logistics & shipment coordination
 - H2: Supplying Silica Sand to Power Plants in the Philippines
 - H2: Know us before you need us.
@@ -74,8 +74,10 @@ Alt text describes the pictured material, process or setting accurately. Exact t
 
 ### Incoming internal links
 
+- `products/silica-sand/index.html` → “Silica sand for power plants and boiler bed evaluation”
 - `products/silica-sand/index.html` → “Silica sand for power plants: boiler bed evaluation ↗”
 - `blog/silica-sand-exporter-from-india/index.html` → “Silica sand for power plants: boiler bed evaluation ↗”
+- `blog/silica-sand-exporter-from-india/index.html` → “Silica sand for power plants and boiler bed evaluation”
 
 ### Actual technical FAQs
 
@@ -104,7 +106,7 @@ International boiler application intent; a dedicated Philippines section address
 
 **Opening paragraph:** Quartz sand for ceramics and quartz sand for tiles, supplied from India with grade selection guided by your formulation and firing trials.
 
-**Generated HTML SHA-256:** `78bcafd25299f07590af928b2d969ca28f03006829550e364397af1ba9617244`
+**Generated HTML SHA-256:** `475e560c59011ec88f771d71f2a8096ff0a93eeeb2b6588d36c17b2d34c4c409`
 
 ### Actual H2/H3 hierarchy
 
@@ -165,10 +167,14 @@ Alt text describes the pictured material, process or setting accurately. Exact t
 
 ### Incoming internal links
 
+- `products/quartz-sand-for-ceramics/index.html` → “Quartz sand for ceramics and tiles: evaluation and firing requirements”
 - `products/quartz-sand-for-ceramics/index.html` → “Quartz sand for ceramics and tiles: specifications and evaluation ↗”
+- `products/feldspar/index.html` → “Quartz sand for ceramics and tiles”
 - `products/feldspar/index.html` → “Quartz sand for ceramics and tiles: specifications and evaluation ↗”
+- `products/kaolin--china-clay/index.html` → “Quartz sand for ceramics and tile formulations”
 - `products/kaolin--china-clay/index.html` → “Quartz sand for ceramics and tiles: specifications and evaluation ↗”
 - `blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html` → “Quartz sand for ceramics and tiles: specifications and evaluation ↗”
+- `blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html` → “Quartz sand for ceramics and tiles: evaluation and firing requirements”
 
 ### Actual technical FAQs
 
@@ -197,7 +203,7 @@ International ceramics/tile application intent; a dedicated Vietnam section cove
 
 **Opening paragraph:** Cát thạch anh cho gốm sứ và cát thạch anh cho gạch men từ Ấn Độ, lựa chọn theo phối liệu và kết quả thử nghiệm nung.
 
-**Generated HTML SHA-256:** `28ee49b6960db44677f884e32ab00147441920409f8f76cf537381f3ed4cb280`
+**Generated HTML SHA-256:** `7b27d9b3378e692666efb20880be36e7ae760d60c91bdadff40bc68afe22bbb8`
 
 ### Actual H2/H3 hierarchy
 
@@ -233,12 +239,12 @@ International ceramics/tile application intent; a dedicated Vietnam section cove
 | --- | --- | --- | --- | --- |
 | Cát thạch anh cho gốm sứ | Primary | URL; SEO title; H1; opening paragraph; body copy | Cát thạch anh cho gạch men (#overview); Câu hỏi thường gặp (#application-faq); Hero | Lựa chọn cát thạch anh cho gạch men như thế nào? |
 | Cát thạch anh cho gạch men | Primary | opening paragraph; h2: Cát thạch anh cho gạch men; body copy | Cát thạch anh cho gạch men (#overview); Câu hỏi thường gặp (#application-faq); Hero | Lựa chọn cát thạch anh cho gạch men như thế nào? |
-| Cát thạch anh | Supporting | URL; SEO title; H1; opening paragraph; h2: Cát thạch anh cho gạch men; h2: Thông số cát thạch anh dùng trong sản xuất gốm sứ; body copy | Cát thạch anh cho gạch men (#overview); Câu hỏi thường gặp (#application-faq); Hero | Lựa chọn cát thạch anh cho gạch men như thế nào? |
-| Bột thạch anh | Supporting | h2: Bột thạch anh cho sản xuất gốm sứ; body copy; image alt | Bột thạch anh cho sản xuất gốm sứ (#quartz-powder); Cung ứng thạch anh cho ngành gốm sứ Việt Nam (#destination); Thông số cát thạch anh dùng trong sản xuất gốm sứ (#material-grades) | Nên dùng cát hay bột thạch anh?; Có thể đánh giá bột thạch anh cho ngành gốm sứ, đặc biệt là men không? |
+| Cát thạch anh | Supporting | URL; SEO title; H1; opening paragraph; h2: Cát thạch anh cho gạch men; h2: Thông số cát thạch anh dùng trong sản xuất gốm sứ; body copy | Cung ứng thạch anh cho ngành gốm sứ Việt Nam (#destination); Cát thạch anh cho gạch men (#overview); Câu hỏi thường gặp (#application-faq); Hero | Lựa chọn cát thạch anh cho gạch men như thế nào? |
+| Bột thạch anh | Supporting | h2: Bột thạch anh cho sản xuất gốm sứ; body copy; image alt | Bột thạch anh cho sản xuất gốm sứ (#quartz-powder); Cung ứng thạch anh cho ngành gốm sứ Việt Nam (#destination); Cát thạch anh cho gạch men (#overview); Thông số cát thạch anh dùng trong sản xuất gốm sứ (#material-grades) | Nên dùng cát hay bột thạch anh?; Có thể đánh giá bột thạch anh cho ngành gốm sứ, đặc biệt là men không? |
 | Cát thạch anh dùng trong sản xuất gốm sứ | Supporting | h2: Thông số cát thạch anh dùng trong sản xuất gốm sứ; body copy | Cát thạch anh cho gạch men (#overview) | — |
-| Bột thạch anh cho ngành gốm sứ | Supporting |  | — | Có thể đánh giá bột thạch anh cho ngành gốm sứ, đặc biệt là men không? |
-| Nguyên liệu sản xuất gạch men | Supporting | body copy | Nguyên liệu bổ trợ cho phối liệu gốm sứ | — |
-| Nguyên liệu sản xuất gốm sứ | Supporting | body copy | Nguyên liệu bổ trợ cho phối liệu gốm sứ | — |
+| Bột thạch anh cho ngành gốm sứ | Supporting | body copy | Cát thạch anh cho gạch men (#overview) | Có thể đánh giá bột thạch anh cho ngành gốm sứ, đặc biệt là men không? |
+| Nguyên liệu sản xuất gạch men | Supporting | body copy | Cát thạch anh cho gạch men (#overview); Nguyên liệu bổ trợ cho phối liệu gốm sứ | — |
+| Nguyên liệu sản xuất gốm sứ | Supporting | body copy | Cát thạch anh cho gạch men (#overview); Nguyên liệu bổ trợ cho phối liệu gốm sứ | — |
 | Bột thạch anh nhập khẩu từ Ấn Độ | Supporting | body copy | Cung ứng thạch anh cho ngành gốm sứ Việt Nam (#destination) | — |
 | Bột thạch anh cho gạch men | Supporting | body copy | Bột thạch anh cho sản xuất gốm sứ (#quartz-powder) | — |
 
@@ -279,11 +285,11 @@ Vietnamese ceramic/tile buyer intent, including cát thạch anh, bột thạch 
 
 | Existing page | Preserved title | Title / description / H1 / canonical |
 | --- | --- | --- |
-| products/silica-sand/index.html | Silica Sand Supplier India | Jade Waves | Unchanged |
-| products/quartz-sand-for-ceramics/index.html | Quartz Sand, Grits & Powder Supplier India | Jade Waves | Unchanged |
-| products/feldspar/index.html | Potash & Soda Feldspar Supplier India | Jade Waves | Unchanged |
-| products/kaolin--china-clay/index.html | Kaolin & China Clay Supplier India | Jade Waves | Unchanged |
-| blog/silica-sand-exporter-from-india/index.html | Silica Sand Exports from India: Buyer Guide | Jade Waves | Unchanged |
+| products/silica-sand/index.html | Silica Sand Supplier & Exporter from India | Jade Waves | Unchanged |
+| products/quartz-sand-for-ceramics/index.html | Quartz Sand, Grits & Powder Supplier from India | Unchanged |
+| products/feldspar/index.html | Sodium & Potassium Feldspar Supplier from India | Unchanged |
+| products/kaolin--china-clay/index.html | Kaolin & China Clay Supplier and Exporter India | Unchanged |
+| blog/silica-sand-exporter-from-india/index.html | Silica Sand Export Checklist & Buyer Guide | Jade Waves | Unchanged |
 | blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html | Quartz Sand from India: Vietnam Buyer Guide | Jade Waves | Unchanged |
 
 Exact shared main-content paragraphs of at least 12 words, excluding form fields: 0. This text comparison supplements the intent review; it is not a ranking or duplication threshold.
