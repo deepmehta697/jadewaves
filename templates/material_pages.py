@@ -348,6 +348,9 @@ def render_product_page(g, product):
     related = [g["PRODUCTS_BY_SLUG"][slug] for slug in product["related"] if slug in g["PRODUCTS_BY_SLUG"]]
     if related:
         content += f'<section class="ml-section ml-section--related"><div class="ml-container">{_heading(g, "Related materials", "Continue your comparison.")}{_directory(g, related)}</div></section>'
+    if product['slug'] in {'silica-sand', 'quartz-sand-for-ceramics', 'feldspar', 'kaolin--china-clay'}:
+        from templates.application_pages import contextual_link
+        content += contextual_link(product['slug'])
     if product['slug'] == 'silica-sand':
         content += ('<div class="ml-container coated-sand-crosslink"><p>Looking for decorative finishes? '
                     '<a href="/products/colour-coated-silica-sand/">Explore colour-coated silica sand ↗</a>'
@@ -476,6 +479,9 @@ def render_blog_post_page(g, post):
     )[:3]
     if related:
         content += f'<section class="ml-section"><div class="ml-container">{_heading(g, "Further reading", "Continue the technical review.", link="All buyer guides", href="/blog/")}{_journal_rows(g, related)}</div></section>'
+    if post['slug'] in {'quartz-sand-supplier-india-vietnam-buyers-guide', 'silica-sand-exporter-from-india'}:
+        from templates.application_pages import contextual_link
+        content += contextual_link(product['slug'])
     content += _brief(g, product["name"])
     path = f'/blog/{post["slug"]}/'
     schema = [

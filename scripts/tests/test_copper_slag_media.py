@@ -23,8 +23,11 @@ class CopperSlagMediaTests(unittest.TestCase):
         self.assertEqual((video['width'], video['height']), ('540', '960'))
         self.assertEqual(video['poster'], 'assets/copper-slag/copper-slag-footage-poster.webp')
         self.assertEqual([a['type'] for t,a in tags if t == 'source'], ['video/mp4', 'video/webm'])
-        self.assertIn('assets/tds/copper-slag-technical-data-sheet.pdf', section)
-        self.assertIn('assets/coas/copper-slag-sample-coa.pdf', section)
+        # Current published policy supplies confirmed parameter files or a
+        # technical request action, rather than reviving withdrawn references.
+        self.assertIn('Request grade and specification details', section)
+        self.assertIn('data-set-request="TDS"', section)
+        self.assertNotIn('assets/coas/copper-slag-sample-coa.pdf', section)
         self.assertIn('>Copper slag footage</figcaption>', section)
         self.assertIn('ml-product-video--portrait', section)
         self.assertNotIn('packing-area', html)

@@ -1,0 +1,1165 @@
+{
+  "pages": {
+    "/applications/silica-sand-for-power-plants/": {
+      "title": "Silica Sand for Power Plants & Boiler Bed Material | Jade Waves",
+      "robots": "index,follow",
+      "description": "Silica sand for power plants and boiler bed applications. Review CFB boiler requirements, discuss specifications and request sample evaluation from India.",
+      "h1": [
+        "Silica Sand for Power Plants & Boiler Bed Applications"
+      ],
+      "headings": [
+        {
+          "level": "h2",
+          "text": "Boiler Bed Silica Sand for Industrial Power Generation"
+        },
+        {
+          "level": "h2",
+          "text": "Silica Sand for CFB and Fluidized Bed Boilers"
+        },
+        {
+          "level": "h3",
+          "text": "Silica sand for CFB boilers"
+        },
+        {
+          "level": "h3",
+          "text": "Fluidized bed boiler sand"
+        },
+        {
+          "level": "h3",
+          "text": "CFB boiler bed material"
+        },
+        {
+          "level": "h2",
+          "text": "Boiler Bed Sand Specifications"
+        },
+        {
+          "level": "h3",
+          "text": "Specify a distribution, not just a mesh name."
+        },
+        {
+          "level": "h3",
+          "text": "Read the chemistry in its operating context."
+        },
+        {
+          "level": "h2",
+          "text": "Initial Bed Loading and Bed Material Replenishment"
+        },
+        {
+          "level": "h2",
+          "text": "Your Boiler Bed Material Supply Partner from India"
+        },
+        {
+          "level": "h3",
+          "text": "Batch consistency & quality assurance"
+        },
+        {
+          "level": "h3",
+          "text": "Reference review"
+        },
+        {
+          "level": "h3",
+          "text": "Agreed verification"
+        },
+        {
+          "level": "h3",
+          "text": "Repeat-order alignment"
+        },
+        {
+          "level": "h3",
+          "text": "Packaging, export logistics & shipment coordination"
+        },
+        {
+          "level": "h2",
+          "text": "Supplying Silica Sand to Power Plants in the Philippines"
+        },
+        {
+          "level": "h2",
+          "text": "Know us before you need us."
+        },
+        {
+          "level": "h2",
+          "text": "Sample Evaluation Process"
+        },
+        {
+          "level": "h3",
+          "text": "Share the operating brief"
+        },
+        {
+          "level": "h3",
+          "text": "Review material options"
+        },
+        {
+          "level": "h3",
+          "text": "Evaluate at your plant"
+        },
+        {
+          "level": "h3",
+          "text": "Agree the supply basis"
+        },
+        {
+          "level": "h2",
+          "text": "Frequently Asked Questions"
+        },
+        {
+          "level": "h3",
+          "text": "Product & technical references"
+        },
+        {
+          "level": "h2",
+          "text": "Let’s discuss your technical requirements."
+        }
+      ],
+      "opening": "Silica sand for power plants, with boiler bed silica sand evaluated against your CFB or fluidized bed boiler requirements.",
+      "images": [
+        {
+          "src": "assets/applications/power-plant-boiler-application-reference-1200.webp",
+          "alt": "Biomass power generation plant in Ospitale di Cadore, Italy"
+        },
+        {
+          "src": "assets/homepage-photography/bulk-bags-1280.webp",
+          "alt": "Bulk bags in a material handling yard"
+        }
+      ],
+      "canonical": "https://jadewavesenterprise.com/applications/silica-sand-for-power-plants/",
+      "alternates": {},
+      "sha256": "48a8224f72144ad5aa1308d64b3a712b97cd59aff08e10515bc3bf9bfe06657c",
+      "keywords": [
+        {
+          "keyword": "Silica sand for power plants",
+          "role": "Primary",
+          "url": true,
+          "title": true,
+          "h1": true,
+          "opening": true,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Boiler Bed Silica Sand for Industrial Power Generation (#overview)",
+            "Hero",
+            "Supplying Silica Sand to Power Plants in the Philippines (#destination)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": [
+            {
+              "source": "products/silica-sand/index.html",
+              "anchor": "Silica sand for power plants: boiler bed evaluation ↗"
+            },
+            {
+              "source": "blog/silica-sand-exporter-from-india/index.html",
+              "anchor": "Silica sand for power plants: boiler bed evaluation ↗"
+            }
+          ]
+        },
+        {
+          "keyword": "Boiler bed silica sand",
+          "role": "Primary",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": true,
+          "headings": [
+            "h2: Boiler Bed Silica Sand for Industrial Power Generation"
+          ],
+          "heading_variations": [],
+          "body_sections": [
+            "Boiler Bed Sand Specifications (#technical-requirements)",
+            "Boiler Bed Silica Sand for Industrial Power Generation (#overview)",
+            "Frequently Asked Questions (#application-faq)",
+            "Hero"
+          ],
+          "faq_questions": [
+            "Is all boiler bed silica sand suitable for every power plant?"
+          ],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Silica sand for CFB boilers",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [
+            "h3: Silica sand for CFB boilers"
+          ],
+          "heading_variations": [],
+          "body_sections": [],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Boiler bed material supplier",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Your Boiler Bed Material Supply Partner from India (#supply-partner)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "CFB boiler bed material",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [
+            "h3: CFB boiler bed material"
+          ],
+          "heading_variations": [],
+          "body_sections": [
+            "Silica Sand for CFB and Fluidized Bed Boilers"
+          ],
+          "faq_questions": [
+            "Can you evaluate a requirement for CFB boiler bed material?"
+          ],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Fluidized bed boiler sand",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [
+            "h3: Fluidized bed boiler sand"
+          ],
+          "heading_variations": [],
+          "body_sections": [
+            "Silica Sand for CFB and Fluidized Bed Boilers"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Silica sand for thermal power plants",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Boiler Bed Silica Sand for Industrial Power Generation (#overview)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Boiler bed sand specifications",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [
+            "h2: Boiler Bed Sand Specifications"
+          ],
+          "heading_variations": [],
+          "body_sections": [
+            "Boiler Bed Sand Specifications (#technical-requirements)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Boiler bed material replenishment",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Initial Bed Loading and Bed Material Replenishment (#bed-loading)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Silica sand for power plants in the Philippines",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Supplying Silica Sand to Power Plants in the Philippines (#destination)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        }
+      ],
+      "inbound": [
+        {
+          "source": "products/silica-sand/index.html",
+          "anchor": "Silica sand for power plants: boiler bed evaluation ↗"
+        },
+        {
+          "source": "blog/silica-sand-exporter-from-india/index.html",
+          "anchor": "Silica sand for power plants: boiler bed evaluation ↗"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Is all boiler bed silica sand suitable for every power plant?",
+          "answer": "No. Boiler bed silica sand must match the plant’s particle size distribution, chemistry, fuel ash and operating conditions. The plant or OEM should approve the selected material and trial requirements."
+        },
+        {
+          "question": "Can you evaluate a requirement for CFB boiler bed material?",
+          "answer": "Share the CFB boiler specification, fuel mix and acceptance limits. We can discuss available silica options and agree what sample or additional information is needed for your assessment."
+        },
+        {
+          "question": "Which particle size should I request?",
+          "answer": "Use the plant or OEM sieve specification, including fines and oversize tolerances. We do not publish one size as suitable for all boilers."
+        },
+        {
+          "question": "How should replenishment supply be planned?",
+          "answer": "Share your expected consumption, inventory buffer, procurement window and discharge port. Supply quantity, packing and timing are confirmed for the particular requirement; consumption is determined by your plant."
+        },
+        {
+          "question": "Can a Philippine buyer request a sample before placing an order?",
+          "answer": "Yes, you can request sample evaluation. Sample availability, quantity, identification, testing scope, delivery arrangements and any charges must be agreed first."
+        },
+        {
+          "question": "Do your published references certify boiler performance?",
+          "answer": "No. They provide material information for review. Boiler suitability, lot-specific acceptance and any required testing must be agreed separately."
+        }
+      ]
+    },
+    "/applications/quartz-sand-for-ceramics-and-tiles/": {
+      "title": "Quartz Sand for Ceramics & Tiles | Jade Waves Enterprise",
+      "robots": "index,follow",
+      "description": "Quartz sand for ceramics and tiles from India. Compare Premium grits and 150/325 mesh powder, review specifications and request sample evaluation.",
+      "h1": [
+        "Quartz Sand for Ceramics & Tile Manufacturing"
+      ],
+      "headings": [
+        {
+          "level": "h2",
+          "text": "Quartz Sand for Ceramic Tiles"
+        },
+        {
+          "level": "h3",
+          "text": "Quartz for Porcelain Tiles"
+        },
+        {
+          "level": "h3",
+          "text": "Quartz for Ceramic Bodies"
+        },
+        {
+          "level": "h3",
+          "text": "Quartz for Ceramic Glazes"
+        },
+        {
+          "level": "h2",
+          "text": "Quartz Powder for Ceramic Manufacturing"
+        },
+        {
+          "level": "h2",
+          "text": "Ceramic Grade Quartz Sand Specifications"
+        },
+        {
+          "level": "h3",
+          "text": "Premium quartz grits"
+        },
+        {
+          "level": "h3",
+          "text": "Choose the form for your preparation route."
+        },
+        {
+          "level": "h3",
+          "text": "Compare the measured result with the fired result."
+        },
+        {
+          "level": "h2",
+          "text": "Quality Assurance and Material Consistency"
+        },
+        {
+          "level": "h3",
+          "text": "Identify the grade"
+        },
+        {
+          "level": "h3",
+          "text": "Agree the evidence"
+        },
+        {
+          "level": "h3",
+          "text": "Record the trial basis"
+        },
+        {
+          "level": "h2",
+          "text": "Complementary Ceramic Raw Materials"
+        },
+        {
+          "level": "h3",
+          "text": "Packing & shipment planning"
+        },
+        {
+          "level": "h2",
+          "text": "Supplying Quartz Sand to Vietnam's Ceramic Industry"
+        },
+        {
+          "level": "h2",
+          "text": "Know us before you need us."
+        },
+        {
+          "level": "h2",
+          "text": "Sample Evaluation Process"
+        },
+        {
+          "level": "h3",
+          "text": "Describe the formulation"
+        },
+        {
+          "level": "h3",
+          "text": "Align the material brief"
+        },
+        {
+          "level": "h3",
+          "text": "Run your sample evaluation"
+        },
+        {
+          "level": "h3",
+          "text": "Confirm the accepted supply"
+        },
+        {
+          "level": "h2",
+          "text": "Frequently Asked Questions"
+        },
+        {
+          "level": "h3",
+          "text": "Product & technical references"
+        },
+        {
+          "level": "h2",
+          "text": "Let’s discuss your technical requirements."
+        }
+      ],
+      "opening": "Quartz sand for ceramics and quartz sand for tiles, supplied from India with grade selection guided by your formulation and firing trials.",
+      "images": [
+        {
+          "src": "assets/applications/ceramic-forming-sevres-application-reference-1200.webp",
+          "alt": "Ceramic forming at the Sèvres Grand Atelier in France"
+        },
+        {
+          "src": "assets/applications/quartz-powder-150-325.webp",
+          "alt": "Quartz powder sample for 150 and 325 mesh references"
+        },
+        {
+          "src": "assets/applications/quartz-premium-01-04.webp",
+          "alt": "Premium quartz grits sample, 0.1–0.4 mm"
+        },
+        {
+          "src": "assets/applications/quartz-premium-03-07.webp",
+          "alt": "Premium quartz grits sample, 0.3–0.7 mm"
+        },
+        {
+          "src": "assets/applications/quartz-premium-06-12.webp",
+          "alt": "Premium quartz grits sample, 0.6–1.2 mm"
+        },
+        {
+          "src": "assets/applications/quartz-premium-12-25.webp",
+          "alt": "Premium quartz grits sample, 1.2–2.5 mm"
+        },
+        {
+          "src": "assets/homepage-photography/bulk-bags-1280.webp",
+          "alt": "Bulk bags in a material handling yard"
+        }
+      ],
+      "canonical": "https://jadewavesenterprise.com/applications/quartz-sand-for-ceramics-and-tiles/",
+      "alternates": {
+        "en": "https://jadewavesenterprise.com/applications/quartz-sand-for-ceramics-and-tiles/",
+        "vi": "https://jadewavesenterprise.com/vi/ung-dung/cat-thach-anh-cho-gom-su-va-gach-men/",
+        "x-default": "https://jadewavesenterprise.com/applications/quartz-sand-for-ceramics-and-tiles/"
+      },
+      "sha256": "78bcafd25299f07590af928b2d969ca28f03006829550e364397af1ba9617244",
+      "keywords": [
+        {
+          "keyword": "Quartz sand for ceramics",
+          "role": "Primary",
+          "url": true,
+          "title": true,
+          "h1": true,
+          "opening": true,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Frequently Asked Questions (#application-faq)",
+            "Hero",
+            "Quartz Sand for Ceramic Tiles (#overview)"
+          ],
+          "faq_questions": [
+            "How should I select quartz sand for tiles?"
+          ],
+          "image_alt": [],
+          "inbound": [
+            {
+              "source": "products/quartz-sand-for-ceramics/index.html",
+              "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+            },
+            {
+              "source": "products/feldspar/index.html",
+              "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+            },
+            {
+              "source": "products/kaolin--china-clay/index.html",
+              "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+            },
+            {
+              "source": "blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html",
+              "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+            }
+          ]
+        },
+        {
+          "keyword": "Quartz sand for tiles",
+          "role": "Primary",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": true,
+          "headings": [],
+          "heading_variations": [
+            "h2: Quartz Sand for Ceramic Tiles"
+          ],
+          "body_sections": [
+            "Frequently Asked Questions (#application-faq)",
+            "Hero",
+            "Quartz Sand for Ceramic Tiles (#overview)"
+          ],
+          "faq_questions": [
+            "How should I select quartz sand for tiles?"
+          ],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Quartz sand for ceramic tiles",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [
+            "h2: Quartz Sand for Ceramic Tiles"
+          ],
+          "heading_variations": [],
+          "body_sections": [],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Ceramic grade quartz sand",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [
+            "h2: Ceramic Grade Quartz Sand Specifications"
+          ],
+          "heading_variations": [],
+          "body_sections": [
+            "Quartz Sand for Ceramic Tiles (#overview)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Quartz powder for ceramic manufacturing",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [
+            "h2: Quartz Powder for Ceramic Manufacturing"
+          ],
+          "heading_variations": [],
+          "body_sections": [],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Quartz powder for tiles",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Quartz Powder for Ceramic Manufacturing (#quartz-powder)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Quartz for porcelain tiles",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [
+            "h3: Quartz for Porcelain Tiles"
+          ],
+          "heading_variations": [],
+          "body_sections": [],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Quartz for ceramic bodies",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [
+            "h3: Quartz for Ceramic Bodies"
+          ],
+          "heading_variations": [],
+          "body_sections": [],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Quartz for ceramic glazes",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [
+            "h3: Quartz for Ceramic Glazes"
+          ],
+          "heading_variations": [],
+          "body_sections": [
+            "Quartz Sand for Ceramic Tiles (#overview)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Quartz sand for Vietnam's ceramic industry",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Supplying Quartz Sand to Vietnam's Ceramic Industry (#destination)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        }
+      ],
+      "inbound": [
+        {
+          "source": "products/quartz-sand-for-ceramics/index.html",
+          "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+        },
+        {
+          "source": "products/feldspar/index.html",
+          "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+        },
+        {
+          "source": "products/kaolin--china-clay/index.html",
+          "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+        },
+        {
+          "source": "blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html",
+          "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+        }
+      ],
+      "faq": [
+        {
+          "question": "How should I select quartz sand for tiles?",
+          "answer": "Select quartz sand for tiles by the body or glaze formulation, preparation route, chemistry, particle distribution and firing trial results. Quartz sand for ceramics is not one interchangeable grade for all bodies, porcelain and glazes."
+        },
+        {
+          "question": "Should I use quartz sand or quartz powder?",
+          "answer": "That depends on your preparation and milling route. Share the required incoming size or residue and the intended body or glaze. Quartz sand, grains and powder should not be substituted solely by name."
+        },
+        {
+          "question": "Can quartz powder be evaluated for ceramic glazes?",
+          "answer": "Yes. Discuss the glaze or engobe formulation, fineness, impurity limits and fired-surface criteria. The selected material should be trialled in your formulation; the page does not certify a grade for every glaze."
+        },
+        {
+          "question": "Does a whiteness value guarantee the colour of porcelain tiles?",
+          "answer": "No. Incoming colour measurements depend on the method and sample preparation. Fired colour also depends on the complete body or glaze and the firing cycle."
+        },
+        {
+          "question": "Can Vietnamese manufacturers request samples from India?",
+          "answer": "You can request an evaluation sample. Availability, quantity, identification, delivery and any testing or charges are agreed for the selected material before dispatch."
+        },
+        {
+          "question": "Can I discuss feldspar and kaolin alongside quartz?",
+          "answer": "Yes. Send separate requirements for these complementary materials. Their suitability and commercial details are confirmed individually."
+        }
+      ]
+    },
+    "/vi/ung-dung/cat-thach-anh-cho-gom-su-va-gach-men/": {
+      "title": "Cát Thạch Anh cho Gốm Sứ & Gạch Men | Jade Waves",
+      "robots": "index,follow",
+      "description": "Cát thạch anh cho gốm sứ và gạch men từ Ấn Độ. Xem hạt Premium, bột 150/325 mesh và thông số kỹ thuật; đề nghị mẫu đánh giá.",
+      "h1": [
+        "Cát Thạch Anh cho Gốm Sứ & Gạch Men"
+      ],
+      "headings": [
+        {
+          "level": "h2",
+          "text": "Cát thạch anh cho gạch men"
+        },
+        {
+          "level": "h3",
+          "text": "Thạch anh cho gạch porcelain"
+        },
+        {
+          "level": "h3",
+          "text": "Thạch anh cho xương gốm"
+        },
+        {
+          "level": "h3",
+          "text": "Thạch anh cho men gốm"
+        },
+        {
+          "level": "h2",
+          "text": "Bột thạch anh cho sản xuất gốm sứ"
+        },
+        {
+          "level": "h2",
+          "text": "Thông số cát thạch anh dùng trong sản xuất gốm sứ"
+        },
+        {
+          "level": "h3",
+          "text": "Hạt thạch anh cao cấp"
+        },
+        {
+          "level": "h3",
+          "text": "Chọn dạng vật liệu theo quy trình chuẩn bị."
+        },
+        {
+          "level": "h3",
+          "text": "Đối chiếu số đo nguyên liệu với kết quả nung."
+        },
+        {
+          "level": "h2",
+          "text": "Đảm bảo chất lượng và tính ổn định của vật liệu"
+        },
+        {
+          "level": "h3",
+          "text": "Xác định cấp vật liệu"
+        },
+        {
+          "level": "h3",
+          "text": "Thống nhất bằng chứng"
+        },
+        {
+          "level": "h3",
+          "text": "Lưu cơ sở thử nghiệm"
+        },
+        {
+          "level": "h2",
+          "text": "Nguyên liệu bổ trợ cho phối liệu gốm sứ"
+        },
+        {
+          "level": "h3",
+          "text": "Đóng bao & kế hoạch vận chuyển"
+        },
+        {
+          "level": "h2",
+          "text": "Cung ứng thạch anh cho ngành gốm sứ Việt Nam"
+        },
+        {
+          "level": "h2",
+          "text": "Know us before you need us."
+        },
+        {
+          "level": "h2",
+          "text": "Quy trình đánh giá mẫu"
+        },
+        {
+          "level": "h3",
+          "text": "Mô tả phối liệu"
+        },
+        {
+          "level": "h3",
+          "text": "Thống nhất yêu cầu vật liệu"
+        },
+        {
+          "level": "h3",
+          "text": "Đánh giá mẫu tại nhà máy"
+        },
+        {
+          "level": "h3",
+          "text": "Xác nhận cơ sở cung ứng"
+        },
+        {
+          "level": "h2",
+          "text": "Câu hỏi thường gặp"
+        },
+        {
+          "level": "h3",
+          "text": "Tài liệu sản phẩm & kỹ thuật"
+        },
+        {
+          "level": "h2",
+          "text": "Cùng trao đổi yêu cầu kỹ thuật."
+        }
+      ],
+      "opening": "Cát thạch anh cho gốm sứ và cát thạch anh cho gạch men từ Ấn Độ, lựa chọn theo phối liệu và kết quả thử nghiệm nung.",
+      "images": [
+        {
+          "src": "assets/applications/ceramic-forming-sevres-application-reference-1200.webp",
+          "alt": "Tạo hình gốm tại xưởng Grand Atelier ở Sèvres, Pháp"
+        },
+        {
+          "src": "assets/applications/quartz-powder-150-325.webp",
+          "alt": "Mẫu bột thạch anh cho các lựa chọn 150 và 325 mesh"
+        },
+        {
+          "src": "assets/applications/quartz-premium-01-04.webp",
+          "alt": "Mẫu hạt thạch anh cao cấp, cỡ 0.1–0.4 mm"
+        },
+        {
+          "src": "assets/applications/quartz-premium-03-07.webp",
+          "alt": "Mẫu hạt thạch anh cao cấp, cỡ 0.3–0.7 mm"
+        },
+        {
+          "src": "assets/applications/quartz-premium-06-12.webp",
+          "alt": "Mẫu hạt thạch anh cao cấp, cỡ 0.6–1.2 mm"
+        },
+        {
+          "src": "assets/applications/quartz-premium-12-25.webp",
+          "alt": "Mẫu hạt thạch anh cao cấp, cỡ 1.2–2.5 mm"
+        },
+        {
+          "src": "assets/homepage-photography/bulk-bags-1280.webp",
+          "alt": "Bao jumbo trong khu vực chuẩn bị hàng"
+        }
+      ],
+      "canonical": "https://jadewavesenterprise.com/vi/ung-dung/cat-thach-anh-cho-gom-su-va-gach-men/",
+      "alternates": {
+        "en": "https://jadewavesenterprise.com/applications/quartz-sand-for-ceramics-and-tiles/",
+        "vi": "https://jadewavesenterprise.com/vi/ung-dung/cat-thach-anh-cho-gom-su-va-gach-men/",
+        "x-default": "https://jadewavesenterprise.com/applications/quartz-sand-for-ceramics-and-tiles/"
+      },
+      "sha256": "28ee49b6960db44677f884e32ab00147441920409f8f76cf537381f3ed4cb280",
+      "keywords": [
+        {
+          "keyword": "Cát thạch anh cho gốm sứ",
+          "role": "Primary",
+          "url": true,
+          "title": true,
+          "h1": true,
+          "opening": true,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Cát thạch anh cho gạch men (#overview)",
+            "Câu hỏi thường gặp (#application-faq)",
+            "Hero"
+          ],
+          "faq_questions": [
+            "Lựa chọn cát thạch anh cho gạch men như thế nào?"
+          ],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Cát thạch anh cho gạch men",
+          "role": "Primary",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": true,
+          "headings": [
+            "h2: Cát thạch anh cho gạch men"
+          ],
+          "heading_variations": [],
+          "body_sections": [
+            "Cát thạch anh cho gạch men (#overview)",
+            "Câu hỏi thường gặp (#application-faq)",
+            "Hero"
+          ],
+          "faq_questions": [
+            "Lựa chọn cát thạch anh cho gạch men như thế nào?"
+          ],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Cát thạch anh",
+          "role": "Supporting",
+          "url": true,
+          "title": true,
+          "h1": true,
+          "opening": true,
+          "headings": [
+            "h2: Cát thạch anh cho gạch men",
+            "h2: Thông số cát thạch anh dùng trong sản xuất gốm sứ"
+          ],
+          "heading_variations": [],
+          "body_sections": [
+            "Cát thạch anh cho gạch men (#overview)",
+            "Câu hỏi thường gặp (#application-faq)",
+            "Hero"
+          ],
+          "faq_questions": [
+            "Lựa chọn cát thạch anh cho gạch men như thế nào?"
+          ],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Bột thạch anh",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [
+            "h2: Bột thạch anh cho sản xuất gốm sứ"
+          ],
+          "heading_variations": [],
+          "body_sections": [
+            "Bột thạch anh cho sản xuất gốm sứ (#quartz-powder)",
+            "Cung ứng thạch anh cho ngành gốm sứ Việt Nam (#destination)",
+            "Thông số cát thạch anh dùng trong sản xuất gốm sứ (#material-grades)"
+          ],
+          "faq_questions": [
+            "Nên dùng cát hay bột thạch anh?",
+            "Có thể đánh giá bột thạch anh cho ngành gốm sứ, đặc biệt là men không?"
+          ],
+          "image_alt": [
+            "Mẫu bột thạch anh cho các lựa chọn 150 và 325 mesh"
+          ],
+          "inbound": []
+        },
+        {
+          "keyword": "Cát thạch anh dùng trong sản xuất gốm sứ",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [
+            "h2: Thông số cát thạch anh dùng trong sản xuất gốm sứ"
+          ],
+          "heading_variations": [],
+          "body_sections": [
+            "Cát thạch anh cho gạch men (#overview)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Bột thạch anh cho ngành gốm sứ",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [],
+          "faq_questions": [
+            "Có thể đánh giá bột thạch anh cho ngành gốm sứ, đặc biệt là men không?"
+          ],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Nguyên liệu sản xuất gạch men",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Nguyên liệu bổ trợ cho phối liệu gốm sứ"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Nguyên liệu sản xuất gốm sứ",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Nguyên liệu bổ trợ cho phối liệu gốm sứ"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Bột thạch anh nhập khẩu từ Ấn Độ",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Cung ứng thạch anh cho ngành gốm sứ Việt Nam (#destination)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        },
+        {
+          "keyword": "Bột thạch anh cho gạch men",
+          "role": "Supporting",
+          "url": false,
+          "title": false,
+          "h1": false,
+          "opening": false,
+          "headings": [],
+          "heading_variations": [],
+          "body_sections": [
+            "Bột thạch anh cho sản xuất gốm sứ (#quartz-powder)"
+          ],
+          "faq_questions": [],
+          "image_alt": [],
+          "inbound": []
+        }
+      ],
+      "inbound": [
+        {
+          "source": "applications/quartz-sand-for-ceramics-and-tiles/index.html",
+          "anchor": "Tiếng Việt"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Lựa chọn cát thạch anh cho gạch men như thế nào?",
+          "answer": "Lựa chọn cát thạch anh cho gạch men theo công thức xương hoặc men, quy trình chuẩn bị, thành phần hóa học, phân bố cỡ hạt và kết quả thử nung. Cát thạch anh cho gốm sứ không phải một cấp dùng thay thế cho mọi ứng dụng."
+        },
+        {
+          "question": "Nên dùng cát hay bột thạch anh?",
+          "answer": "Điều này phụ thuộc quy trình chuẩn bị và nghiền. Nêu cỡ hạt hoặc lượng sót yêu cầu cùng ứng dụng xương hay men. Không thay thế cát, hạt và bột chỉ dựa trên tên gọi."
+        },
+        {
+          "question": "Có thể đánh giá bột thạch anh cho ngành gốm sứ, đặc biệt là men không?",
+          "answer": "Có. Cần trao đổi công thức men hoặc engobe, độ mịn, giới hạn tạp chất và bề mặt sau nung. Vật liệu đã chọn phải được thử trong công thức; trang này không chứng nhận một cấp phù hợp với mọi loại men."
+        },
+        {
+          "question": "Độ trắng nguyên liệu có bảo đảm màu gạch porcelain không?",
+          "answer": "Không. Phép đo màu nguyên liệu phụ thuộc phương pháp và chuẩn bị mẫu. Màu sau nung còn phụ thuộc toàn bộ phối liệu xương hoặc men và chu trình nung."
+        },
+        {
+          "question": "Nhà sản xuất Việt Nam có thể đề nghị mẫu từ Ấn Độ không?",
+          "answer": "Có thể đề nghị mẫu đánh giá. Khả năng cung cấp, lượng mẫu, mã nhận diện, giao nhận, thử nghiệm và chi phí nếu có phải được thống nhất trước khi gửi."
+        },
+        {
+          "question": "Có thể trao đổi feldspar và kaolin cùng với thạch anh không?",
+          "answer": "Có. Hãy gửi yêu cầu riêng cho các nguyên liệu bổ trợ này. Độ phù hợp và điều kiện thương mại được xác nhận cho từng loại."
+        }
+      ]
+    }
+  },
+  "preservation": [
+    {
+      "page": "products/silica-sand/index.html",
+      "title": "Silica Sand Supplier India | Jade Waves",
+      "h1": [
+        "Silica Sand Supplier from India"
+      ],
+      "canonical": "https://jadewavesenterprise.com/products/silica-sand/",
+      "preserved": true
+    },
+    {
+      "page": "products/quartz-sand-for-ceramics/index.html",
+      "title": "Quartz Sand, Grits & Powder Supplier India | Jade Waves",
+      "h1": [
+        "Quartz Sand, Grits & Powder Supplier from India"
+      ],
+      "canonical": "https://jadewavesenterprise.com/products/quartz-sand-for-ceramics/",
+      "preserved": true
+    },
+    {
+      "page": "products/feldspar/index.html",
+      "title": "Potash & Soda Feldspar Supplier India | Jade Waves",
+      "h1": [
+        "Potash & Soda Feldspar Supplier from India"
+      ],
+      "canonical": "https://jadewavesenterprise.com/products/feldspar/",
+      "preserved": true
+    },
+    {
+      "page": "products/kaolin--china-clay/index.html",
+      "title": "Kaolin & China Clay Supplier India | Jade Waves",
+      "h1": [
+        "Kaolin & China Clay Supplier from India"
+      ],
+      "canonical": "https://jadewavesenterprise.com/products/kaolin--china-clay/",
+      "preserved": true
+    },
+    {
+      "page": "blog/silica-sand-exporter-from-india/index.html",
+      "title": "Silica Sand Exports from India: Buyer Guide | Jade Waves",
+      "h1": [
+        "Silica Sand Exporter from India: What We Supply"
+      ],
+      "canonical": "https://jadewavesenterprise.com/blog/silica-sand-exporter-from-india/",
+      "preserved": true
+    },
+    {
+      "page": "blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html",
+      "title": "Quartz Sand from India: Vietnam Buyer Guide | Jade Waves",
+      "h1": [
+        "Quartz Sand Supplier from India: Buyer Checklist for Vietnam Ceramics and Glass Teams"
+      ],
+      "canonical": "https://jadewavesenterprise.com/blog/quartz-sand-supplier-india-vietnam-buyers-guide/",
+      "preserved": true
+    }
+  ],
+  "quartz_shared_long_paragraphs": [],
+  "errors": []
+}

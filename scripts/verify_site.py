@@ -47,9 +47,10 @@ def load_generator():
 
 def verify(root):
     g = load_generator()
-    routes = ['/', '/products/', '/blog/', '/operations/', '/export-markets/', '/hear-from-ceo/', '/industrial-minerals-exporter-india/', '/privacy-policy/', '/terms-disclaimer/']
+    routes = ['/', '/products/', '/blog/', '/operations/', '/export-markets/', '/meet-deep/', '/industrial-minerals-exporter-india/', '/privacy-policy/', '/terms-disclaimer/']
     routes += ['/downloads/', g.product_ranges.HDPE_PATH]
     routes += list(g.product_ranges.HDPE_PAGES)
+    routes += list(g.application_pages.PAGES)
     routes += [f'/products/{p["slug"]}/' for p in g.CATALOGUE_PRODUCTS]
     routes += [f'/blog/{p["slug"]}/' for p in g.BLOGS]
     errors = []
@@ -126,6 +127,8 @@ def verify(root):
         if not schemas:
             errors.append(f'{route}: missing JSON-LD')
         schema_types = {item.get('@type') for item in schemas if isinstance(item, dict)}
+        if route in g.application_pages.PAGES and not {'WebPage','BreadcrumbList'} <= schema_types:
+            errors.append(f'{route}: missing application page schema')
         metas = {a.get('property', a.get('name')): a.get('content', '')
                  for t, a in page.tags if t == 'meta'}
         share_image = metas.get('og:image', '')
@@ -166,6 +169,8 @@ def verify(root):
         if any(term in markup for term in ['data-route-network', '<canvas', 'data-parallax', 'autoplay']):
             errors.append(f'{route}: obsolete decorative motion or autoplay')
         forms = [attrs for tag, attrs in page.tags if tag == 'form' and 'data-inquiry-form' in attrs]
+        if route in g.application_pages.PAGES and not forms:
+            errors.append(f'{route}: missing application enquiry form')
         if route.startswith('/products/') and route not in decorative_routes | {'/products/', g.product_ranges.HDPE_PATH} | set(g.product_ranges.HDPE_PAGES) and not forms:
             errors.append(f'{route}: missing contextual form')
         if route == '/products/pebbles/':
@@ -209,6 +214,15 @@ def verify(root):
         if forms:
             names = {attrs.get('name') for tag, attrs in page.tags if tag in {'input', 'select', 'textarea'}}
             required = {'request_type', 'product', 'name', 'email', 'application', 'destination', 'volume', 'packing_size', 'notes', 'company_website'}
+            if route == '/meet-deep/':
+                required -= {'product','destination','volume','packing_size'}
+                if not any(attrs.get('name')=='request_type' and attrs.get('value')=='General Inquiry' for _,attrs in page.tags):
+                    errors.append(f'{route}: missing general enquiry request type')
+            if any('data-supplier-qualification' in attrs for attrs in forms):
+                required -= {'volume','packing_size'}
+                for marker in ('data-qualification-technical','data-qualification-timing'):
+                    if not any(marker in attrs for _,attrs in page.tags):
+                        errors.append(f'{route}: missing qualification control {marker}')
             if not required <= names:
                 errors.append(f'{route}: missing inquiry fields {required - names}')
             if not all(attrs.get('data-inquiry-endpoint') for attrs in forms):

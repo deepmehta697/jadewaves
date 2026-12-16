@@ -9,7 +9,7 @@ from pathlib import Path
 from textwrap import dedent
 
 from templates import material_layout, material_pages, material_support, pebbles, colour_coated_sand, decorative_products, media_seo, rubber_granules, salt_gallery
-from templates import product_ranges
+from templates import product_ranges, application_pages
 from templates.material_media import enhance_images
 from templates.product_guides import PRODUCT_GUIDES, PRODUCT_GUIDE_SLUGS
 
@@ -2024,6 +2024,7 @@ def render_sitemap() -> str:
             '/industrial-minerals-exporter-india/', '/meet-deep/']
     urls += [f'/products/{product["slug"]}/' for product in CATALOGUE_PRODUCTS]
     urls += list(product_ranges.HDPE_PAGES)
+    urls += list(application_pages.PAGES)
     urls += [f'/blog/{post["slug"]}/' for post in BLOGS]
     urls += [f'/{slug}/' for slug in material_support.POLICIES]
     entries = []
@@ -2271,6 +2272,8 @@ def main() -> None:
     for policy_slug in material_support.POLICIES:
       write(ROOT / policy_slug / "index.html", material_support.render_policy_page(globals(), policy_slug))
     write(ROOT / "products" / "index.html", render_products_index())
+    for path in application_pages.PAGES:
+      write(ROOT / path.strip('/') / 'index.html', application_pages.render(globals(), path))
     write(ROOT / 'downloads/index.html', product_ranges.render_downloads(globals()))
     write(ROOT / product_ranges.HDPE_PATH.strip('/') / 'index.html', product_ranges.render_hdpe(globals()))
     for path in product_ranges.HDPE_PAGES:

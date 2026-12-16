@@ -14,6 +14,8 @@ BUILD_DIR = ROOT / "_site"
 ROOT_FILES = ["index.html", "styles.css", "script.js", "robots.txt", "sitemap.xml"]
 OPTIONAL_FILES = ["CNAME"]
 SITE_DIRS = [
+    "applications",
+    "vi",
     "assets",
     "blog",
     "export-markets",

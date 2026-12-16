@@ -25,7 +25,7 @@ function createHarness(options = {}) {
   let captchaResets = 0;
   const attributes = new Map();
   const form = {
-    dataset: { recaptchaConfigured: options.configured === false ? "false" : "true" },
+    dataset: { recaptchaConfigured: options.configured === false ? "false" : "true", ...options.dataset },
     elements: { namedItem(name) {
       if (name !== "request_type" || !options.requestOptions) return null;
       return {tagName: "SELECT", options: options.requestOptions.map(value => ({value})),
@@ -110,6 +110,31 @@ test("confirmed success emits one bounded GA4 lead before reset, without persona
   assert.equal(harness.note.dataset.state, "success");
   assert.equal(harness.button.disabled, false);
   assert.equal(harness.attributes.has("aria-busy"), false);
+});
+
+for (const [applicationInquiry,request_type,expected] of [['power','TDS','technical_requirements'],['quartz','Sample','sample_evaluation']]) {
+  test(`application ${applicationInquiry} records ${expected} only on confirmed success`,async()=>{
+    const h=createHarness({dataset:{applicationInquiry,inquiryLanguage:'vi'},values:{request_type}});
+    assert.equal(h.events.length,0);await h.submit();
+    const payload=h.events[0][2];assert.equal(payload.inquiry_intent,expected);
+    assert.equal(payload.application,applicationInquiry==='power'?'boiler_bed':'ceramics_tiles');
+    assert.equal(payload.content_language,'vi');assert.equal(JSON.stringify(payload).includes('Private'),false);
+    assert.match(h.note.textContent,/Đã gửi yêu cầu/);
+  });
+}
+test('application delivery failure emits no lead and preserves the enquiry in Vietnamese',async()=>{
+  const h=createHarness({dataset:{applicationInquiry:'quartz',inquiryLanguage:'vi'},networkError:true});
+  await h.submit();assert.equal(h.events.length,0);assert.equal(h.resets,0);assert.match(h.note.textContent,/Chưa gửi được/);
+});
+test('application identifiers cannot be arbitrary text or inherited object keys',async()=>{
+  for(const applicationInquiry of ['private@example.test','__proto__','toString']) {
+    const h=createHarness({dataset:{applicationInquiry,inquiryLanguage:'private'}});await h.submit();
+    assert.equal('application' in h.events[0][2],false);
+  }
+});
+test('Vietnamese CAPTCHA failure does not contact the endpoint',async()=>{
+  const h=createHarness({dataset:{inquiryLanguage:'vi'},values:{'g-recaptcha-response':''}});await h.submit();
+  assert.equal(h.calls.length,0);assert.match(h.note.textContent,/hoàn thành xác minh/);
 });
 
 for (const request_type of ["Quote", "Sample", "TDS", "General Inquiry"]) {

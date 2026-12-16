@@ -71,8 +71,9 @@ class SaltGalleryTests(unittest.TestCase):
         for field in ('offers','aggregateRating','review'): self.assertNotIn(field, product)
 
     def test_the_gallery_does_not_replace_documents_or_leak_to_other_products(self):
-        self.assertIn('assets/tds/salt-technical-data-sheet.pdf', self.html)
-        self.assertIn('assets/coas/salt-sample-coa.pdf', self.html)
+        self.assertIn('Request grade and specification details', self.html)
+        self.assertIn('data-set-request="TDS"', self.html)
+        self.assertNotIn('assets/coas/salt-sample-coa.pdf', self.html)
         self.assertIn('data-inquiry-form', self.html)
         self.assertIn('google.com/recaptcha/api.js', self.html)
         for product in site.CATALOGUE_PRODUCTS:

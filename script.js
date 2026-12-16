@@ -98,7 +98,7 @@
     if (!mobileMenu || mobileMenu.hidden) return;
     mobileMenu.hidden = true;
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation");
+    menuToggle.setAttribute("aria-label", menuToggle.getAttribute("data-menu-open-label") || "Open navigation");
     document.body.classList.remove("menu-open");
     header?.classList.remove("is-menu-open");
     backgroundState.forEach(([node, wasInert]) => { node.inert = wasInert; });
@@ -111,7 +111,7 @@
   const openMenu = () => {
     mobileMenu.hidden = false;
     menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.setAttribute("aria-label", "Close navigation");
+    menuToggle.setAttribute("aria-label", menuToggle.getAttribute("data-menu-close-label") || "Close navigation");
     document.body.classList.add("menu-open");
     header?.classList.add("is-menu-open");
     setBackgroundInert();
@@ -190,15 +190,19 @@
     payload.page_title = document.title;
     return payload;
   };
-  const trackSuccessfulInquiry = (data) => {
+  const trackSuccessfulInquiry = (data, form) => {
     try {
       // The endpoint also acknowledges honeypot spam with success:true.
       if (String(data.get("company_website") || "").trim() || typeof window.gtag !== "function") return;
       const request = String(data.get("request_type") || "");
       const product = String(data.get("product") || "");
+      const applicationKey = form?.dataset?.applicationInquiry;
+      const application = applicationKey === "power" ? "boiler_bed" : applicationKey === "quartz" ? "ceramics_tiles" : "";
       window.gtag("event", "generate_lead", {
         request_type: requestTypes.has(request) ? request : "General Inquiry",
         product: analyticsProducts.has(product) ? product : "Unspecified",
+        ...(application ? {application, inquiry_intent: request === "Sample" ? "sample_evaluation" : request === "TDS" ? "technical_requirements" : request === "Quote" ? "quote" : "general_inquiry",
+          content_language: form?.dataset?.inquiryLanguage === "vi" ? "vi" : "en"} : {}),
         // Override GA's URL defaults so query strings and fragments cannot leak.
         page_location: `${window.location.origin}${window.location.pathname}`,
         page_referrer: "",
@@ -207,12 +211,14 @@
     } catch (_) { /* Optional analytics must never change submission behavior. */ }
   };
   formTargets.forEach((form) => {
+    const vi = form.dataset?.inquiryLanguage === "vi";
+    const translated = (en, local) => vi ? local : en;
     const note = form.querySelector("[data-form-note]");
     const submitButton = form.querySelector('button[type="submit"]');
     const defaultLabel = submitButton?.textContent.trim() || "Send requirement ↗";
     const email = document.querySelector('.contact-details a[href^="mailto:"]')?.getAttribute("href").slice(7).split("?")[0];
     const phone = document.querySelector('.contact-details a[href^="tel:"]')?.textContent.trim();
-    const fallback = email ? `Please email ${email}${phone ? ` or call ${phone}` : ""}.` : "Please contact the export desk directly.";
+    const fallback = email ? translated(`Please email ${email}${phone ? ` or call ${phone}` : ""}.`, `Vui lòng gửi email đến ${email}${phone ? ` hoặc gọi ${phone}` : ""}.`) : translated("Please contact the export desk directly.", "Vui lòng liên hệ trực tiếp với Jade Waves.");
     const setNote = (message, state) => {
       if (!note) return;
       note.textContent = message;
@@ -224,15 +230,15 @@
       if (!submitButton || submitButton.disabled || !form.reportValidity()) return;
       const data = new FormData(form);
       if (form.dataset.recaptchaConfigured !== "true") {
-        setNote(`Online inquiry is currently unavailable. ${fallback}`, "error"); return;
+        setNote(`${translated("Online inquiry is currently unavailable.", "Biểu mẫu hiện chưa khả dụng.")} ${fallback}`, "error"); return;
       }
       if (!String(data.get("g-recaptcha-response") || "").trim()) {
-        setNote("Please complete the Google reCAPTCHA check before submitting.", "error"); return;
+        setNote(translated("Please complete the Google reCAPTCHA check before submitting.", "Vui lòng hoàn thành xác minh Google reCAPTCHA trước khi gửi."), "error"); return;
       }
       submitButton.disabled = true;
-      submitButton.textContent = "Sending…";
+      submitButton.textContent = translated("Sending…", "Đang gửi…");
       form.setAttribute("aria-busy", "true");
-      setNote("Sending your requirement. Please wait a moment.", "sending");
+      setNote(translated("Sending your requirement. Please wait a moment.", "Đang gửi yêu cầu. Vui lòng chờ trong giây lát."), "sending");
       try {
         const response = await fetch(form.dataset.inquiryEndpoint || "/api/inquiry", {
           method: "POST",
@@ -241,12 +247,12 @@
         });
         const result = await response.json().catch(() => null);
         if (!response.ok || result?.success !== true) throw new Error(result?.message || "Submission could not be confirmed. Please try again.");
-        trackSuccessfulInquiry(data);
+        trackSuccessfulInquiry(data, form);
         form.reset();
         if (window.grecaptcha) window.grecaptcha.reset();
-        setNote(result?.message || "Inquiry sent. We will review your requirement and respond by email.", "success");
+        setNote(vi ? "Đã gửi yêu cầu. Chúng tôi sẽ xem xét và phản hồi qua email." : result?.message || "Inquiry sent. We will review your requirement and respond by email.", "success");
       } catch (error) {
-        setNote(`${error?.message || "Submission did not go through."} ${fallback}`, "error");
+        setNote(`${vi ? "Chưa gửi được yêu cầu. Vui lòng thử lại." : error?.message || "Submission did not go through."} ${fallback}`, "error");
       } finally {
         submitButton.disabled = false;
         submitButton.textContent = defaultLabel;

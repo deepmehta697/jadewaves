@@ -80,7 +80,7 @@ class DecorativePolishTests(unittest.TestCase):
         self.assertEqual((ROOT / 'script.js').read_text().strip(), source)
         for slug in self.slugs: self.assertIn('"' + site.CATALOGUE_BY_SLUG[slug]['name'] + '"', source)
         self.assertIn('result?.success !== true', source)
-        self.assertIn('trackSuccessfulInquiry(data);', source)
+        self.assertIn('trackSuccessfulInquiry(data, form);', source)
 
 
 if __name__ == '__main__': unittest.main()

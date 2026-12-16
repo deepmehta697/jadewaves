@@ -1,0 +1,23 @@
+APPLICATION REFERENCE PHOTOGRAPHS
+
+power-plant-boiler-application-reference-*.webp
+Original: Biomass power plant.jpg
+Author: Tiia Monto (Kulmalukko)
+Source: https://commons.wikimedia.org/wiki/File:Biomass_power_plant.jpg
+License: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+Depicts: SICET biomass power plant, Ospitale di Cadore, Italy.
+Changes: resized and encoded to WebP; displayed with a CSS crop and overlay.
+The adaptations are distributed under the same CC BY-SA 3.0 license.
+
+ceramic-forming-sevres-application-reference-*.webp
+Original: Sèvres - Grand atelier - calibrage 022.jpg
+Author: Coyau
+Source: https://commons.wikimedia.org/wiki/File:S%C3%A8vres_-_Grand_atelier_-_calibrage_022.jpg
+License: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+Depicts: ceramic forming at the Sèvres Grand Atelier, France.
+Changes: resized and encoded to WebP; displayed with a CSS crop and overlay.
+The adaptations are distributed under the same CC BY-SA 3.0 license.
+
+These are application-context photographs, not Jade Waves facilities, personnel,
+customers, supplied projects, or endorsements. Visible credit and license links
+appear on each relevant page. Original files are retained outside published assets.

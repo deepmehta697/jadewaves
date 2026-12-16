@@ -1,0 +1,77 @@
+[
+  {
+    "asset": "assets/applications/quartz-premium-01-04.webp",
+    "source": "Screenshot 2026-12-16 at 2.12.51 PM.png",
+    "source_sha256": "5f0fe5d3f8d5901e4339cee9c51f4f3c837b13f9ce3d84598c558efe105aab50",
+    "rectangle": [
+      269,
+      268,
+      829,
+      641
+    ],
+    "size": [
+      560,
+      373
+    ]
+  },
+  {
+    "asset": "assets/applications/quartz-premium-03-07.webp",
+    "source": "Screenshot 2026-12-16 at 2.12.51 PM.png",
+    "source_sha256": "5f0fe5d3f8d5901e4339cee9c51f4f3c837b13f9ce3d84598c558efe105aab50",
+    "rectangle": [
+      869,
+      268,
+      1429,
+      641
+    ],
+    "size": [
+      560,
+      373
+    ]
+  },
+  {
+    "asset": "assets/applications/quartz-premium-06-12.webp",
+    "source": "Screenshot 2026-12-16 at 2.12.51 PM.png",
+    "source_sha256": "5f0fe5d3f8d5901e4339cee9c51f4f3c837b13f9ce3d84598c558efe105aab50",
+    "rectangle": [
+      1469,
+      268,
+      2029,
+      641
+    ],
+    "size": [
+      560,
+      373
+    ]
+  },
+  {
+    "asset": "assets/applications/quartz-premium-12-25.webp",
+    "source": "Screenshot 2026-12-16 at 2.12.51 PM.png",
+    "source_sha256": "5f0fe5d3f8d5901e4339cee9c51f4f3c837b13f9ce3d84598c558efe105aab50",
+    "rectangle": [
+      2069,
+      268,
+      2629,
+      641
+    ],
+    "size": [
+      560,
+      373
+    ]
+  },
+  {
+    "asset": "assets/applications/quartz-powder-150-325.webp",
+    "source": "Screenshot 2026-12-16 at 2.13.06 PM.png",
+    "source_sha256": "38e2171c353cbcda50794cd0a3117e92514905948138a0bd599753c617bce908",
+    "rectangle": [
+      737,
+      88,
+      1337,
+      488
+    ],
+    "size": [
+      600,
+      400
+    ]
+  }
+]

@@ -80,9 +80,9 @@ class DecorativeSEOTests(unittest.TestCase):
             self.assertIn('products/pebbles/', links)
             self.assertIn('products/#decorative-range', links)
 
-    def test_sitemap_has_45_pages_and_117_actual_product_photos(self):
+    def test_sitemap_has_48_pages_and_117_actual_product_photos(self):
         entries = self.sitemap.findall('s:url', self.ns)
-        self.assertEqual(len(entries), 45)
+        self.assertEqual(len(entries), 48)
         photos = self.sitemap.findall('s:url/i:image/i:loc', self.ns)
         self.assertEqual(len(photos), 117)
         self.assertEqual(len({n.text for n in photos}), 117)
