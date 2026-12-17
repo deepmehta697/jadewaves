@@ -102,11 +102,11 @@ def qualification_form(site):
       <div class="ml-container qualification-layout" id="supplier-qualification">
         <div class="qualification-copy" data-reveal>
           <p class="ml-eyebrow">Product &amp; supplier evaluation</p>
-          <h2 id="qualification-heading" tabindex="-1">Let's discuss your requirements.</h2>
-          <p>Whether you're sourcing today or exploring future supply options, we'd welcome the opportunity to understand your requirements.</p>
+          <h2 id="qualification-heading" tabindex="-1">Let's start a conversation.</h2>
+          <p>Whether you're sourcing today or exploring future supply options, I'd be happy to hear from you.</p>
           <p class="qualification-contact-label">Your point of contact</p>
           <div class="qualification-person"><img src="/assets/responsive/deep-mehta-ceo-ccde70-160.webp" srcset="/assets/responsive/deep-mehta-ceo-ccde70-160.webp 160w, /assets/responsive/deep-mehta-ceo-ccde70-480.webp 480w" sizes="88px" width="160" height="171" alt="Deep Mehta, Managing Partner of Jade Waves Enterprise" loading="lazy" decoding="async"><div class="contact-person"><strong>Deep Mehta</strong><span>Managing Partner</span><span>Jade Waves Enterprise</span></div></div>
-          <div class="contact-details"><a href="mailto:{site.CONTACT['sales_email']}">{site.CONTACT['sales_email']}</a><a href="tel:{site.CONTACT['phone']}">{site.CONTACT['phone']}</a></div>
+          <div class="contact-details"><a href="mailto:{site.CONTACT['sales_email']}">{site.CONTACT['sales_email']}</a><a href="https://wa.me/919998835503">WhatsApp ↗</a><a href="tel:{site.CONTACT['phone']}">{site.CONTACT['phone']}</a></div>
         </div>
         <form class="inquiry-form qualification-form" method="post" data-inquiry-form data-supplier-qualification
           data-inquiry-endpoint="{escape(site.INQUIRY_ENDPOINT)}" data-recaptcha-configured="true">
@@ -146,5 +146,5 @@ def render(renderer):
         description='Industrial materials supplier and exporter from India. Explore industrial minerals, decorative materials and piping, technical references and sample evaluation.')
     return html.replace('</head>',
         f'<link rel="stylesheet" href="assets/homepage-qualification.css?v={site.BUILD_VERSION}">'
-        f'<script defer src="assets/homepage-qualification.js?v={site.BUILD_VERSION}"></script>'
+
         f'<script defer src="assets/homepage-slideshow.js?v={site.BUILD_VERSION}"></script></head>')

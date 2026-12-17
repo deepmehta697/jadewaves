@@ -711,6 +711,15 @@ html.js-reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
 .ml-table-wrap .sitewide-grade-table--2 { min-width: 0; }
 .sitewide-grade-table--2 th, .sitewide-grade-table--2 td { width: 50%; overflow-wrap: anywhere; }
 .sitewide-grade-table caption { white-space: normal; }
+
+/* Compact conversation first; procurement detail is explicitly optional. */
+.conversation-fields { align-items:start; }
+.conversation-context-hint { font-size:.8rem; color:var(--ml-slate); margin-block:.75rem; }
+.quotation-details { border-block:1px solid var(--ml-rule); margin-block:1rem; padding-block:1rem; }
+.quotation-details summary { cursor:pointer; font-size:.875rem; line-height:1.5; }
+.quotation-details[open] .form-grid { margin-top:1rem; }
+.qualification-form .conversation-fields label { grid-column:auto; }
+.qualification-form .conversation-fields .form-grid__wide { grid-column:1/-1; }
 .whatsapp-contact { position: fixed; right: calc(1.25rem + env(safe-area-inset-right, 0px)); bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 25; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-width: 52px; min-height: 52px; padding: .8rem 1.15rem; border: 1px solid rgba(251,250,246,.3); border-radius: 28px; background: var(--ml-jade); color: var(--ml-chalk); font-size: .85rem; font-weight: 500; text-decoration: none; transition: background-color .2s ease; }
 .whatsapp-contact:hover { background: #174d47; color: var(--ml-chalk); }
 .whatsapp-contact:focus-visible { outline: 3px solid var(--ml-jade); outline-offset: 4px; box-shadow: 0 0 0 4px var(--ml-chalk); }

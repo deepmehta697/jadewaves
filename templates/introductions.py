@@ -47,7 +47,7 @@ def contact_details(g, compact=False):
       <p><strong>Deep Mehta</strong><br>Managing Partner<br>Jade Waves Enterprise</p>
       <a href="mailto:{email}" data-intro-cta="contact">{email}</a>
       <a href="tel:{phone}" data-intro-cta="contact">{phone}</a>
-      {'' if compact else f'<div class="meet-contact__links"><a href="https://wa.me/{whatsapp}" data-intro-cta="contact">WhatsApp</a><a href="{escape(g["CEO_LINKEDIN_URL"], quote=True)}" data-intro-cta="contact">LinkedIn</a></div>'}
+      {f'<div class="meet-contact__links"><a href="https://wa.me/{whatsapp}" data-intro-cta="contact">WhatsApp</a><a href="{escape(g["CEO_LINKEDIN_URL"], quote=True)}" data-intro-cta="contact">LinkedIn</a></div>'}
     </div>'''
 
 

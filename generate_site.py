@@ -1750,6 +1750,8 @@ def page_shell(title: str, meta_description: str, path: str, body: str, schema: 
     body = re.sub(r'<main\b([^>]*)>', lambda match: '<main' + match.group(1) +
                   ('' if 'id=' in match.group(1) else ' id="main-content"') +
                   ('' if 'tabindex=' in match.group(1) else ' tabindex="-1"') + '>', body, count=1)
+    from templates import conversation_forms
+    body = conversation_forms.simplify(body, path)
     body = enhance_images(body)
     if not any(item.get('@type') in {'WebPage','CollectionPage','AboutPage','ContactPage'} for item in schema):
         schema.append({'@context':'https://schema.org','@type':'WebPage','@id':page_url+'#page','url':page_url,'name':title,'description':meta_description,'isPartOf':{'@id':BASE_URL+'/#website'}})
@@ -2002,6 +2004,7 @@ def render_blog_post_page(post: dict) -> str:
 STYLES = (ROOT / "templates" / "material-ledger.css").read_text(encoding="utf-8").strip() + '\n' + (ROOT / 'templates/product-ranges.css').read_text().strip()
 SCRIPT = (ROOT / "templates" / "material-ledger.js").read_text(encoding="utf-8").strip() + "\n" + (ROOT / "templates" / "buyer-analytics.js").read_text(encoding="utf-8").strip()
 
+SCRIPT += "\n" + (ROOT / "templates/conversation-forms.js").read_text().strip()
 
 def render_robots() -> str:
     return dedent(

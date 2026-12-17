@@ -61,7 +61,7 @@ class DecorativeProductTests(unittest.TestCase):
             self.assertEqual(len([a for t, a in tags if t == 'h1']), 1)
             self.assertEqual(len([a for t, a in tags if 'data-product-carousel' in a]), 1)
             self.assertEqual(len([a for t, a in tags if 'data-product-photo' in a]), 1)
-            self.assertEqual(len([a for t, a in tags if t == 'details']), 1)
+            self.assertEqual(len([a for t, a in tags if t == 'details' and a.get('class')=='coated-sand-notes']), 1)
             self.assertNotIn('open', next(a for t, a in tags if t == 'details'))
             ids = [a['id'] for _, a in tags if 'id' in a]
             self.assertEqual(len(ids), len(set(ids)))

@@ -117,7 +117,7 @@ class ApplicationTests(unittest.TestCase):
         html=app.render(vars(site),VI_PATH)
         for term in ['Cát Thạch Anh cho Gốm Sứ','cát thạch anh dùng trong sản xuất gốm sứ','bột thạch anh cho ngành gốm sứ','nguyên liệu sản xuất gạch men','nguyên liệu sản xuất gốm sứ','bột thạch anh nhập khẩu từ Ấn Độ']:
             self.assertIn(term.casefold(),html.casefold())
-        for label in ['Chia sẻ yêu cầu kỹ thuật','Đề nghị mẫu đánh giá','Quốc gia / cảng đến','Gửi yêu cầu','Đối tác điều hành']:
+        for label in ['Chia sẻ yêu cầu kỹ thuật','Đề nghị mẫu đánh giá','Quốc gia / cảng đến','Kết nối với chúng tôi','Đối tác điều hành']:
             self.assertIn(label,html)
         for label in ['>Your name','>Request<','>Downloads<','>Managing Partner']:
             self.assertNotIn(label,html)

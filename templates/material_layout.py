@@ -111,8 +111,8 @@ def render_form(g, product_name: str = "") -> str:
         <div class="contact-shell" id="contact">
           <div class="contact-copy" data-reveal>
             <p class="section-label">Export desk</p>
-            <h2>Start with your<br />material requirement.</h2>
-            <p>Share your application and destination. We’ll align the grade, documents and packing before dispatch.</p>
+            <h2>Let's start a conversation.</h2>
+            <p>Whether you're sourcing today or exploring future supply options, I'd be happy to hear from you.</p>
             <div class="contact-person">
               <p><strong>Deep Mehta</strong><br />Managing Partner, Jade Waves Enterprise</p>
               <a class="text-link" href="/meet-deep/">Meet Deep Mehta ↗</a>

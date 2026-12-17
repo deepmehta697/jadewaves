@@ -77,8 +77,8 @@ def localized_chrome(markup, lang):
 
 def inquiry_form(g,p,u):
     form=material_layout.render_form(g,p['product'])
-    form=form.replace('Start with your<br />material requirement.',e(u['form_title']))
-    form=form.replace('Share your application and destination. We’ll align the grade, documents and packing before dispatch.',e(u['form_copy']))
+    form=form.replace("Let's start a conversation.",e(u['form_title']))
+    form=form.replace("Whether you're sourcing today or exploring future supply options, I'd be happy to hear from you.",e(u['form_copy']))
     form=form.replace('COA &amp; TDS · 50 kg / jumbo bags · FCL handling',
         'Thông số, mẫu và điều kiện giao hàng được thống nhất theo yêu cầu.' if p['lang']=='vi' else 'Technical references, samples and shipment requirements are agreed for your enquiry.')
     form=form.replace('data-inquiry-form ',f'data-inquiry-form data-application-inquiry="{p["key"]}" data-inquiry-language="{p["lang"]}" ')

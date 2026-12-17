@@ -711,3 +711,12 @@ html.js-reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
 .ml-table-wrap .sitewide-grade-table--2 { min-width: 0; }
 .sitewide-grade-table--2 th, .sitewide-grade-table--2 td { width: 50%; overflow-wrap: anywhere; }
 .sitewide-grade-table caption { white-space: normal; }
+
+/* Compact conversation first; procurement detail is explicitly optional. */
+.conversation-fields { align-items:start; }
+.conversation-context-hint { font-size:.8rem; color:var(--ml-slate); margin-block:.75rem; }
+.quotation-details { border-block:1px solid var(--ml-rule); margin-block:1rem; padding-block:1rem; }
+.quotation-details summary { cursor:pointer; font-size:.875rem; line-height:1.5; }
+.quotation-details[open] .form-grid { margin-top:1rem; }
+.qualification-form .conversation-fields label { grid-column:auto; }
+.qualification-form .conversation-fields .form-grid__wide { grid-column:1/-1; }

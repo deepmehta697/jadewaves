@@ -49,8 +49,10 @@ class HomepageQualificationTests(unittest.TestCase):
         self.assertIn('Evaluate Our Products', html)
         self.assertIn('Qualify Us as Your Supplier', html)
         self.assertIn('Building Supply Relationships', html)
-        self.assertIn("Let's discuss your requirements.", html)
-        self.assertIn('<option>Exploring new suppliers</option>', html)
+        self.assertIn("Let's start a conversation.", html)
+        self.assertNotIn('data-qualification-timing', html)
+        self.assertIn('How can we help you?', html)
+        self.assertIn("Let's Connect", html)
         for outdated in ('Project Second Source', 'helps you identify', 'Exploring alternative suppliers', 'Connecting global businesses'):
             self.assertNotIn(outdated, html)
 
