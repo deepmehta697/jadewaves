@@ -775,7 +775,7 @@ html.js-reveal-ready .range-home-hero .ml-hero-copy > .ml-actions { transition-d
 .product-search-result small { grid-column: 1; color: var(--ml-slate); font-size: .8rem; }
 .product-search-result > span { grid-column: 2; grid-row: 1 / 3; align-self: center; color: var(--ml-jade); }
 .search-more { margin-top: 1rem; }
-.range-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.8vw, 2.5rem); }
+.range-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.8vw, 2.5rem); }
 .range-block { display: block; text-decoration: none; color: var(--ml-iron); }
 .range-block:hover { color: var(--ml-iron); }
 .range-image { overflow: hidden; aspect-ratio: 4 / 3; background: #e6e5dd; }
@@ -936,3 +936,5 @@ html.js-reveal-ready .range-block:nth-child(3) { transition-delay: .16s; }
 .hdpe-selection figcaption { margin-top: 1rem; color: var(--ml-slate); font-size: .75rem; }
 .hdpe-product-list h2 { margin-bottom: 2rem; }
 @media (max-width: 800px) { .hdpe-selection { grid-template-columns: 1fr; } .hdpe-selection figure { max-width: 340px; } .hdpe-range-links { gap: .8rem 1.25rem; } }
+
+.range-block:nth-child(4) .range-image img { object-fit: contain; padding: 1.25rem; }

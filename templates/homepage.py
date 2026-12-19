@@ -35,7 +35,7 @@ def hero():
       <div class="ml-container ml-hero-content"><div class="qualification-hero-copy" data-reveal>
         <p class="ml-eyebrow">Industrial supply &amp; export</p>
         <h1 id="page-heading">Before you need us,<br><em>know us.</em></h1>
-        <p class="qualification-hero-description">Industrial minerals, decorative materials and piping products from India.</p>
+        <p class="qualification-hero-description">Industrial minerals, decorative materials, piping and steel products from India.</p>
         <div class="qualification-hero-actions">
           <a class="button button--light" href="/products/">Explore Our Products <span aria-hidden="true">↗</span></a>
           <a class="button qualification-secondary" href="#supplier-qualification">Evaluate Our Products <span aria-hidden="true">↓</span></a>

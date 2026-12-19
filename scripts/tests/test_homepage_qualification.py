@@ -45,7 +45,7 @@ class HomepageQualificationTests(unittest.TestCase):
 
     def test_jade_waves_is_the_supplier_being_evaluated(self):
         html = site.render_homepage()
-        self.assertIn('Industrial minerals, decorative materials and piping products from India.', html)
+        self.assertIn('Industrial minerals, decorative materials, piping and steel products from India.', html)
         self.assertIn('Evaluate Our Products', html)
         self.assertIn('Qualify Us as Your Supplier', html)
         self.assertIn('Building Supply Relationships', html)
