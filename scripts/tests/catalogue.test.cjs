@@ -24,7 +24,8 @@ test('all 220 items can be selected through their exact group/material combinati
 });
 test('search finds materials, aliases and piping by multiple terms without treating markup as HTML',()=>{
   const index=JSON.parse(fs.readFileSync(path.join(__dirname,'../../products/index.html'),'utf8').match(/<script type="application\/json" id="product-search-data">(.*?)<\/script>/s)[1]);
-  assert.equal(index.length,236);
+  assert.equal(index.length,247);
+  assert.ok(searchProducts(index,'MS flat bars').some(p=>p.href==='/products/steel/#ms-flat-bars'));
   assert.equal(searchProducts(index,'silica sand')[0].name,'Silica Sand');
   assert.ok(searchProducts(index,'grouting').some(p=>p.href==='/products/grout-sand/'));
   assert.ok(searchProducts(index,'color coated').some(p=>p.href==='/products/colour-coated-silica-sand/'));

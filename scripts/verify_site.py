@@ -47,7 +47,7 @@ def load_generator():
 
 def verify(root):
     g = load_generator()
-    routes = ['/', '/products/', '/blog/', '/operations/', '/export-markets/', '/meet-deep/', '/industrial-minerals-exporter-india/', '/privacy-policy/', '/terms-disclaimer/']
+    routes = ['/', '/products/', '/products/steel/', '/blog/', '/operations/', '/export-markets/', '/meet-deep/', '/industrial-minerals-exporter-india/', '/privacy-policy/', '/terms-disclaimer/']
     routes += ['/downloads/', g.product_ranges.HDPE_PATH]
     routes += list(g.product_ranges.HDPE_PAGES)
     routes += list(g.application_pages.PAGES)
@@ -155,6 +155,9 @@ def verify(root):
             email = [a.get('href','') for t,a in page.tags if t=='a' and 'data-pipe-email' in a]
             if not email or not email[0].startswith('mailto:'+g.CONTACT['sales_email']+'?'):
                 errors.append(f'{route}: missing contextual piping enquiry')
+        elif route == '/products/steel/':
+            if not {'CollectionPage','BreadcrumbList'} <= schema_types:
+                errors.append(f'{route}: missing steel collection schema')
         elif route.startswith('/products/') and route != '/products/' and not required_product_schema <= schema_types:
             errors.append(f'{route}: missing product schema')
         if route.startswith('/blog/') and route != '/blog/' and 'BlogPosting' not in schema_types:

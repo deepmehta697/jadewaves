@@ -1,0 +1,239 @@
+[
+  {
+    "slug": "ms-flat-bars",
+    "name": "MS Flat Bars",
+    "image": "ms-flat-bars",
+    "intro": "Flat steel sections for fabrication and project requirements.",
+    "specs": [
+      [
+        "Material",
+        "Mild steel (MS)"
+      ],
+      [
+        "Width",
+        "20–50 mm"
+      ],
+      [
+        "Thickness",
+        "3–12 mm"
+      ]
+    ],
+    "note": "Confirm the required width, thickness and length combination before ordering.",
+    "width": 484,
+    "height": 323
+  },
+  {
+    "slug": "ms-square-bars",
+    "name": "MS Square Bars",
+    "image": "ms-square-bars",
+    "intro": "Square-section mild steel bars, specified by section size and required length.",
+    "specs": [
+      [
+        "Material",
+        "Mild steel (MS)"
+      ],
+      [
+        "Section size",
+        "6–20 mm"
+      ]
+    ],
+    "note": "Share the required section size, length and quantity.",
+    "width": 535,
+    "height": 424
+  },
+  {
+    "slug": "ms-round-bars",
+    "name": "MS Round Bars",
+    "image": "ms-round-bars",
+    "intro": "Round mild steel bars for fabrication requirements.",
+    "specs": [
+      [
+        "Material",
+        "Mild steel (MS)"
+      ],
+      [
+        "Diameter",
+        "6–20 mm"
+      ]
+    ],
+    "note": "Confirm grade, diameter, length and quantity for your requirement.",
+    "width": 583,
+    "height": 389
+  },
+  {
+    "slug": "ms-equal-angles",
+    "name": "MS Equal Angles",
+    "image": "ms-equal-angles",
+    "intro": "Equal-angle mild steel sections for fabrication and structural requirements.",
+    "specs": [
+      [
+        "Material",
+        "Mild steel (MS)"
+      ],
+      [
+        "Size range",
+        "25 × 25 × 3 mm to 40 × 40 × 3 mm"
+      ]
+    ],
+    "note": "Confirm the exact section size, required length and material grade for your project.",
+    "width": 665,
+    "height": 363
+  },
+  {
+    "slug": "steel-angles-beams-channels",
+    "name": "Angles, Beams & Channels",
+    "image": "steel-angles-beams-channels",
+    "intro": "Structural angles, beams and channels for the project material schedule.",
+    "specs": [
+      [
+        "Sections",
+        "Angles, beams and channels"
+      ],
+      [
+        "Material descriptions",
+        "Mild steel (MS) and high-tensile (HT) steel"
+      ],
+      [
+        "Sizes and lengths",
+        "To be confirmed"
+      ]
+    ],
+    "note": "Other section sizes, grades and lengths are to be confirmed against your requirement.",
+    "width": 595,
+    "height": 397
+  },
+  {
+    "slug": "tmt-bars",
+    "name": "TMT Bars",
+    "image": "tmt-bars",
+    "intro": "Reinforcement bars for construction requirements, with grade and diameter agreed for the project.",
+    "specs": [
+      [
+        "Product",
+        "Thermo-mechanically treated reinforcement bars"
+      ],
+      [
+        "Bar grade",
+        "Confirm for the project"
+      ],
+      [
+        "Diameter and length",
+        "Confirm the required schedule"
+      ]
+    ],
+    "note": "Share the required reinforcement grade, diameter, bar length and quantity for confirmation.",
+    "width": 586,
+    "height": 409
+  },
+  {
+    "slug": "hr-cr-steel-plates",
+    "name": "HR / CR Steel Plates",
+    "image": "hr-cr-steel-plates",
+    "intro": "Hot-rolled and cold-rolled steel plates, with cut-to-length requirements discussed for the selected material.",
+    "specs": [
+      [
+        "Product types",
+        "Hot-rolled (HR) / cold-rolled (CR) plates"
+      ],
+      [
+        "Thickness reference",
+        "1.6–20 mm"
+      ],
+      [
+        "Length",
+        "Cut-to-length requirements"
+      ]
+    ],
+    "note": "The thickness reference covers the combined HR/CR offering. Confirm the available thickness, grade and finish for the selected rolling process.",
+    "width": 627,
+    "height": 418
+  },
+  {
+    "slug": "ms-structural-pipes",
+    "name": "MS Structural Pipes",
+    "image": "ms-structural-pipes",
+    "intro": "Mild steel structural pipes, specified by section, dimensions and wall thickness.",
+    "specs": [
+      [
+        "Material",
+        "Mild steel (MS)"
+      ],
+      [
+        "Size and wall thickness",
+        "To be confirmed"
+      ],
+      [
+        "Length and finish",
+        "To be confirmed"
+      ]
+    ],
+    "note": "Share the section shape, outside dimensions, wall thickness, grade and required length.",
+    "width": 1307,
+    "height": 1024
+  },
+  {
+    "slug": "gi-hdgi-earthing-strips",
+    "name": "GI / HDGI Earthing Strips",
+    "image": "gi-hdgi-earthing-strips",
+    "intro": "Galvanized and hot-dip galvanized earthing strips for project-specific requirements.",
+    "specs": [
+      [
+        "Product types",
+        "GI / HDGI earthing strips"
+      ],
+      [
+        "Dimensions",
+        "As required; confirm width and thickness"
+      ]
+    ],
+    "note": "Specify strip dimensions, coating requirements, quantity and applicable project requirements.",
+    "width": 701,
+    "height": 468
+  },
+  {
+    "slug": "customised-steel-sections",
+    "name": "Customised Steel Sections",
+    "image": "customised-steel-sections",
+    "intro": "Special steel sections discussed against the lengths and shapes required for your project.",
+    "specs": [
+      [
+        "Section",
+        "As required"
+      ],
+      [
+        "Length and shape",
+        "According to the agreed requirement"
+      ]
+    ],
+    "note": "Share a drawing or section reference. Material, tolerances and feasibility need confirmation; the illustration does not establish a material grade.",
+    "width": 1536,
+    "height": 992
+  },
+  {
+    "slug": "cut-bend-reinforcement",
+    "name": "Cut & Bend Reinforcement",
+    "image": "tmt-bars",
+    "intro": "Cut and bent reinforcement specified against an approved Bar Bending Schedule (BBS).",
+    "specs": [
+      [
+        "Cutting diameter reference",
+        "8–40 mm"
+      ],
+      [
+        "Bending diameter reference",
+        "8–40 mm"
+      ],
+      [
+        "Stirrup diameter reference",
+        "6–16 mm"
+      ],
+      [
+        "Required input",
+        "Approved Bar Bending Schedule (BBS)"
+      ]
+    ],
+    "note": "Agree grade, bend geometry, mandrel diameter, hook dimensions, tagging and packing for the project. Processing ranges are references, subject to confirmation.",
+    "width": 586,
+    "height": 409
+  }
+]

@@ -9,7 +9,7 @@ from pathlib import Path
 from textwrap import dedent
 
 from templates import material_layout, material_pages, material_support, pebbles, colour_coated_sand, decorative_products, media_seo, rubber_granules, salt_gallery
-from templates import product_ranges, application_pages
+from templates import product_ranges, application_pages, steel_products
 from templates.material_media import enhance_images
 from templates.product_guides import PRODUCT_GUIDES, PRODUCT_GUIDE_SLUGS
 
@@ -2025,6 +2025,8 @@ def render_robots() -> str:
 
 def product_sitemap_images(path: str) -> list[str]:
     # Make carousel photos discoverable without adding a visible image grid.
+    if path == '/products/steel/':
+        return list(dict.fromkeys(BASE_URL+'/assets/steel/'+p['image']+'.png' for p in steel_products.PRODUCTS))
     if path in product_ranges.HDPE_PAGES:
         group = product_ranges.HDPE_PAGES[path]['group']
         return [BASE_URL + '/' + item['src'] for item in product_ranges.entries() if item['material'] == 'HDPE' and item['group'] == group]
@@ -2050,7 +2052,7 @@ def product_sitemap_images(path: str) -> list[str]:
 def render_sitemap() -> str:
     # Publish only routes assembled into the production artifact. Workspace
     # previews and other applications must not leak into the public sitemap.
-    urls = ['/', '/products/', '/downloads/', product_ranges.HDPE_PATH, '/blog/', '/operations/', '/export-markets/',
+    urls = ['/', '/products/', '/products/steel/', '/downloads/', product_ranges.HDPE_PATH, '/blog/', '/operations/', '/export-markets/',
             '/industrial-minerals-exporter-india/', '/meet-deep/']
     urls += [f'/products/{product["slug"]}/' for product in CATALOGUE_PRODUCTS]
     urls += list(product_ranges.HDPE_PAGES)
@@ -2302,6 +2304,7 @@ def main() -> None:
     for policy_slug in material_support.POLICIES:
       write(ROOT / policy_slug / "index.html", material_support.render_policy_page(globals(), policy_slug))
     write(ROOT / "products" / "index.html", render_products_index())
+    write(ROOT / "products/steel/index.html", steel_products.render(globals()))
     for path in application_pages.PAGES:
       write(ROOT / path.strip('/') / 'index.html', application_pages.render(globals(), path))
     write(ROOT / 'downloads/index.html', product_ranges.render_downloads(globals()))

@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 import json
 import re
 from templates.piping_catalogue import GROUPS, APPLICATIONS
-from templates import sitewide_seo
+from templates import sitewide_seo, steel_products
 ROOT = Path(__file__).resolve().parents[1]
 
 def catalogue_index():
@@ -86,7 +86,7 @@ class Renderer:
         definitions = [('01', 'Industrial minerals', 'Industrial Minerals & Raw Materials', '/assets/quartz-lumps-texture.jpg', 'Close-up of natural white quartz lumps', '/products/#industrial-minerals'), ('02', 'Decorative materials', 'Decorative & Surface Materials', self.site.PRODUCT_VISUALS['marble-chips']['hero'], 'Marble chip colour reference', '/products/#decorative-range'), ('03', 'HDPE pipes & fittings', 'HDPE Pipes & Fittings', '/assets/product-ranges/hdpe-pipes.webp', 'Close-up of black HDPE pipes with blue stripes', HDPE_PATH)]
         intro = '<div class="range-company-intro" data-reveal>\n      <div><p class="ml-eyebrow">Based in Ahmedabad, India</p><h2>Find your<br>product range.</h2></div>\n      <p>As an industrial minerals supplier and raw materials exporter from India, we align products, technical references, packing and shipment details with your requirements.</p>\n      </div>' if introduction else ''
         dimensions = {'/assets/quartz-lumps-texture.jpg':(829,540), self.site.PRODUCT_VISUALS['marble-chips']['hero']:(717,714), '/assets/product-ranges/hdpe-pipes.webp':(1200,1600)}
-        catalogue_link = '<div class="range-download-row"><a href="/assets/catalogues/jade-waves-fusion-piping-catalogue.pdf" type="application/pdf" target="_blank" rel="noopener">Download piping catalogue <span aria-hidden="true">↗</span></a></div>'
+        catalogue_link = '<div class="range-download-row"><a href="/assets/catalogues/jade-waves-fusion-piping-catalogue.pdf" type="application/pdf" target="_blank" rel="noopener">Download piping catalogue <span aria-hidden="true">↗</span></a><a href="/products/steel/">Explore steel products <span aria-hidden="true">↗</span></a></div>'
         return '<section class="ml-section range-section" id="product-ranges" aria-label="Product ranges"><div class="ml-container">' + intro + (self.search_form('home') if introduction else '') + '<div class="range-grid">' + ''.join((f'<a class="range-block" href="{href}" aria-label="Explore {escape(full_name)}" data-reveal><div class="range-image"><img src="{image}" alt="{escape(alt)}" width="{dimensions[image][0]}" height="{dimensions[image][1]}" loading="lazy"></div><div class="range-caption"><span class="range-number" aria-hidden="true">{number}</span><h2>{escape(name)}</h2><span class="range-arrow" aria-hidden="true">↗</span></div></a>' for number, name, full_name, image, alt, href in definitions)) + '</div>' + catalogue_link + '</div></section>'
 
     def search_form(self, location):
@@ -100,6 +100,8 @@ class Renderer:
             index.append({'name': SEO_NAMES[slug], 'detail': product['family'], 'keywords': ' '.join([product['name'], slug, aliases, *product['applications']]), 'href': f'/products/{slug}/'})
         for item in entries:
             index.append({'name': item['name'], 'detail': item['material'] + ' · ' + item['group'] + ' · ' + item['size'], 'keywords': item['material'].replace('-', '') + ' ' + item['group'], 'href': HDPE_PATH + '?' + urlencode({'item': item['id']}) + '#catalogue'})
+        for p in steel_products.PRODUCTS:
+            index.append({"name":p["name"],"detail":"Steel products", "keywords":"steel mild steel MS TMT GI HDGI reinforcement "+p["intro"]+" "+" ".join(v for k,v in p["specs"]),"href":"/products/steel/#"+p["slug"]})
         return index
 
     def product_search(self, entries):
@@ -246,7 +248,7 @@ def render_homepage(g):
     return render(Renderer(g))
 
 def render_products(g):
-    return Renderer(g).portfolio(entries())
+    return Renderer(g).portfolio(entries()).replace('<section class="ml-section" id="contact">',steel_products.directory_section()+'<section class="ml-section" id="contact">').replace('</head>','<link rel="stylesheet" href="/assets/steel/steel.css"></head>')
 
 def render_hdpe(g):
     return Renderer(g).piping(entries(),catalogue_index())

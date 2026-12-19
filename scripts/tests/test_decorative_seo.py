@@ -80,16 +80,17 @@ class DecorativeSEOTests(unittest.TestCase):
             self.assertIn('products/pebbles/', links)
             self.assertIn('products/#decorative-range', links)
 
-    def test_sitemap_has_48_pages_and_120_actual_product_photos(self):
+    def test_sitemap_has_49_pages_and_130_actual_product_photos(self):
         entries = self.sitemap.findall('s:url', self.ns)
-        self.assertEqual(len(entries), 48)
+        self.assertEqual(len(entries), 49)
         photos = self.sitemap.findall('s:url/i:image/i:loc', self.ns)
-        self.assertEqual(len(photos), 120)
-        self.assertEqual(len({n.text for n in photos}), 120)
+        self.assertEqual(len(photos), 130)
+        self.assertEqual(len({n.text for n in photos}), 130)
         expected_counts = {'glass-chips': 6, 'grout-sand': 2, 'colour-coated-silica-sand': 6, 'pebbles': 31, 'marble-chips': 12}
         expected_counts.update({p['slug']: 1 for p in site.PRODUCTS})
         expected_counts['rubber-granules'] = 24
         expected_counts['salt'] = 9
+        expected_counts['steel'] = 10
         expected_counts.update({'hdpe-pipes': 1, 'hdpe-butt-fusion-fittings': 12, 'hdpe-electrofusion-fittings': 8})
         for entry in entries:
             path = urlsplit(entry.findtext('s:loc', namespaces=self.ns)).path
