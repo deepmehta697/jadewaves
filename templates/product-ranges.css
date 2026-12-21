@@ -223,7 +223,7 @@ html.js-reveal-ready .range-block:nth-child(3) { transition-delay: .16s; }
 .market-regions .ml-eyebrow{color:#bbcec3;font-size:.7rem;letter-spacing:.12em;margin-bottom:1.25rem}
 .home-markets.market-regions h2{font-family:var(--ml-serif);font-size:clamp(2.5rem,4.3vw,4.2rem);font-weight:400;line-height:1.06;letter-spacing:-.025em;text-transform:none;color:#f4f1e8;max-width:23ch}
 .market-description{color:#d0ddd4;margin:1.5rem 0 0;font-size:.95rem}
-.market-region-grid{display:grid;grid-template-columns:1fr 1.2fr .8fr;gap:3rem;margin-top:3rem}
+.market-region-grid{display:grid;grid-template-columns:1fr 1.2fr .8fr 1fr;gap:2rem;margin-top:3rem}
 .market-region{border-top:1px solid #537468;padding-top:1.3rem}
 .market-region h3{color:#f4f1e8;font-size:1rem;font-weight:500;margin-bottom:1.15rem}
 .home-markets .market-region ul{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;max-width:36ch}

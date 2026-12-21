@@ -225,7 +225,7 @@ def render_homepage(g):
     content += _process(g, show_photo=False) + _dispatch_footage(g)
     content += f'''<section class="ml-section ml-section--markets" id="countries-served"><div class="ml-container ml-market-note" data-reveal>
       <div><p class="ml-eyebrow">Markets open for enquiries</p><h2>Plan supply to your discharge port.</h2></div>
-      <div><p>Gulf · Southeast Asia · Mauritius · Maldives</p><a class="ml-text-link" href="/export-markets/">Read the destination brief <span aria-hidden="true">↗</span></a></div>
+      <div><p>Gulf · Southeast Asia · Indian Ocean · East &amp; Southern Africa</p><a class="ml-text-link" href="/export-markets/">Read the destination brief <span aria-hidden="true">↗</span></a></div>
     </div></section>'''
     content += _brief(g)
     return _shell(g, "Industrial Mineral Exporter from India | Jade Waves Enterprise", "Industrial minerals from India for glass, ceramics, construction, and other industrial buyers. Review grades, technical references, packing, and export plans.", "/", content, [_organization(g), _product_list(g)], "page-home")
@@ -378,12 +378,13 @@ def render_export_markets_page(g):
         ("Gulf", "UAE · Saudi Arabia · Oman · Qatar · Bahrain", "Confirm specification, packing, shipment basis, and the destination port before cargo planning.", ["Application and chemistry limits", "Bag size and unloading requirements", "Commercial terms and dispatch timing"]),
         ("Southeast Asia", "Vietnam · Thailand · Philippines · Malaysia · Singapore", "Start with the end use, then narrow the chemistry and sizing for your glass, ceramic, or industrial process.", ["Required grain or mesh range", "Sample and technical review", "Trial and repeat order volume"]),
         ("Indian Ocean", "Mauritius · Maldives", "Align the shipment quantity and packing with available storage, unloading, and vessel planning.", ["Discharge port and handling constraints", "Packing and container loading plan", "Document set and delivery window"]),
+        ("East & Southern Africa", "Tanzania · Mozambique", "Discuss your material, specification and destination requirements before agreeing shipment arrangements.", ["Selected product and grade", "Quantity and packing requirements", "Destination port and required documents"]),
     ]
     content += f'<section class="ml-section"><div class="ml-container">{_heading(g, "Destination briefing", "Different ports. The same attention to detail.", "International mineral supply starts with an agreed grade, sample and destination brief. Confirm the import document requirements and shipment basis with our team in India.")}<div class="ml-regions">'
     for index, (region, countries, copy, checks) in enumerate(regions, start=1):
         content += f'<article class="ml-region" data-reveal><span class="ml-ledger-number">{index:02d}</span><div><h3>{escape(region)}</h3><p class="ml-region-countries">{escape(countries)}</p></div><div><p>{escape(copy)}</p><ul>{"".join(f"<li>{escape(item)}</li>" for item in checks)}</ul></div></article>'
     content += '</div></div></section><div class="ml-container"><p>Before preparing a destination enquiry, review our <a href="/industrial-minerals-exporter-india/">company profile and specification-led export process</a>.</p></div>' + _process(g) + _brief(g)
-    description = "Discuss industrial mineral supply enquiries for Gulf, Southeast Asian and Indian Ocean markets. Confirm product availability, packing and destination requirements."
+    description = "Discuss industrial mineral supply enquiries for Gulf, Southeast Asian, Indian Ocean, East and Southern African markets. Confirm product availability, packing and destination requirements."
     schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Markets Open for Enquiries", "description": description, "url": g["BASE_URL"] + "/export-markets/"}, _breadcrumbs(g, [("Markets Open for Enquiries", "/export-markets/")])]
     return _shell(g, "Industrial Materials Export from India | Market Enquiries", description, "/export-markets/", content, schema, "page-export-markets")
 
