@@ -176,9 +176,11 @@ class Renderer:
 
     def market_strip(self):
         """List enquiry markets without asserting completed shipment history."""
-        destinations = ('UAE', 'Saudi Arabia', 'Oman', 'Qatar', 'Bahrain', 'Vietnam', 'Thailand', 'Philippines', 'Malaysia', 'Singapore', 'Mauritius', 'Maldives')
-        countries = ''.join((f'<li>{escape(country)}</li>' for country in destinations))
-        return '<section class="ml-section home-markets" id="markets" aria-labelledby="market-heading"><div class="ml-container">\n      <h2 id="market-heading">Markets open for enquiries</h2><ul aria-label="Countries open for supply enquiries">' + countries + '</ul>\n      <a href="/export-markets/">Destination enquiries <span aria-hidden="true">↗</span></a></div></section>'
+        regions = [('Gulf', ('UAE', 'Saudi Arabia', 'Oman', 'Qatar', 'Bahrain')),
+                   ('Southeast Asia', ('Vietnam', 'Thailand', 'Philippines', 'Malaysia', 'Singapore')),
+                   ('Indian Ocean', ('Mauritius', 'Maldives'))]
+        groups = ''.join('<div class="market-region"><h3>'+region+'</h3><ul aria-label="'+region+' markets open for enquiries">'+''.join('<li>'+escape(country)+'</li>' for country in countries)+'</ul></div>' for region, countries in regions)
+        return '<section class="ml-section home-markets market-regions" id="markets" aria-labelledby="market-heading"><div class="ml-container"><div class="market-introduction"><p class="ml-eyebrow">Markets open for enquiries</p><h2 id="market-heading">From India.<br>Let’s discuss your destination.</h2><p class="market-description">Explore material supply enquiries for your market.</p></div><div class="market-region-grid">'+groups+'</div><div class="market-action"><a class="button button--light" href="/export-markets/">Discuss Your Destination <span aria-hidden="true">↗</span></a></div></div></section>'
 
     def product_rows(self, products):
         rows = []
