@@ -51,6 +51,7 @@ def verify(root):
     routes += ['/downloads/', g.product_ranges.HDPE_PATH]
     routes += list(g.product_ranges.HDPE_PAGES)
     routes += list(g.application_pages.PAGES)
+    routes += g.six_divisions.routes()
     routes += [f'/products/{p["slug"]}/' for p in g.CATALOGUE_PRODUCTS]
     routes += [f'/blog/{p["slug"]}/' for p in g.BLOGS]
     errors = []
@@ -155,7 +156,7 @@ def verify(root):
             email = [a.get('href','') for t,a in page.tags if t=='a' and 'data-pipe-email' in a]
             if not email or not email[0].startswith('mailto:'+g.CONTACT['sales_email']+'?'):
                 errors.append(f'{route}: missing contextual piping enquiry')
-        elif route == '/products/steel/':
+        elif route in {'/products/steel/', *[g.six_divisions.category_url(k) for k,*_ in g.six_divisions.CATEGORIES]}:
             if not {'CollectionPage','BreadcrumbList'} <= schema_types:
                 errors.append(f'{route}: missing steel collection schema')
         elif route.startswith('/products/') and route != '/products/' and not required_product_schema <= schema_types:

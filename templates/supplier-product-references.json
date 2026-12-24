@@ -1,0 +1,1887 @@
+{
+  "steel-shots": {
+    "verification": "Source-checked published references; applicability, conflicting versions and batch acceptance require confirmation before commercial approval.",
+    "specifications": [
+      {
+        "title": "Chemical reference comparison",
+        "headers": [
+          "Element",
+          "Web reference",
+          "Parameter-sheet reference"
+        ],
+        "rows": [
+          [
+            "CARBON",
+            "0.80 - 1.20 %",
+            "≤ 1.20%"
+          ],
+          [
+            "MANGANESE",
+            "0.60 - 1.20 %",
+            "≤ 1.20%"
+          ],
+          [
+            "SILICON",
+            "0.40 % MIN",
+            "≤ 1.10%"
+          ],
+          [
+            "SULPHUR",
+            "0.05 % MAX",
+            "≤ 0.05%"
+          ],
+          [
+            "PHOSPHORUS",
+            "0.05 % MAX",
+            "≤ 0.05%"
+          ],
+          [
+            "Iron",
+            "REMAINDER",
+            "Remainder"
+          ]
+        ],
+        "note": "The published references use different limits. Agree the applicable grade and governing specification; do not combine these columns into a new specification."
+      },
+      {
+        "title": "Physical properties",
+        "headers": [
+          "Property",
+          "Web reference",
+          "Parameter-sheet reference"
+        ],
+        "rows": [
+          [
+            "Shape",
+            "Spherical",
+            "Spherical"
+          ],
+          [
+            "Hardness",
+            "40–50 HRC",
+            "40–50 HRC"
+          ],
+          [
+            "Specific gravity",
+            ">7.0 g/cm³",
+            ">7.0 g/cm³"
+          ],
+          [
+            "Bulk density",
+            ">4.0 g/cm³",
+            ">4.5 g/cm³"
+          ],
+          [
+            "Microstructure",
+            "Tempered martensite",
+            "Tempered martensite"
+          ],
+          [
+            "Melting point",
+            "1535 °C",
+            "1535 °C"
+          ]
+        ],
+        "note": "Bulk density differs between the published references. Confirm the governing value before ordering."
+      }
+    ],
+    "grades": [],
+    "sizes": [
+      {
+        "title": "Published size range",
+        "headers": [
+          "Designation",
+          "Range (mm)"
+        ],
+        "rows": [
+          [
+            "S070",
+            "0.2-0.4"
+          ],
+          [
+            "S390",
+            "1.0-1.4"
+          ],
+          [
+            "S110",
+            "0.3-0.6"
+          ],
+          [
+            "S460",
+            "1.2-1.7"
+          ],
+          [
+            "S170",
+            "0.4-0.7"
+          ],
+          [
+            "S550",
+            "1.4-2.0"
+          ],
+          [
+            "S230",
+            "0.6-0.9"
+          ],
+          [
+            "S660",
+            "1.7-2.2"
+          ],
+          [
+            "S280",
+            "0.7-1.0"
+          ],
+          [
+            "S780",
+            "2.0-2.4"
+          ],
+          [
+            "S330",
+            "0.9-1.2"
+          ],
+          [
+            "S930",
+            "2.0-2.8"
+          ]
+        ],
+        "note": ""
+      }
+    ],
+    "standards": [
+      "IS 4606",
+      "SAE J444",
+      "EN ISO 11124",
+      "SAE J827",
+      "DIN 8201",
+      "SSPC AB3",
+      "BS 2451",
+      "AMS 2431"
+    ],
+    "packing": [
+      "25 kg bags",
+      "1 MT jumbo bags",
+      "Pallet references: 1 MT / 2.5 MT",
+      "Custom packing on request"
+    ],
+    "notes": []
+  },
+  "steel-grit": {
+    "verification": "Source-checked published references; applicability, conflicting versions and batch acceptance require confirmation before commercial approval.",
+    "specifications": [
+      {
+        "title": "Chemical reference comparison",
+        "headers": [
+          "Element",
+          "Web reference",
+          "Parameter-sheet reference"
+        ],
+        "rows": [
+          [
+            "CARBON",
+            "0.80 - 1.20 %",
+            "≤ 1.20%"
+          ],
+          [
+            "MANGANESE",
+            "0.60 - 1.20 %",
+            "≤ 1.20%"
+          ],
+          [
+            "SILICON",
+            "0.40 % MIN",
+            "≤ 1.10%"
+          ],
+          [
+            "SULPHUR",
+            "0.05 % MAX",
+            "≤ 0.05%"
+          ],
+          [
+            "PHOSPHORUS",
+            "0.05 % MAX",
+            "≤ 0.05%"
+          ],
+          [
+            "Iron",
+            "REMAINDER",
+            "Remainder"
+          ]
+        ],
+        "note": "The published references use different limits. Agree the applicable grade and governing specification; do not combine these columns into a new specification."
+      },
+      {
+        "title": "Physical properties",
+        "headers": [
+          "Property",
+          "Published reference"
+        ],
+        "rows": [
+          [
+            "SHAPE",
+            "Angular"
+          ],
+          [
+            "Sp. Gravity",
+            ">7.0 g/cm³"
+          ],
+          [
+            "Melting Point",
+            "1535°C"
+          ],
+          [
+            "Bulk density — sheet reference",
+            ">4.5 g/cm³"
+          ]
+        ],
+        "note": "The web bulk-density entry and the GH microstructure descriptions are ambiguous. The sheet bulk-density reference is shown separately; confirm grade-specific microstructure."
+      }
+    ],
+    "grades": [
+      {
+        "title": "Published grit grades",
+        "headers": [
+          "Designation",
+          "Hardness reference (scale not stated)",
+          "Equipment reference"
+        ],
+        "rows": [
+          [
+            "GP/GS",
+            "40–50 / 40–51",
+            "Wheel blasting"
+          ],
+          [
+            "GL/GM",
+            "51–59 / 47–56",
+            "Air and wheel blasting"
+          ],
+          [
+            "-/GL",
+            "- / 54–61",
+            "Air-blast cleaning"
+          ],
+          [
+            "GH/GH",
+            ">60",
+            "Air-blast treatment"
+          ]
+        ],
+        "note": "The published hardness scale is not stated in the web table or sheet. Request the test scale and grade-specific limits before selection."
+      }
+    ],
+    "sizes": [
+      {
+        "title": "Published size range",
+        "headers": [
+          "Designation",
+          "Range (mm)"
+        ],
+        "rows": [
+          [
+            "G 200",
+            "0.10-0.20"
+          ],
+          [
+            "G 18",
+            "1.00-1.60"
+          ],
+          [
+            "G 120",
+            "0.16-0.30"
+          ],
+          [
+            "G 16",
+            "1.00-1.60"
+          ],
+          [
+            "G 80",
+            "0.20-0.40"
+          ],
+          [
+            "G 14",
+            "1.25-2.00"
+          ],
+          [
+            "G 50",
+            "0.30-0.60"
+          ],
+          [
+            "G 12",
+            "1.60-2.24"
+          ],
+          [
+            "G 40",
+            "0.60-1.00 0.40-0.80"
+          ],
+          [
+            "G 10",
+            "2.00-2.80"
+          ],
+          [
+            "G 25",
+            "0.80-1.25"
+          ]
+        ],
+        "note": ""
+      }
+    ],
+    "standards": [
+      "SAE J1993",
+      "SAE J444",
+      "EN ISO 11124-4",
+      "BS 2451",
+      "DIN 8201-3",
+      "SSPC AB3"
+    ],
+    "packing": [
+      "25 kg bags",
+      "1 MT jumbo bags",
+      "Pallet references: 1 MT / 2.5 MT",
+      "Custom packing on request"
+    ],
+    "notes": []
+  },
+  "steel-cut-wire-shots": {
+    "verification": "Source-checked published references; applicability, conflicting versions and batch acceptance require confirmation before commercial approval.",
+    "specifications": [
+      {
+        "title": "Chemical composition",
+        "headers": [
+          "Element",
+          "Published reference"
+        ],
+        "rows": [
+          [
+            "CARBON",
+            "0.45 - 0.85 %"
+          ],
+          [
+            "MANGANESE",
+            "0.30 - 1.30%"
+          ],
+          [
+            "SILICON",
+            "0.10 - 0.35%"
+          ],
+          [
+            "SULPHUR",
+            "0.05 % MAX"
+          ],
+          [
+            "PHOSPHORUS",
+            "0.04 % MAX"
+          ],
+          [
+            "Iron",
+            "REMAINDER"
+          ]
+        ],
+        "note": ""
+      },
+      {
+        "title": "Physical properties",
+        "headers": [
+          "Property",
+          "Published reference"
+        ],
+        "rows": [
+          [
+            "SHAPE",
+            "Cylindrical, Semi Cylindrical, Round, & complete spherical"
+          ],
+          [
+            "HARDNESS",
+            "45-52 HRC, 55-62 HRC"
+          ],
+          [
+            "Sp. Gravity",
+            ">7.0 g/cm³"
+          ],
+          [
+            "Bulk Density",
+            ">4.0 g/cm³"
+          ],
+          [
+            "MICROSTRUCTURE",
+            "TEMPERED MARTENSITE"
+          ],
+          [
+            "Melting Point",
+            "1535°C"
+          ]
+        ],
+        "note": ""
+      },
+      {
+        "title": "Cylindrical cut wire — sheet chemistry",
+        "headers": [
+          "Element",
+          "Sheet reference"
+        ],
+        "rows": [
+          [
+            "Carbon",
+            "≤ 0.75%"
+          ],
+          [
+            "Manganese",
+            "≤ 1.20%"
+          ],
+          [
+            "Silicon",
+            "≤ 0.30%"
+          ],
+          [
+            "Sulphur",
+            "≤ 0.05%"
+          ],
+          [
+            "Phosphorus",
+            "≤ 0.05%"
+          ],
+          [
+            "Iron",
+            "Remainder"
+          ]
+        ],
+        "note": "The cylindrical sheet and wider web range use different chemistry limits. Select one agreed grade reference."
+      },
+      {
+        "title": "Cylindrical cut wire — sheet properties",
+        "headers": [
+          "Property",
+          "Sheet reference"
+        ],
+        "rows": [
+          [
+            "Shape",
+            "Cylindrical"
+          ],
+          [
+            "Hardness groups",
+            "390–520 HV; 470–610 HV; 570–710 HV; ≥710 HV"
+          ]
+        ],
+        "note": "HV groups are reproduced as published. No conversion to the web HRC values or assignment to a conditioned grade is implied."
+      }
+    ],
+    "grades": [
+      {
+        "title": "Grade comparison",
+        "headers": [
+          "Grades",
+          "Type",
+          "Apply For"
+        ],
+        "rows": [
+          [
+            "CWS",
+            "Cylindrical",
+            "For Surface Cleaning & Preparation"
+          ],
+          [
+            "SCWS",
+            "Semi-Conditioned",
+            "For Surface Cleaning, Preparation & Peening"
+          ],
+          [
+            "FCSW",
+            "Fully Conditioned",
+            "For Foundry Industry (Peening)"
+          ],
+          [
+            "SPCSW",
+            "Spherical Conditioned",
+            "For Specific Industries like Aerospace, Automotive, & Medical"
+          ]
+        ],
+        "note": "Confirm the specified conditioning and equipment compatibility before ordering."
+      }
+    ],
+    "sizes": [
+      {
+        "title": "Cut-wire size references",
+        "headers": [
+          "Range (In MM)",
+          "Size (Cylindrical)",
+          "Size (Conditioned)",
+          "Size (Semi Conditioned/Spherical)"
+        ],
+        "rows": [
+          [
+            "2.95 MM",
+            "-",
+            "",
+            "AWCH 116 (2.946)"
+          ],
+          [
+            "2.40 MM",
+            "",
+            "",
+            "AWCH 96 (2.438)"
+          ],
+          [
+            "2.00 MM",
+            "-",
+            "",
+            "AWCH 80 (2.032)"
+          ],
+          [
+            "1.60 MM",
+            "S-CW160",
+            "CW 62",
+            "AWCH 62 (1.588)"
+          ],
+          [
+            "1.40 MM",
+            "S-CW135",
+            "CW 54",
+            "AWCH 54 (1.37)"
+          ],
+          [
+            "1.20 MM",
+            "S-CW118",
+            "CW 47",
+            "AWCH 47 (1.19)"
+          ],
+          [
+            "1.00 MM",
+            "S-CW106",
+            "CW 41",
+            "AWCH 41 (1.04)"
+          ],
+          [
+            "0.90 MM",
+            "S-CW90",
+            "CW 35",
+            "AWCH 35 (0.89)"
+          ],
+          [
+            "0.80 MM",
+            "S-CW80",
+            "CW 32",
+            "AWCH 32 (0.81)"
+          ],
+          [
+            "0.70 MM",
+            "S-CW71",
+            "CW 28",
+            "AWCH 28 (0.71)"
+          ],
+          [
+            "0.60 MM",
+            "S-CW60",
+            "CW 23",
+            "AWCH 23 (0.58)"
+          ],
+          [
+            "0.50 MM",
+            "S-CW50",
+            "CW 20",
+            "AWCH 20 (0.51)"
+          ],
+          [
+            "0.40 MM",
+            "-",
+            "CW 17/14",
+            "AWCH 17/14 (0.43/0.36)"
+          ],
+          [
+            "0.30 MM",
+            "-",
+            "CW 12",
+            "AWCH 12 (0.30)"
+          ]
+        ],
+        "note": "A dash indicates that no designation is published for that form; it does not imply availability. Nominal range and designation equivalents are retained as published."
+      },
+      {
+        "title": "Cylindrical cut wire — sheet size codes",
+        "headers": [
+          "Published code"
+        ],
+        "rows": [
+          [
+            "C250"
+          ],
+          [
+            "C200"
+          ],
+          [
+            "C160"
+          ],
+          [
+            "C140"
+          ],
+          [
+            "C120"
+          ],
+          [
+            "C100"
+          ],
+          [
+            "C090"
+          ],
+          [
+            "C080"
+          ],
+          [
+            "C070"
+          ],
+          [
+            "C060"
+          ],
+          [
+            "C050"
+          ],
+          [
+            "C040"
+          ],
+          [
+            "C030"
+          ]
+        ],
+        "note": "Do not infer dimensional equivalents from the code alone. Confirm the required diameter, length and applicable designation."
+      }
+    ],
+    "standards": [
+      "IS 5873",
+      "SAE J441",
+      "ISO 11124-5",
+      "SAE AMS 2431/3",
+      "DIN 8201-4",
+      "SAE AMS 2431/8",
+      "VDFI 8001"
+    ],
+    "packing": [
+      "25 kg bags",
+      "1 MT jumbo bags",
+      "Pallet references: 1 MT / 2.5 MT",
+      "Custom packing on request"
+    ],
+    "notes": []
+  },
+  "white-fused-alumina": {
+    "verification": "Source-checked published references; applicability, conflicting versions and batch acceptance require confirmation before commercial approval.",
+    "specifications": [
+      {
+        "title": "White alumina — chemistry references",
+        "headers": [
+          "Compound",
+          "Web limit",
+          "Grade A sheet limit"
+        ],
+        "rows": [
+          [
+            "Al2O3",
+            "≥ 99%",
+            "≥ 99.50%"
+          ],
+          [
+            "Fe2O3",
+            "≤ 0.30%",
+            "≤ 0.20%"
+          ],
+          [
+            "Na2O",
+            "≤ 0.30%",
+            "≤ 0.10%"
+          ],
+          [
+            "SiO2",
+            "≤ 0.10%",
+            "≤ 0.10%"
+          ],
+          [
+            "CaO",
+            "≤ 0.05%",
+            "≤ 0.05%"
+          ],
+          [
+            "Other",
+            "≤ 0.05%",
+            "≤ 0.05%"
+          ]
+        ],
+        "note": "The web reference and Grade A sheet differ. Confirm the selected grade and current parameter sheet; these are not batch test results."
+      },
+      {
+        "title": "White alumina — physical references",
+        "headers": [
+          "Property",
+          "Web reference",
+          "Grade A sheet reference"
+        ],
+        "rows": [
+          [
+            "Crystal type",
+            "α-Alumina",
+            "α-Alumina"
+          ],
+          [
+            "Colour",
+            "Pure white",
+            "Pure white"
+          ],
+          [
+            "Shape",
+            "Angular",
+            "Angular"
+          ],
+          [
+            "Hardness",
+            "≥9 Mohs",
+            "≥9 Mohs"
+          ],
+          [
+            "Specific gravity",
+            "3.95–4.10 g/cm³",
+            "3.95–4.10 (unit not printed)"
+          ],
+          [
+            "Bulk density",
+            "1.5–2.1 g/cm³",
+            "1.5–1.9 (unit not printed)"
+          ],
+          [
+            "Melting point",
+            "2150 °C",
+            "2000 °C"
+          ]
+        ],
+        "note": "Density units are not printed in the sheet. Melting-point references differ; confirm the governing document before use."
+      }
+    ],
+    "grades": [],
+    "sizes": [
+      {
+        "title": "Grain-size references",
+        "headers": [
+          "FEPA designation",
+          "mm reference",
+          "BSS reference",
+          "ASTM reference"
+        ],
+        "rows": [
+          [
+            "F4",
+            "4.75",
+            "-",
+            "4"
+          ],
+          [
+            "F5",
+            "4.00",
+            "4",
+            "5"
+          ],
+          [
+            "F6",
+            "3.35",
+            "5",
+            "6"
+          ],
+          [
+            "F7",
+            "2.80",
+            "6",
+            "7"
+          ],
+          [
+            "F8",
+            "2.36",
+            "7",
+            "8"
+          ],
+          [
+            "F10",
+            "2.00",
+            "8",
+            "10"
+          ],
+          [
+            "F12",
+            "1.70",
+            "10",
+            "12"
+          ],
+          [
+            "F14",
+            "1.40",
+            "12",
+            "14"
+          ],
+          [
+            "F16",
+            "1.18",
+            "14",
+            "16"
+          ],
+          [
+            "F20",
+            "1.00",
+            "Not stated clearly",
+            "18"
+          ],
+          [
+            "F22",
+            "0.850",
+            "18",
+            "20"
+          ],
+          [
+            "F24",
+            "0.710",
+            "22",
+            "25"
+          ],
+          [
+            "F30",
+            "0.600",
+            "25",
+            "30"
+          ],
+          [
+            "F36",
+            "0.500",
+            "30",
+            "35"
+          ],
+          [
+            "F40",
+            "0.425",
+            "36",
+            "40"
+          ],
+          [
+            "F46",
+            "0.355",
+            "44",
+            "45"
+          ],
+          [
+            "F54",
+            "0.300",
+            "52",
+            "50"
+          ],
+          [
+            "F60",
+            "0.250",
+            "60",
+            "60"
+          ],
+          [
+            "F70",
+            "0.212",
+            "72",
+            "70"
+          ],
+          [
+            "F80",
+            "0.180",
+            "85",
+            "80"
+          ],
+          [
+            "F90",
+            "0.150",
+            "100",
+            "100"
+          ],
+          [
+            "F100",
+            "0.125",
+            "120",
+            "120"
+          ],
+          [
+            "F120",
+            "0.106",
+            "150",
+            "140"
+          ],
+          [
+            "F150",
+            "0.075",
+            "200",
+            "200"
+          ],
+          [
+            "F180",
+            "0.063",
+            "240",
+            "230"
+          ],
+          [
+            "F220",
+            "0.053",
+            "300",
+            "270"
+          ],
+          [
+            "F240",
+            "0.045",
+            "350",
+            "325"
+          ],
+          [
+            "F280",
+            "0.037",
+            "440",
+            "400"
+          ]
+        ],
+        "note": "These are the published designation references, not a complete sieve distribution or a guaranteed cross-standard equivalence. Confirm the applicable grading standard."
+      },
+      {
+        "title": "Abrasive sheet size designations",
+        "headers": [
+          "Published designation"
+        ],
+        "rows": [
+          [
+            "#12"
+          ],
+          [
+            "#14"
+          ],
+          [
+            "#16"
+          ],
+          [
+            "#20"
+          ],
+          [
+            "#24"
+          ],
+          [
+            "#30"
+          ],
+          [
+            "#36"
+          ],
+          [
+            "#40"
+          ],
+          [
+            "#46"
+          ],
+          [
+            "#54"
+          ],
+          [
+            "#60"
+          ],
+          [
+            "#80"
+          ],
+          [
+            "#100"
+          ],
+          [
+            "#120"
+          ],
+          [
+            "#150"
+          ],
+          [
+            "#180"
+          ],
+          [
+            "#200"
+          ],
+          [
+            "#220"
+          ],
+          [
+            "#300"
+          ],
+          [
+            "#400"
+          ]
+        ],
+        "note": "Reproduced as sheet designations without inventing mesh, micron or FEPA equivalences. Confirm the applicable grading standard."
+      }
+    ],
+    "standards": [
+      "FEPA F Standard",
+      "FEPA P Standard",
+      "EN ISO 11126-7",
+      "DIN ISO 8486-1",
+      "DIN 8201-6",
+      "MIL A-A-59316",
+      "ANSI B74-12",
+      "JIS R6001",
+      "NF EN 4638",
+      "D50TF5 Class A+D",
+      "DMR71-100",
+      "NF L 06-829",
+      "DIN EN 4637",
+      "CSS 12",
+      "ABR 9-0160"
+    ],
+    "packing": [
+      "25 kg / 50 kg bags",
+      "1 MT jumbo bags",
+      "Custom packing on request"
+    ],
+    "notes": [
+      "The Grade A sheet lists 50 kg bags and 1 MT jumbo bags. Confirm the 25 kg web option for the selected grade."
+    ]
+  },
+  "brown-fused-alumina": {
+    "verification": "Source-checked published references; applicability, conflicting versions and batch acceptance require confirmation before commercial approval.",
+    "specifications": [
+      {
+        "title": "Web reference — chemical composition",
+        "headers": [
+          "Compound",
+          "Published limit",
+          "Typical value"
+        ],
+        "rows": [
+          [
+            "Al2O3",
+            "≥ 93.50%",
+            "95%"
+          ],
+          [
+            "Fe2O3",
+            "≤ 0.50%",
+            "-"
+          ],
+          [
+            "TiO2",
+            "≤ 3.50%",
+            "-"
+          ],
+          [
+            "SiO2",
+            "≤ 1.50%",
+            "-"
+          ],
+          [
+            "CaO",
+            "≤ 1.50%",
+            "-"
+          ],
+          [
+            "Other",
+            "≤ 0.1%",
+            "-"
+          ]
+        ],
+        "note": "Typical values are reference figures, not batch results or a purchase guarantee."
+      },
+      {
+        "title": "Web reference — physical properties",
+        "headers": [
+          "Property",
+          "Published reference"
+        ],
+        "rows": [
+          [
+            "Color",
+            "Dark Brown"
+          ],
+          [
+            "Shape",
+            "Angular"
+          ],
+          [
+            "Nature",
+            "Hard & Tough"
+          ],
+          [
+            "Hardness",
+            "≥ 9 Mohs"
+          ],
+          [
+            "Sp. Gravity",
+            "3.85-4.10 g/cm³"
+          ],
+          [
+            "Bulk Density",
+            "1.5-2.1 g/cm³"
+          ],
+          [
+            "Melting Point",
+            "2150 °C"
+          ]
+        ],
+        "note": ""
+      },
+      {
+        "title": "Abrasive grade — sheet chemistry",
+        "headers": [
+          "Compound",
+          "Sheet limit"
+        ],
+        "rows": [
+          [
+            "Al2O3",
+            "≥94.00%"
+          ],
+          [
+            "Fe2O3",
+            "≤0.50%"
+          ],
+          [
+            "TiO2",
+            "≤3.00%"
+          ],
+          [
+            "SiO2",
+            "≤1.00%"
+          ],
+          [
+            "CaO",
+            "≤1.00%"
+          ],
+          [
+            "Other",
+            "≤0.1%"
+          ]
+        ],
+        "note": "This abrasive-grade sheet reference differs from the web chemistry reference. Confirm the selected grade and governing limits."
+      },
+      {
+        "title": "Abrasive grade — sheet physical reference",
+        "headers": [
+          "Property",
+          "Sheet reference"
+        ],
+        "rows": [
+          [
+            "Colour",
+            "Dark brown"
+          ],
+          [
+            "Shape",
+            "Angular"
+          ],
+          [
+            "Hardness",
+            "≥9 Mohs"
+          ],
+          [
+            "Specific gravity",
+            "3.85–4.10 (unit not printed)"
+          ],
+          [
+            "Bulk density",
+            "1.5–2.1 (unit not printed)"
+          ],
+          [
+            "Melting point",
+            "2200 °C"
+          ]
+        ],
+        "note": "The web melting-point reference is 2150 °C. Confirm the applicable technical reference before approval."
+      }
+    ],
+    "grades": [
+      {
+        "title": "BQ / CQ refractory reference comparison",
+        "headers": [
+          "Parameter",
+          "BQ web",
+          "BQ sheet",
+          "CQ web",
+          "CQ sheet"
+        ],
+        "rows": [
+          [
+            "Al2O3",
+            "≥ 93.50%",
+            "≥95.00%",
+            "≥ 90.50%",
+            "≥90.50%"
+          ],
+          [
+            "Fe2O3",
+            "≤ 0.50%",
+            "≤0.20%",
+            "≤ 1.00%",
+            "≤0.20%"
+          ],
+          [
+            "TiO2",
+            "≤ 3.50%",
+            "≤3.50%",
+            "≤ 3.50%",
+            "≤4.50%"
+          ],
+          [
+            "SiO2",
+            "≤ 1.50%",
+            "≤0.10%",
+            "≤ 2.50%",
+            "≤2.50%"
+          ],
+          [
+            "CaO",
+            "≤ 1.50%",
+            "≤1.00%",
+            "≤ 2.50%",
+            "≤2.00%"
+          ],
+          [
+            "Other",
+            "≤ 0.1%",
+            "≤0.70%",
+            "≤ 0.30%",
+            "≤0.50%"
+          ],
+          [
+            "Colour",
+            "Dark brown",
+            "Dark brown",
+            "Light brown / grey",
+            "Dark brown"
+          ],
+          [
+            "Melting point",
+            "2150 °C",
+            "2200 °C",
+            "2000 °C",
+            "2200 °C"
+          ]
+        ],
+        "note": "Web and linked sheet references differ. Agree the current grade-specific specification before selecting or approving material."
+      }
+    ],
+    "sizes": [
+      {
+        "title": "Abrasive grain references",
+        "headers": [
+          "FEPA designation",
+          "mm reference",
+          "BSS reference",
+          "ASTM reference"
+        ],
+        "rows": [
+          [
+            "F4",
+            "4.75",
+            "-",
+            "4"
+          ],
+          [
+            "F5",
+            "4.00",
+            "4",
+            "5"
+          ],
+          [
+            "F6",
+            "3.35",
+            "5",
+            "6"
+          ],
+          [
+            "F7",
+            "2.80",
+            "6",
+            "7"
+          ],
+          [
+            "F8",
+            "2.36",
+            "7",
+            "8"
+          ],
+          [
+            "F10",
+            "2.00",
+            "8",
+            "10"
+          ],
+          [
+            "F12",
+            "1.70",
+            "10",
+            "12"
+          ],
+          [
+            "F14",
+            "1.40",
+            "12",
+            "14"
+          ],
+          [
+            "F16",
+            "1.18",
+            "14",
+            "16"
+          ],
+          [
+            "F20",
+            "1.00",
+            "16",
+            "18"
+          ],
+          [
+            "F22",
+            "0.850",
+            "18",
+            "20"
+          ],
+          [
+            "F24",
+            "0.710",
+            "22",
+            "25"
+          ],
+          [
+            "F30",
+            "0.600",
+            "25",
+            "30"
+          ],
+          [
+            "F36",
+            "0.500",
+            "30",
+            "35"
+          ],
+          [
+            "F40",
+            "0.425",
+            "36",
+            "40"
+          ],
+          [
+            "F46",
+            "0.355",
+            "44",
+            "45"
+          ],
+          [
+            "F54",
+            "0.300",
+            "52",
+            "50"
+          ],
+          [
+            "F60",
+            "0.250",
+            "60",
+            "60"
+          ],
+          [
+            "F70",
+            "0.212",
+            "72",
+            "70"
+          ],
+          [
+            "F80",
+            "0.180",
+            "85",
+            "80"
+          ],
+          [
+            "F90",
+            "0.150",
+            "100",
+            "100"
+          ],
+          [
+            "F100",
+            "0.125",
+            "120",
+            "120"
+          ],
+          [
+            "F120",
+            "0.106",
+            "150",
+            "140"
+          ],
+          [
+            "F150",
+            "0.075",
+            "200",
+            "200"
+          ],
+          [
+            "F180",
+            "0.063",
+            "240",
+            "230"
+          ],
+          [
+            "F220",
+            "0.053",
+            "300",
+            "270"
+          ],
+          [
+            "F240",
+            "0.045",
+            "350",
+            "325"
+          ],
+          [
+            "F280",
+            "0.037",
+            "440",
+            "400"
+          ]
+        ],
+        "note": "Published designation references; confirm the grading standard and required sieve distribution."
+      },
+      {
+        "title": "Refractory size references",
+        "headers": [
+          "Published fraction"
+        ],
+        "rows": [
+          [
+            "3-6 Mesh"
+          ],
+          [
+            "6-16 Mesh"
+          ],
+          [
+            "16-70 Mesh"
+          ],
+          [
+            "3-5 MM"
+          ],
+          [
+            "5-8 MM"
+          ],
+          [
+            "1-3 MM"
+          ],
+          [
+            "0-1 MM"
+          ]
+        ],
+        "note": ""
+      },
+      {
+        "title": "Abrasive sheet size designations",
+        "headers": [
+          "Published designation"
+        ],
+        "rows": [
+          [
+            "#12"
+          ],
+          [
+            "#14"
+          ],
+          [
+            "#16"
+          ],
+          [
+            "#20"
+          ],
+          [
+            "#24"
+          ],
+          [
+            "#30"
+          ],
+          [
+            "#36"
+          ],
+          [
+            "#40"
+          ],
+          [
+            "#46"
+          ],
+          [
+            "#54"
+          ],
+          [
+            "#60"
+          ],
+          [
+            "#80"
+          ],
+          [
+            "#100"
+          ],
+          [
+            "#120"
+          ],
+          [
+            "#150"
+          ],
+          [
+            "#180"
+          ],
+          [
+            "#200"
+          ],
+          [
+            "#220"
+          ],
+          [
+            "#300"
+          ],
+          [
+            "#400"
+          ]
+        ],
+        "note": "Reproduced as sheet designations without inventing mesh, micron or FEPA equivalences. Confirm the applicable grading standard."
+      },
+      {
+        "title": "BQ / CQ sheet size designations",
+        "headers": [
+          "Published fraction or code"
+        ],
+        "rows": [
+          [
+            "1–3 mm"
+          ],
+          [
+            "3–5 mm"
+          ],
+          [
+            "5–8 mm"
+          ],
+          [
+            "0–1 mm"
+          ],
+          [
+            "0.5–1 mm"
+          ],
+          [
+            "15–25 mm"
+          ],
+          [
+            "4X10"
+          ],
+          [
+            "10X20"
+          ],
+          [
+            "10X40"
+          ],
+          [
+            "20X40"
+          ],
+          [
+            "40X200"
+          ],
+          [
+            "TPF II"
+          ],
+          [
+            "200 MF"
+          ],
+          [
+            "325 MF"
+          ],
+          [
+            "5/16” x 4"
+          ],
+          [
+            "3/4” x 5/16”"
+          ]
+        ],
+        "note": "Units for the unlabelled codes are not inferred. Confirm designation, sieve distribution and relevant method."
+      }
+    ],
+    "standards": [
+      "FEPA F Standard",
+      "FEPA P Standard",
+      "EN ISO 11126-7",
+      "DIN ISO 8486-1",
+      "DIN 8201-6",
+      "MIL A-A-59316",
+      "ANSI B74-12",
+      "JIS R6001",
+      "NF EN 4638",
+      "D50TF5 Class A+D",
+      "DMR71-100",
+      "NF L 06-829",
+      "ABR 9-0160",
+      "CSS 12"
+    ],
+    "packing": [
+      "50 kg bags (abrasive grade reference)",
+      "1 MT jumbo bags (abrasive grade reference)",
+      "Custom packing on request"
+    ],
+    "notes": [
+      "Refractory-grade packing is agreed separately; the abrasive packing reference is not a blanket statement for every grade.",
+      "The BQ / CQ sheets list 50 kg bags and 1 MT jumbo bags; confirm grade-specific packing before dispatch."
+    ]
+  },
+  "glass-beads": {
+    "verification": "Source-checked published references; applicability, conflicting versions and batch acceptance require confirmation before commercial approval.",
+    "specifications": [
+      {
+        "title": "Physical properties",
+        "headers": [
+          "Property",
+          "Published reference"
+        ],
+        "rows": [
+          [
+            "Color",
+            "White"
+          ],
+          [
+            "Shape",
+            "Round, Clean, Spherical"
+          ],
+          [
+            "Nature",
+            "Hard & Tough"
+          ],
+          [
+            "Hardness",
+            "6-7 Mohs"
+          ],
+          [
+            "Sp. Gravity",
+            "2.45-2.50 g/cm³"
+          ],
+          [
+            "Bulk Density",
+            "1.5-1.6 g/cm³"
+          ],
+          [
+            "Colour — sheet reference",
+            "Colourless"
+          ],
+          [
+            "Roundness — sheet reference",
+            "85% minimum"
+          ]
+        ],
+        "note": ""
+      },
+      {
+        "title": "Unambiguous chemical references",
+        "headers": [
+          "Compound",
+          "Published reference"
+        ],
+        "rows": [
+          [
+            "Fe2O3",
+            "0.08-0.11%"
+          ],
+          [
+            "K2O",
+            "0.2-0.6%"
+          ],
+          [
+            "Na2O — sheet reference",
+            "13–15%"
+          ]
+        ],
+        "note": ""
+      }
+    ],
+    "grades": [],
+    "sizes": [
+      {
+        "title": "Published size designations",
+        "headers": [
+          "Designation"
+        ],
+        "rows": [
+          [
+            "600-850"
+          ],
+          [
+            "400-600"
+          ],
+          [
+            "250-425"
+          ],
+          [
+            "180-300"
+          ],
+          [
+            "150-250"
+          ],
+          [
+            "106-212"
+          ],
+          [
+            "75-150"
+          ],
+          [
+            "53-106"
+          ],
+          [
+            "90-150"
+          ],
+          [
+            "45-90"
+          ]
+        ],
+        "note": "The source does not label the size unit. Confirm the unit and sieve distribution before selecting a grade."
+      }
+    ],
+    "standards": [
+      "AMS 2431/6",
+      "MIL-G-9954",
+      "NF L 06-831",
+      "MIL-PRF-9954B",
+      "ISO 11127-6",
+      "SAE J-1173",
+      "MIL-S-13165C",
+      "MIL-PRF-9954D"
+    ],
+    "packing": [
+      "25 kg / 50 kg bags",
+      "1 MT jumbo bags",
+      "Custom packing on request"
+    ],
+    "notes": [
+      "The parameter sheet lists 25 kg bags and 1 MT jumbo bags; confirm the 50 kg web option for the selected grade."
+    ]
+  },
+  "resin-coated-sand": {
+    "verification": "Source-checked published references; applicability, conflicting versions and batch acceptance require confirmation before commercial approval.",
+    "specifications": [],
+    "grades": [
+      {
+        "title": "Aluminium casting grades",
+        "headers": [
+          "Grade",
+          "AFS",
+          "Strength column 1 (kg/cm²)",
+          "CTS (kg/cm²)",
+          "Gas content (cc)",
+          "LOI reference",
+          "Application"
+        ],
+        "rows": [
+          [
+            "RCS-AL-A",
+            "50-55",
+            "10-12",
+            "20-22",
+            "5-6 C.C.",
+            "1.6",
+            "Water Jacket & Cylinder Head"
+          ],
+          [
+            "RCS-AL-B",
+            "60-65",
+            "12-14",
+            "24-26",
+            "7-8 C.C.",
+            "1.8",
+            "General Application"
+          ],
+          [
+            "RCS-AL-C",
+            "70-80",
+            "16-18",
+            "30-32",
+            "10-12 C.C.",
+            "2.3",
+            "Manifold & Hollow Casting"
+          ],
+          [
+            "RCS-AL-D",
+            "95-100",
+            "18-20",
+            "36-38",
+            "14-16 C.C.",
+            "2.6",
+            "Special Applications"
+          ]
+        ],
+        "note": "The first strength column is labelled HITS in the published table; its test definition and the LOI unit require confirmation."
+      },
+      {
+        "title": "Ferrous casting grades",
+        "headers": [
+          "Grade",
+          "Moulding route",
+          "AFS",
+          "HTS (kg/cm²)",
+          "CTS (kg/cm²)",
+          "LOI",
+          "Gas content (cc)"
+        ],
+        "rows": [
+          [
+            "RCS-F-SM",
+            "ForSeriesofMoldings",
+            "All",
+            "26-30",
+            "39-43",
+            "3.5%MAX",
+            "15-17 C.C."
+          ],
+          [
+            "RCS-F-DB",
+            "For Molding By Dump Box",
+            "All",
+            "33-37",
+            "49-53",
+            "4.5%MAX",
+            "17-21 C.C."
+          ]
+        ],
+        "note": ""
+      },
+      {
+        "title": "Specialised steel-foundry grades",
+        "headers": [
+          "Grade",
+          "HTS (kg/cm²)",
+          "CTS (kg/cm²)",
+          "LOI",
+          "Gas content (cc)"
+        ],
+        "rows": [
+          [
+            "RCS-F-S-SM",
+            "21-24",
+            "31-35",
+            "3.5%MAX",
+            "11-13C.C."
+          ],
+          [
+            "RCS-F-S-DB",
+            "33-37",
+            "51-55",
+            "4.5%MAX",
+            "17-21C.C."
+          ]
+        ],
+        "note": "The published moulding-type and AFS columns are misaligned; those fields are withheld pending clarification."
+      }
+    ],
+    "sizes": [
+      {
+        "title": "Non-ferrous casting references",
+        "headers": [
+          "Parameter",
+          "Published range"
+        ],
+        "rows": [
+          [
+            "Resin content",
+            "3–5%"
+          ],
+          [
+            "AFS references",
+            "40–45 to 95–100"
+          ]
+        ],
+        "note": "Custom selection is based on the casting requirement; this range is not a replacement for a grade-specific sheet."
+      }
+    ],
+    "standards": [],
+    "packing": [],
+    "notes": []
+  }
+}

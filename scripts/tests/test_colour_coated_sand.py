@@ -32,11 +32,11 @@ class ColourCoatedSandTests(unittest.TestCase):
         family = next(f for f in site.PRODUCT_FAMILIES if f['id'] == 'decorative-range')
         self.assertEqual(family['name'], 'Decorative Range')
         self.assertEqual(family['products'], ['pebbles', 'colour-coated-silica-sand', 'glass-chips', 'grout-sand', 'marble-chips'])
-        self.assertIn('16 products', site.render_products_index())
+        self.assertIn('Browse the six divisions.', site.render_products_index())
         self.assertIn('id="decorative-stone"', site.render_products_index())
 
     def test_home_and_materials_both_link_to_the_new_page(self):
-        self.assertIn('href="products/#decorative-range"', site.render_homepage())
+        self.assertIn('href="products/surface-landscape-aggregates/"', site.render_homepage())
         for html in (site.render_products_index(),):
             self.assertIn('href="products/colour-coated-silica-sand/"', html)
             self.assertIn('href="products/pebbles/"', html)

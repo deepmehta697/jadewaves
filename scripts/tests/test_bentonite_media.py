@@ -44,9 +44,9 @@ class BentoniteMediaTests(unittest.TestCase):
         self.assertEqual(visual['thumb'], visual['hero'])
         self.assertNotIn('bentonite-sample-reference', self.html)
         self.assertNotIn('glass dish', self.html)
-        hero = next(a for t, a in self.tags if t == 'img' and a.get('class') == 'ml-hero-media')
-        self.assertIn('assets/bentonite/bentonite-clay', hero['src'])
-        self.assertEqual((hero['width'], hero['height']), ('1000', '1000'))
+        hero = next(a for t, a in self.tags if t == 'img' and 'data-pb-main' in a)
+        self.assertIn('assets/catalogue-cards/bentonite-960.webp', hero['src'])
+        self.assertEqual((hero['width'], hero['height']), ('960', '960'))
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html, re.S).group(1))
         self.assertEqual(next(s for s in schema if s['@type'] == 'Product')['image'], site.BASE_URL + visual['hero'])
 

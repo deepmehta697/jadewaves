@@ -1970,7 +1970,15 @@ def render_products_index() -> str:
 
 
 def render_product_page(product: dict) -> str:
-    return product_ranges.product_metadata(product, _render_product_page(product))
+    html=product_ranges.product_metadata(product, _render_product_page(product))
+    record=six_divisions.records(globals()).get(product['slug'])
+    if record:
+      links=''.join('<a href="'+six_divisions.category_url(k)+'">'+escape(next(c[1] for c in six_divisions.CATEGORIES if c[0]==k))+' ↗</a>' for k in record['categories'])
+      if product['slug']=='silica-sand':links+='<a href="/industries/foundry-casting/">Silica sand for foundry &amp; casting evaluation ↗</a>'
+      if product['slug']=='copper-slag':links+='<a href="/industries/abrasive-blasting-surface-preparation/">Abrasive blasting media selection ↗</a>'
+      html=html.replace('</main>','<section class="ml-section"><div class="ml-container"><p class="ml-eyebrow">Related divisions</p><nav class="division-links">'+links+'</nav></div></section></main>')
+    from templates import product_brochures
+    return product_brochures.retrofit(globals(),product,html)
 
 
 def _render_product_page(product: dict) -> str:
@@ -2056,6 +2064,7 @@ def render_sitemap() -> str:
             '/industrial-minerals-exporter-india/', '/meet-deep/']
     urls += [f'/products/{product["slug"]}/' for product in CATALOGUE_PRODUCTS]
     urls += list(product_ranges.HDPE_PAGES)
+    urls += six_divisions.routes()
     urls += list(application_pages.PAGES)
     urls += [f'/blog/{post["slug"]}/' for post in BLOGS]
     urls += [f'/{slug}/' for slug in material_support.POLICIES]
@@ -2289,6 +2298,10 @@ LEGACY_REDIRECTS['products/fusion-piping-systems'] = product_ranges.HDPE_PATH
 
 
 
+from templates import six_divisions
+STYLES += '\n'+six_divisions.CSS+'\n'+(ROOT/'templates/product-brochures.css').read_text()
+SCRIPT = (SCRIPT+'\n'+six_divisions.JS+'\n'+(ROOT/'templates/product-brochures.js').read_text()).strip()
+
 def main() -> None:
     write(ROOT / "styles.css", STYLES)
     write(ROOT / "script.js", SCRIPT)
@@ -2313,6 +2326,11 @@ def main() -> None:
       write(ROOT / path.strip('/') / 'index.html', product_ranges.Renderer(globals()).hdpe_product(path))
     for product in CATALOGUE_PRODUCTS:
       write(ROOT / "products" / product["slug"] / "index.html", render_product_page(product))
+    renderer=product_ranges.Renderer(globals())
+    for key,*_ in six_divisions.CATEGORIES:
+      if key not in {'steel','piping-systems'}:write(ROOT / six_divisions.category_url(key).strip('/') / 'index.html',six_divisions.category(renderer,key))
+    for key in [k for k,p in six_divisions.NEW.items() if p.get('publication_status','published')=='published']:write(ROOT / 'products' / key / 'index.html',six_divisions.product(renderer,key))
+    for key in six_divisions.INDUSTRY_PAGES:write(ROOT / 'industries' / key / 'index.html',six_divisions.industry(renderer,key))
     for legacy_path, target_path in LEGACY_REDIRECTS.items():
       write(ROOT / legacy_path / "index.html", render_redirect_page(legacy_path, target_path))
     for legacy_path, _, target_path in malformed_redirect_entries():

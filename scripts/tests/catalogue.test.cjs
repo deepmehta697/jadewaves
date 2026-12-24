@@ -24,13 +24,13 @@ test('all 220 items can be selected through their exact group/material combinati
 });
 test('search finds materials, aliases and piping by multiple terms without treating markup as HTML',()=>{
   const index=JSON.parse(fs.readFileSync(path.join(__dirname,'../../products/index.html'),'utf8').match(/<script type="application\/json" id="product-search-data">(.*?)<\/script>/s)[1]);
-  assert.equal(index.length,247);
+  assert.equal(index.length,69);
   assert.ok(searchProducts(index,'MS flat bars').some(p=>p.href==='/products/steel/#ms-flat-bars'));
   assert.equal(searchProducts(index,'silica sand')[0].name,'Silica Sand');
   assert.ok(searchProducts(index,'grouting').some(p=>p.href==='/products/grout-sand/'));
   assert.ok(searchProducts(index,'color coated').some(p=>p.href==='/products/colour-coated-silica-sand/'));
   assert.ok(searchProducts(index,'HDPE pipe').some(p=>p.href.includes('item=p04-00')));
-  assert.ok(searchProducts(index,'PP-R pipe').length);
+  assert.equal(searchProducts(index,'PP-R pipe').length,0);
   assert.equal(searchProducts(index,'   ').length,0);
   assert.equal(searchProducts(index,'<script>alert(1)</script>').length,0);
   assert.equal(searchProducts(index,'this product does not exist').length,0);
@@ -57,8 +57,8 @@ test('search UI supports query links, more results, no results and a complete re
   function get(selector){if(!nodes.has(selector))nodes.set(selector,node());return nodes.get(selector);}
   const document={querySelector:s=>s==='[data-search-browser]'?get(s):null,
     getElementById:()=>({textContent:JSON.stringify(products)}),createElement:node};
-  vm.runInNewContext(source,{document,window:{location:{search:'?q=pipe'}},URLSearchParams});
-  assert.equal(get('[data-search-query]').value,'pipe');
+  vm.runInNewContext(source,{document,window:{location:{search:'?q=HDPE'}},URLSearchParams});
+  assert.equal(get('[data-search-query]').value,'HDPE');
   assert.equal(get('[data-search-panel]').hidden,false);
   assert.equal(get('[data-search-results]').children.length,12);
   assert.equal(get('[data-search-more]').hidden,false);

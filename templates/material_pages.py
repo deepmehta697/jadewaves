@@ -393,7 +393,7 @@ def render_exporter_profile_page(g):
     content = _editorial_hero(g, "Company profile / India", "Jade Waves Enterprise.", "Industrial supply and export from India, with product specifications, packing and shipment planning considered together.", "/assets/optimized/factory-view.jpg", "Mineral processing facility · India")
     rows = [
         ("Company base", "Ahmedabad, Gujarat, India."),
-        ("Product portfolio", "Industrial minerals, decorative and surface materials, and HDPE pipes and fittings."),
+        ("Product portfolio", "Industrial minerals, foundry materials, abrasives, steel products, HDPE piping, and surface and landscape aggregates."),
         ("Technical review", "Application, chemistry, grain or mesh size, sample COA, and TDS."),
         ("Export handling", "Packing, documents, and FCL dispatch planning near Mundra Port."),
     ]

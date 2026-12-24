@@ -1,0 +1,650 @@
+{
+  "silica-sand": {
+    "source": "silica-sand-samples.png",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/silica-sand-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 61300
+      },
+      {
+        "path": "/assets/catalogue-cards/silica-sand-960.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 174354
+      }
+    ]
+  },
+  "silica-flour": {
+    "source": "silica-flour-visual.webp",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/silica-flour-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 12492
+      },
+      {
+        "path": "/assets/catalogue-cards/silica-flour-960.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 36252
+      }
+    ]
+  },
+  "quartz-sand-for-ceramics": {
+    "source": "quartz-sand-detail-visual.webp",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/quartz-sand-for-ceramics-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 21302
+      },
+      {
+        "path": "/assets/catalogue-cards/quartz-sand-for-ceramics-960.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 72366
+      }
+    ]
+  },
+  "bentonite": {
+    "source": "bentonite-clay.webp",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/bentonite-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 86512
+      },
+      {
+        "path": "/assets/catalogue-cards/bentonite-960.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 282218
+      }
+    ]
+  },
+  "kaolin--china-clay": {
+    "source": "china-clay-powder.png",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/kaolin--china-clay-480.webp",
+        "width": 480,
+        "height": 553,
+        "bytes": 47730
+      },
+      {
+        "path": "/assets/catalogue-cards/kaolin--china-clay-960.webp",
+        "width": 786,
+        "height": 906,
+        "bytes": 85988
+      }
+    ]
+  },
+  "talc": {
+    "source": "talc-powder.png",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/talc-480.webp",
+        "width": 480,
+        "height": 309,
+        "bytes": 8936
+      },
+      {
+        "path": "/assets/catalogue-cards/talc-960.webp",
+        "width": 960,
+        "height": 619,
+        "bytes": 22552
+      }
+    ]
+  },
+  "feldspar": {
+    "source": "feldspar-lumps-visual.webp",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/feldspar-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 36146
+      },
+      {
+        "path": "/assets/catalogue-cards/feldspar-960.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 81550
+      }
+    ]
+  },
+  "salt": {
+    "source": "salt-sample-reference.png",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/salt-480.webp",
+        "width": 480,
+        "height": 319,
+        "bytes": 13762
+      },
+      {
+        "path": "/assets/catalogue-cards/salt-960.webp",
+        "width": 960,
+        "height": 639,
+        "bytes": 35288
+      }
+    ]
+  },
+  "fly-ash": {
+    "source": "stock-fly-ash-clean.png",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/fly-ash-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 32732
+      },
+      {
+        "path": "/assets/catalogue-cards/fly-ash-960.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 103772
+      }
+    ]
+  },
+  "copper-slag": {
+    "source": "copper-slag-processing.png",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/copper-slag-480.webp",
+        "width": 480,
+        "height": 445,
+        "bytes": 60996
+      },
+      {
+        "path": "/assets/catalogue-cards/copper-slag-960.webp",
+        "width": 960,
+        "height": 889,
+        "bytes": 175484
+      }
+    ]
+  },
+  "rubber-granules": {
+    "source": "rubber-granules-samples.png",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/rubber-granules-480.webp",
+        "width": 480,
+        "height": 481,
+        "bytes": 66222
+      },
+      {
+        "path": "/assets/catalogue-cards/rubber-granules-960.webp",
+        "width": 960,
+        "height": 962,
+        "bytes": 175798
+      }
+    ]
+  },
+  "pebbles": {
+    "source": "white-polished.webp",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/pebbles-480.webp",
+        "width": 480,
+        "height": 379,
+        "bytes": 10250
+      },
+      {
+        "path": "/assets/catalogue-cards/pebbles-960.webp",
+        "width": 544,
+        "height": 429,
+        "bytes": 12346
+      }
+    ]
+  },
+  "colour-coated-silica-sand": {
+    "source": "red.webp",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/colour-coated-silica-sand-480.webp",
+        "width": 480,
+        "height": 493,
+        "bytes": 41846
+      },
+      {
+        "path": "/assets/catalogue-cards/colour-coated-silica-sand-960.webp",
+        "width": 720,
+        "height": 739,
+        "bytes": 68596
+      }
+    ]
+  },
+  "glass-chips": {
+    "source": "clear.webp",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/glass-chips-480.webp",
+        "width": 480,
+        "height": 250,
+        "bytes": 25152
+      },
+      {
+        "path": "/assets/catalogue-cards/glass-chips-960.webp",
+        "width": 960,
+        "height": 500,
+        "bytes": 66756
+      }
+    ]
+  },
+  "grout-sand": {
+    "source": "colour-range.webp",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/grout-sand-480.webp",
+        "width": 480,
+        "height": 328,
+        "bytes": 27130
+      },
+      {
+        "path": "/assets/catalogue-cards/grout-sand-960.webp",
+        "width": 623,
+        "height": 426,
+        "bytes": 37194
+      }
+    ]
+  },
+  "marble-chips": {
+    "source": "white.webp",
+    "approval": "existing product image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/marble-chips-480.webp",
+        "width": 480,
+        "height": 478,
+        "bytes": 19386
+      },
+      {
+        "path": "/assets/catalogue-cards/marble-chips-960.webp",
+        "width": 717,
+        "height": 714,
+        "bytes": 33562
+      }
+    ]
+  },
+  "resin-coated-sand": {
+    "source": "exec-77ea3218-9fb6-4bac-95a6-d8241c6b8ac6.png",
+    "approval": "online supplier photograph, image-assisted edit - permission and approval pending",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/resin-coated-sand-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 24480
+      },
+      {
+        "path": "/assets/catalogue-cards/resin-coated-sand-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 89042
+      }
+    ]
+  },
+  "steel-shots": {
+    "source": "exec-40cdcad0-64bc-4cc1-821b-73f02f1bbb53.png",
+    "approval": "online supplier photograph, image-assisted edit - permission and approval pending",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-shots-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 26756
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-shots-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 80048
+      }
+    ]
+  },
+  "steel-grit": {
+    "source": "exec-7625bb00-dcc1-419c-a4b7-542a53a00e3a.png",
+    "approval": "online supplier photograph, image-assisted edit - permission and approval pending",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-grit-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 50486
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-grit-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 166920
+      }
+    ]
+  },
+  "steel-cut-wire-shots": {
+    "source": "exec-4f354d1e-6470-42d5-acda-e90b4a52a692.png",
+    "approval": "online supplier photograph, image-assisted edit - permission and approval pending",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-cut-wire-shots-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 57978
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-cut-wire-shots-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 163470
+      }
+    ]
+  },
+  "glass-beads": {
+    "source": "exec-6d9ec741-b206-4b47-b45e-80485cd67595.png",
+    "approval": "online supplier photograph, image-assisted edit - permission and approval pending",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/glass-beads-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 42440
+      },
+      {
+        "path": "/assets/catalogue-cards/glass-beads-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 126636
+      }
+    ]
+  },
+  "brown-fused-alumina": {
+    "source": "exec-db7ecd09-7002-4e25-b8cf-d19b4465692f.png",
+    "approval": "online supplier photograph, image-assisted edit - permission and approval pending",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/brown-fused-alumina-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 29440
+      },
+      {
+        "path": "/assets/catalogue-cards/brown-fused-alumina-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 95356
+      }
+    ]
+  },
+  "white-fused-alumina": {
+    "source": "exec-b282a160-7137-4797-82fd-cdf606e56ccb.png",
+    "approval": "online supplier photograph, image-assisted edit - permission and approval pending",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/white-fused-alumina-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 21194
+      },
+      {
+        "path": "/assets/catalogue-cards/white-fused-alumina-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 62894
+      }
+    ]
+  },
+  "steel-ms-flat-bars": {
+    "source": "ms-flat-bars.png",
+    "approval": "existing steel illustration",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-ms-flat-bars-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 19280
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-ms-flat-bars-960.webp",
+        "width": 484,
+        "height": 323,
+        "bytes": 19808
+      }
+    ]
+  },
+  "steel-ms-square-bars": {
+    "source": "ms-square-bars.png",
+    "approval": "existing steel illustration",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-ms-square-bars-480.webp",
+        "width": 480,
+        "height": 380,
+        "bytes": 8538
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-ms-square-bars-960.webp",
+        "width": 535,
+        "height": 424,
+        "bytes": 10332
+      }
+    ]
+  },
+  "steel-ms-round-bars": {
+    "source": "ms-round-bars.png",
+    "approval": "existing steel illustration",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-ms-round-bars-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 14878
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-ms-round-bars-960.webp",
+        "width": 583,
+        "height": 389,
+        "bytes": 19850
+      }
+    ]
+  },
+  "steel-ms-equal-angles": {
+    "source": "ms-equal-angles.png",
+    "approval": "existing steel illustration",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-ms-equal-angles-480.webp",
+        "width": 480,
+        "height": 262,
+        "bytes": 14020
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-ms-equal-angles-960.webp",
+        "width": 665,
+        "height": 363,
+        "bytes": 22236
+      }
+    ]
+  },
+  "steel-steel-angles-beams-channels": {
+    "source": "steel-angles-beams-channels.png",
+    "approval": "existing steel illustration",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-steel-angles-beams-channels-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 11144
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-steel-angles-beams-channels-960.webp",
+        "width": 595,
+        "height": 397,
+        "bytes": 16582
+      }
+    ]
+  },
+  "steel-tmt-bars": {
+    "source": "tmt-bars.png",
+    "approval": "existing steel illustration",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-tmt-bars-480.webp",
+        "width": 480,
+        "height": 335,
+        "bytes": 20120
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-tmt-bars-960.webp",
+        "width": 586,
+        "height": 409,
+        "bytes": 28842
+      }
+    ]
+  },
+  "steel-hr-cr-steel-plates": {
+    "source": "hr-cr-steel-plates.png",
+    "approval": "existing steel illustration",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-hr-cr-steel-plates-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23182
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-hr-cr-steel-plates-960.webp",
+        "width": 627,
+        "height": 418,
+        "bytes": 39372
+      }
+    ]
+  },
+  "steel-ms-structural-pipes": {
+    "source": "ms-structural-pipes.png",
+    "approval": "existing steel illustration",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-ms-structural-pipes-480.webp",
+        "width": 480,
+        "height": 376,
+        "bytes": 19582
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-ms-structural-pipes-960.webp",
+        "width": 960,
+        "height": 752,
+        "bytes": 59300
+      }
+    ]
+  },
+  "steel-gi-hdgi-earthing-strips": {
+    "source": "gi-hdgi-earthing-strips.png",
+    "approval": "existing steel illustration",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-gi-hdgi-earthing-strips-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 19326
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-gi-hdgi-earthing-strips-960.webp",
+        "width": 701,
+        "height": 468,
+        "bytes": 35462
+      }
+    ]
+  },
+  "steel-customised-steel-sections": {
+    "source": "customised-steel-sections.png",
+    "approval": "existing steel illustration",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-customised-steel-sections-480.webp",
+        "width": 480,
+        "height": 310,
+        "bytes": 23982
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-customised-steel-sections-960.webp",
+        "width": 960,
+        "height": 620,
+        "bytes": 61736
+      }
+    ]
+  },
+  "steel-cut-bend-reinforcement": {
+    "source": "tmt-bars.png",
+    "approval": "existing steel illustration",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/steel-cut-bend-reinforcement-480.webp",
+        "width": 480,
+        "height": 335,
+        "bytes": 20120
+      },
+      {
+        "path": "/assets/catalogue-cards/steel-cut-bend-reinforcement-960.webp",
+        "width": 586,
+        "height": 409,
+        "bytes": 28842
+      }
+    ]
+  },
+  "hdpe-pipes": {
+    "source": "hdpe-pipes.webp",
+    "approval": "existing approved image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/hdpe-pipes-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 27038
+      },
+      {
+        "path": "/assets/catalogue-cards/hdpe-pipes-960.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 62046
+      }
+    ]
+  },
+  "hdpe-fittings": {
+    "source": "p08-10.webp",
+    "approval": "existing low-resolution supplier catalogue image",
+    "variants": [
+      {
+        "path": "/assets/catalogue-cards/hdpe-fittings-480.webp",
+        "width": 212,
+        "height": 176,
+        "bytes": 3166
+      },
+      {
+        "path": "/assets/catalogue-cards/hdpe-fittings-960.webp",
+        "width": 212,
+        "height": 176,
+        "bytes": 3166
+      }
+    ]
+  }
+}

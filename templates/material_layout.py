@@ -14,6 +14,7 @@ def render_nav(g) -> str:
     company = escape(_get(g, "CONTACT")["company"])
     links = """
         <a href="/products/">Products</a>
+        <a href="/industries/foundry-casting/">Applications</a>
         <a href="/#process">Working with us</a>
         <a href="/meet-deep/">Our company</a>
         <a href="/#contact">Contact</a>
@@ -53,8 +54,8 @@ def render_footer(g) -> str:
           <div class="shell site-footer__inner">
             <div class="site-footer__lead">
               <p class="footer-label">{escape(contact['company'])}</p>
-              <p class="footer-copy">Before you need us, know us.</p>
-              <p class="footer-description">Industrial Materials &amp; Piping Products</p>
+              <p class="footer-copy">Know us before you need us.</p>
+              <p class="footer-description">Industrial Materials &amp; Products Supplier from India</p>
               <p class="footer-address">{escape(contact['address'])}</p>
             </div>
             <div class="footer-grid">
@@ -98,7 +99,8 @@ def render_form(g, product_name: str = "") -> str:
         product_field = f'<input type="text" name="product" value="{escape(product_name)}" maxlength="120" readonly />'
     else:
         options = ['<option value="">Select a material</option>']
-        for product in _get(g, "PRODUCTS", []):
+        from templates import six_divisions
+        for product in six_divisions.records(g).values():
             name = escape(product["name"])
             options.append(f'<option value="{name}">{name}</option>')
         product_field = '<select name="product">' + "".join(options) + '</select>'

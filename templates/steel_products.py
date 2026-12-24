@@ -3,7 +3,7 @@ from pathlib import Path
 from html import escape as e
 from types import SimpleNamespace
 import json
-from templates import material_layout as layout
+from templates import material_layout as layout, catalogue_cards, six_divisions
 ROOT=Path(__file__).resolve().parents[1]
 PRODUCTS=json.loads((ROOT/'assets/steel/catalogue.json').read_text())
 SOLAR=[('Module mounting structures','Hot-dip galvanized or high-strength MS channels, C-sections, Z-purlins and hot sections.'),('Foundation materials','MS ground piling pipes, heavy-duty foundation anchor bolts and base plates.'),('Bracing and support','MS angles, square hollow sections (SHS), rectangular hollow sections (RHS) and heavy structural beams.'),('Earthing and perimeter materials','MS earthing strips, lightning rods, cable trays and security fencing posts.')]
@@ -29,15 +29,16 @@ def bending_reference():
  return '<section class="ml-section steel-feature steel-reference" id="bending-reference"><div class="ml-container"><div class="steel-head"><div><p class="ml-eyebrow">Cut &amp; bend reinforcement</p><h2>Mandrel dimensions.</h2></div><p>Rod and mandrel diameters in millimetres. Confirm the applicable standard, grade and approved Bar Bending Schedule before specifying or processing reinforcement.</p></div><div class="steel-table-wrap" role="region" aria-label="Mandrel diameter reference table" tabindex="0"><table class="steel-table"><caption>Rod diameter and mandrel diameter reference (mm)</caption><thead><tr><th scope="col">Rod diameter</th><th scope="col">Fe 500</th><th scope="col">Fe 550</th><th scope="col">Fe 500D</th><th scope="col">Fe 550D</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="steel-note">Dimensions are reproduced from the supplied product reference. Grade headings identify reference columns; they do not establish stock availability or a certification claim.</p></div></section>'
 def main_page():
  p=next(x for x in PRODUCTS if x['slug']=='hr-cr-steel-plates')
- body=f'''<section class="steel-hero" aria-labelledby="steel-heading"><img class="steel-hero-image" src="/assets/steel/{p['image']}.png" width="{p['width']}" height="{p['height']}" alt="Stacked HR / CR steel plate product reference illustration" fetchpriority="high"><div class="ml-container"><div class="steel-hero-copy" data-reveal><p class="ml-eyebrow">Jade Waves Enterprise · Steel range</p><h1 id="steel-heading">Steel products.<br>From India.</h1><p>Explore steel bars, structural sections, plates and pipes from Jade Waves Enterprise, your steel products supplier in India.</p><div class="ml-actions"><a class="button button--dark" href="#range">Explore the range ↓</a><a class="text-link" href="/assets/steel/jade-waves-steel-catalogue.pdf">Download catalogue ↗</a></div></div></div></section>
- <section class="ml-section" id="range"><div class="ml-container"><div class="steel-head"><div><p class="ml-eyebrow">Products & dimensions</p><h2>A clear view<br>of your options.</h2></div><p>Explore the stated dimensions below. For other sizes, grades, finishes and lengths, share your requirement so we can confirm the right product.</p></div>'''
- body+='<div class="steel-grid">'
- for p in PRODUCTS:body+=f'<article class="steel-item" id="{p["slug"]}">{image(p)}<h3>{e(p["name"])}</h3><p class="steel-item-intro">{e(p["intro"])}</p>{specs(p)}<p class="steel-note">{e(p["note"])}</p></article>'
+ body=catalogue_cards.heading('Steel Products','Explore steel bars, structural sections, plates, pipes and project-specific reinforcement.', '<a class="ml-text-link" href="/assets/steel/jade-waves-steel-catalogue.pdf">Download catalogue ↗</a>')
+ rows=[p for p in six_divisions.records(vars(g)).values() if 'steel' in p['categories']]
+ body+='<section class="catalogue-grid-section" id="range"><div class="ml-container">'+catalogue_cards.grid(vars(g),rows,'steel',3)+'</div></section>'+catalogue_cards.evaluation()
+ body+='<section class="ml-section"><div class="ml-container"><h2>Dimensions &amp; technical references.</h2><div class="steel-reference-grid">'
+ for p in PRODUCTS:body+=f'<article class="steel-item" id="{p["slug"]}"><h3>{e(p["name"])}</h3>{specs(p)}<p class="steel-note">{e(p["note"])}</p></article>'
  body+='</div><p class="steel-caption">Product illustrations are visual references. Confirm the selected material, dimensions, finish and supply specification before ordering.</p></div></section>'
  body+=bending_reference()
  body+='<section class="ml-section steel-feature"><div class="ml-container steel-feature-grid"><div><p class="ml-eyebrow">Solar project materials</p><h2>Sections that support<br>the wider project.</h2><p>Discuss the material schedule for mounting, foundations, bracing and earthing.</p><p class="steel-note">Coating, section dimensions and grade need to be agreed for the intended application.</p></div><div>'
  for title,desc in SOLAR:body+=f'<div class="steel-line"><h3>{title}</h3><p>{desc}</p></div>'
- body+='</div></div></section><section class="ml-section"><div class="ml-container steel-head"><div><p class="ml-eyebrow">Before the next requirement</p><h2>Know us before<br>you need us.</h2></div><div><p>You do not need a completed purchasing schedule to get in touch. Start a conversation, explore the range and confirm technical details when you are ready.</p><a class="text-link" href="#contact">Talk to Deep Mehta ↗</a></div></div></section>'
+ body+='</div></div></section>'
  return shell('Steel Products Supplier India','/products/steel/',body,description='Steel products supplier in India: MS flat, square and round bars, TMT bars, angles, beams, channels, HR/CR plates, structural pipes and GI/HDGI earthing strips.')
 
 def render(site):

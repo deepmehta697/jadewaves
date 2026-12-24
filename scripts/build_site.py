@@ -15,6 +15,7 @@ ROOT_FILES = ["index.html", "styles.css", "script.js", "robots.txt", "sitemap.xm
 OPTIONAL_FILES = ["CNAME"]
 SITE_DIRS = [
     "applications",
+    "industries",
     "vi",
     "assets",
     "blog",

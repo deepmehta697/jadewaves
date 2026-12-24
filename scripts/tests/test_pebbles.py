@@ -42,11 +42,11 @@ class PebbleIntegrationTests(unittest.TestCase):
         self.assertEqual(site.page_lastmod('/products/feldspar/'), '2026-12-16')
 
     def test_discovery_from_home_and_material_portfolio(self):
-        self.assertIn('href="products/#decorative-range"', site.render_homepage())
+        self.assertIn('href="products/surface-landscape-aggregates/"', site.render_homepage())
         for html in (site.render_products_index(),):
             self.assertIn('href="products/pebbles/"', html)
             self.assertIn('Pebbles', html)
-        self.assertIn('16 products', site.render_products_index())
+        self.assertIn('Browse the six divisions.', site.render_products_index())
 
     def test_one_photo_with_clean_data_and_all_local_assets(self):
         entries = pebbles.catalogue()

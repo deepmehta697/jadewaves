@@ -35,7 +35,7 @@ def hero():
       <div class="ml-container ml-hero-content"><div class="qualification-hero-copy" data-reveal>
         <p class="ml-eyebrow">Industrial supply &amp; export</p>
         <h1 id="page-heading">Before you need us,<br><em>know us.</em></h1>
-        <p class="qualification-hero-description">Industrial minerals, surface and landscape materials, piping and steel products from India.</p>
+        <p class="qualification-hero-description">Industrial materials and products from India. Raw materials, manufacturing consumables and industrial products for international buyers.</p>
         <div class="qualification-hero-actions">
           <a class="button button--light" href="/products/">Explore Our Products <span aria-hidden="true">↗</span></a>
           <a class="button qualification-secondary" href="#supplier-qualification">Evaluate Our Products <span aria-hidden="true">↓</span></a>
@@ -90,7 +90,7 @@ def qualification_form(site):
     groups=[]
     decorative={'pebbles','marble-chips','glass-chips','colour-coated-silica-sand','grout-sand','rubber-granules'}
     for label, products in [('Industrial minerals',[p for p in site.CATALOGUE_PRODUCTS if p['slug'] not in decorative]),
-                            ('Surface and Landscape Materials',[p for p in site.CATALOGUE_PRODUCTS if p['slug'] in decorative])]:
+                            ('Surface & Landscape Aggregates',[p for p in site.CATALOGUE_PRODUCTS if p['slug'] in decorative])]:
         options=''.join(f'<option value="{escape(p["name"])}">{escape(SEO_NAMES[p["slug"]])}</option>' for p in products)
         groups.append(f'<optgroup label="{escape(label)}">{options}</optgroup>')
     groups.append('<optgroup label="Piping products">'+''.join(f'<option>{name}</option>' for name in ['HDPE Pipes &amp; Fittings','HDPE Pipes','HDPE Butt-Fusion Fittings','HDPE Electrofusion Fittings'])+'</optgroup>')
@@ -142,8 +142,8 @@ def render(renderer):
                + renderer.market_strip() + renderer.buyer_resources()
                + qualification_form(site))
     html = renderer.document('Industrial Minerals & HDPE Pipes Supplier India', '/', content,
-        seo_title='Industrial Materials Supplier & Exporter India | Jade Waves',
-        description='Industrial materials supplier and exporter from India. Explore industrial minerals, surface and landscape materials and piping, technical references and sample evaluation.')
+        seo_title='Industrial Materials & Products Supplier India | Jade Waves',
+        description='Industrial materials supplier and exporter from India. Explore industrial minerals, surface and landscape aggregates and piping, technical references and sample evaluation.')
     return html.replace('</head>',
         f'<link rel="stylesheet" href="assets/homepage-qualification.css?v={site.BUILD_VERSION}">'
 

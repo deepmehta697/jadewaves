@@ -45,7 +45,7 @@ class HomepageQualificationTests(unittest.TestCase):
 
     def test_jade_waves_is_the_supplier_being_evaluated(self):
         html = site.render_homepage()
-        self.assertIn('Industrial minerals, decorative materials, piping and steel products from India.', html)
+        self.assertIn('Industrial materials and products from India. Raw materials, manufacturing consumables and industrial products for international buyers.', html)
         self.assertIn('Evaluate Our Products', html)
         self.assertIn('Qualify Us as Your Supplier', html)
         self.assertIn('Building Supply Relationships', html)
@@ -65,7 +65,7 @@ class HomepageQualificationTests(unittest.TestCase):
         self.assertIn('Markets open for enquiries', home)
         self.assertNotIn('aria-label="Export destinations"', home)
         self.assertIn('deep-mehta-ceo-ccde70-160.webp', home)
-        self.assertIn('Industrial Materials &amp; Piping Products', home)
+        self.assertIn('Industrial Materials &amp; Products Supplier from India', home)
 
     def test_company_copy_and_product_schema_do_not_invent_manufacturing_ownership(self):
         note = site.material_pages.render_meet_deep_page(vars(site))
