@@ -110,20 +110,8 @@ class Renderer:
         return '<section class="ml-section home-buyer-resources" id="buyer-resources"><div class="ml-container buyer-resources-layout">\n      <div data-reveal><p class="ml-eyebrow">Buyer resources</p><h2>Buying details.</h2><a class="buyer-download-link" href="/downloads/">Catalogues &amp; technical downloads <span aria-hidden="true">↗</span></a><p class="buyer-download-caption">Product catalogues and mineral parameter sheets.</p></div>\n      <div aria-label="Samples, packing and quotations">' + faq + '</div></div></section>'
 
     def downloads(self, catalogue):
-        rows = []
-        for product in self.site.CATALOGUE_PRODUCTS:
-            slug = product['slug']
-            links = product.get('parameter_docs', [])
-            if not links:
-                continue
-            for _, href in links:
-                assert (self.root / href.lstrip('/')).is_file(), href
-            rows.append('<div class="download-product"><h3>' + escape(SEO_NAMES[slug]) + '</h3><div>' + ''.join((f'''<a href="{escape(href)}" type="application/pdf" target="_blank" rel="noopener" aria-label="{escape(product['name'] + ': ' + label)} (PDF)">{escape(label)} <span aria-hidden="true">↗</span></a>''' for label, href in links)) + '</div></div>')
-        content = '<section class="range-intro"><div class="ml-container"><p class="ml-eyebrow">Buyer resources</p><h1>Catalogues &amp;<br>technical documents.</h1><p>Review industrial mineral technical data sheets, mineral TDS and product specifications. Published parameter sheets identify material references; request current certificates of analysis for the selected lot where available and agreed.</p></div></section>\n      <section class="ml-section download-section" id="catalogues"><div class="ml-container"><p class="ml-eyebrow">Product catalogue</p>'
-        content += '<a class="download-catalogue" href="/assets/steel/jade-waves-steel-catalogue.pdf" type="application/pdf" target="_blank" rel="noopener"><span>Steel products catalogue</span><span>PDF ↗</span></a>'
-        content += f"""<a class="download-catalogue" href="/{catalogue['pdf']}" type="application/pdf" target="_blank" rel="noopener"><span>Pipes, fittings &amp; valves</span><span class="download-file-meta">PDF · 33 pages · 19.4 MB <span aria-hidden="true">↗</span></span></a>"""
-        content += '<p><a href="/assets/tds/bentonite-technical-data-sheet.pdf">Bentonite drilling and piling technical data sheet</a> · <a href="/products/bentonite/">Bentonite supplier from India: application-specific grades</a></p></div></section><section class="ml-section download-section" id="technical-documents"><div class="ml-container"><h2>Technical references.</h2><p class="download-reference-note">Review the published mineral parameter sheets and confirm the applicable grade before ordering.</p><div class="download-products">' + ''.join(rows) + '</div><p class="piping-note">For products without a published sheet, email us with the material and specification you need.</p></div></section>' + six_divisions.related() + self.contact()
-        return self.document('Catalogues & Technical Downloads', '/downloads/', content, seo_title='Mineral Technical Data Sheets & Product Specifications | Jade Waves', description='Review industrial mineral technical data sheets, grade parameter references and the piping catalogue. Confirm current COA and specification requirements.')
+        from templates import site_redesign
+        return site_redesign.downloads(self,catalogue)
 
     def hdpe_links(self, current=None):
         links = [(HDPE_PATH, 'All pipes & fittings')] + [(path, item['name']) for path, item in HDPE_PAGES.items()]
@@ -172,10 +160,7 @@ class Renderer:
         return '<section class="ml-section home-supply-process" id="process"><div class="ml-container"><div class="ml-section-head"><div><p class="ml-eyebrow">How we work</p><h2>From requirement to dispatch.</h2></div></div><ol class="ml-process">' + rows + '</ol></div></section>'
 
     def contact(self, product=None):
-        href = 'mailto:deep@jadewavesenterprise.com'
-        if product:
-            href += '?' + urlencode({'subject': product + ' requirement', 'body': 'Product: ' + product + '\nSpecification / size:\nQuantity:\nDelivery destination:\n'})
-        return '<section class="ml-section" id="contact"><div class="ml-container export-contact"><div><p class="ml-eyebrow">Export desk</p><h2>Tell us what you need.</h2><p>Share the product, specification, quantity and destination.</p></div><a class="button button--dark" href="' + escape(href) + '">Email your requirement ↗</a></div></section>'
+        return '<section class="ml-section rw-shared-contact"><div class="ml-container">'+self.site.form_block(product or '')+'</div></section>'
 
     def market_strip(self):
         """List enquiry markets without asserting completed shipment history."""
@@ -196,7 +181,7 @@ class Renderer:
         return ''.join(rows)
 
     def portfolio(self, entries):
-        return self.document('Industrial Materials & Products', '/products/', six_divisions.directory(self), seo_title='Industrial Product Directory | Minerals, Steel & HDPE | Jade Waves', description='Browse six industrial product divisions from India. Find minerals, foundry materials, abrasives, steel, HDPE piping and surface aggregates.')
+        return self.document('Industrial Materials & Products', '/products/', six_divisions.directory(self), seo_title='Industrial Product Directory | Six Supply Divisions | Jade Waves', description='Browse six industrial product divisions from India. Find minerals, foundry materials, abrasives, steel, HDPE piping and surface aggregates.')
 
     def piping(self, entries, catalogue):
         first = entries[0]

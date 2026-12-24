@@ -54,7 +54,7 @@ class DecorativePolishTests(unittest.TestCase):
             self.assertEqual(len(ids), len(set(ids)))
             header = html.split('<header', 1)[1].split('</header>', 1)[0]
             self.assertNotIn('Request a specification', header)
-            self.assertIn('Request a sample', header)
+            self.assertIn('Request Specifications', header)
             self.assertNotIn('href="./#contact"', header)
 
     def test_selection_script_runs_after_the_page_carousel(self):

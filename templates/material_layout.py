@@ -14,7 +14,7 @@ def render_nav(g) -> str:
     company = escape(_get(g, "CONTACT")["company"])
     links = """
         <a href="/products/">Products</a>
-        <a href="/industries/foundry-casting/">Applications</a>
+        <a href="/industries/">Applications</a>
         <a href="/#process">Working with us</a>
         <a href="/meet-deep/">Our company</a>
         <a href="/#contact">Contact</a>
@@ -26,11 +26,11 @@ def render_nav(g) -> str:
           <div class="site-header__inner shell">
             <a class="brand-mark" href="/" aria-label="{company} home">
               <img src="/assets/jade-waves-logo-transparent.png" alt="" width="612" height="408" />
-              <span class="brand-lockup"><strong>Jade Waves Enterprise</strong><em>Before you need us, know us.</em></span>
+              <span class="brand-lockup"><strong>Jade Waves Enterprise</strong><em>Know us before you need us.</em></span>
             </a>
             <nav class="desktop-nav" aria-label="Primary">{links}</nav>
             <div class="header-actions">
-              <a class="button button--dark button--compact" href="/#contact" data-set-request="TDS">Request a specification</a>
+              <a class="button button--dark button--compact" href="/#contact" data-set-request="TDS">Request Specifications</a>
               <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation" data-menu-toggle hidden>Menu</button>
             </div>
           </div>
@@ -39,8 +39,8 @@ def render_nav(g) -> str:
               <p id="mobile-menu-title">Jade Waves Enterprise</p>
               <button class="mobile-menu__close" type="button" data-menu-close aria-label="Close navigation">Close <span aria-hidden="true">×</span></button>
             </div>
-            <nav class="mobile-menu__links" aria-label="Mobile primary">{links}<a href="/#contact" data-set-request="TDS">Request a specification →</a></nav>
-            <p class="mobile-menu__note">Before you need us, know us.</p>
+            <nav class="mobile-menu__links" aria-label="Mobile primary">{links}<a href="/#contact" data-set-request="TDS">Request Specifications →</a></nav>
+            <p class="mobile-menu__note">Know us before you need us.</p>
           </div>
           <noscript><nav class="mobile-menu__fallback shell" aria-label="Primary">{links}</nav></noscript>
         </header>
@@ -78,7 +78,7 @@ def render_footer(g) -> str:
           </div>
           <div class="shell site-footer__meta">
             <p>© <span data-current-year>2026</span> {escape(contact['company'])}</p>
-            <nav class="footer-legal" aria-label="Legal"><a href="/privacy-policy/">Privacy policy</a><a href="/terms-disclaimer/">Terms &amp; disclaimer</a></nav>
+            <a class="footer-image-credits" href="/assets/photography-credits.txt">Image credits</a><nav class="footer-legal" aria-label="Legal"><a href="/privacy-policy/">Privacy policy</a><a href="/terms-disclaimer/">Terms &amp; disclaimer</a></nav>
           </div>
         </footer>
     """).strip() + render_whatsapp(g)
@@ -121,7 +121,7 @@ def render_form(g, product_name: str = "") -> str:
             </div>
             <div class="contact-details">
               <a href="mailto:{escape(contact['sales_email'])}">{escape(contact['sales_email'])}</a>
-              <a href="tel:{escape(contact['phone'])}">{escape(contact['phone'])}</a>
+              <a href="tel:{escape(contact['phone'])}">{escape(contact['phone'])}</a><a href="https://wa.me/919998835503">WhatsApp ↗</a>
               <p>{escape(contact['port'])} · Gujarat, India</p>
             </div>
             <p class="contact-footnote">COA &amp; TDS · 50 kg / jumbo bags · FCL handling</p>
@@ -146,7 +146,7 @@ def render_form(g, product_name: str = "") -> str:
               <button class="button button--dark" type="submit" disabled>Send requirement ↗</button>
               <p class="form-note" data-form-note role="status" aria-live="polite" aria-atomic="true">We’ll review your requirement and respond by email.</p>
             </div>
-            <noscript><p class="form-note">Please send your requirement directly to <a href="mailto:{escape(contact['sales_email'])}">{escape(contact['sales_email'])}</a> or <a href="tel:{escape(contact['phone'])}">{escape(contact['phone'])}</a>.</p></noscript>
+            <noscript><p class="form-note">Please send your requirement directly to <a href="mailto:{escape(contact['sales_email'])}">{escape(contact['sales_email'])}</a> or <a href="tel:{escape(contact['phone'])}">{escape(contact['phone'])}</a><a href="https://wa.me/919998835503">WhatsApp ↗</a>.</p></noscript>
           </form>
         </div>
     """).strip()

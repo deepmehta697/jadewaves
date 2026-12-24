@@ -1,0 +1,17 @@
+/assets/applications/concrete-products-reference.jpg
+Author: Chmee2
+Source: https://commons.wikimedia.org/wiki/File%3AConcrete_mixing_plant%282%29.jpg
+Licence: CC BY-SA 3.0 — http://creativecommons.org/licenses/by-sa/3.0/
+Changes: Wikimedia resized thumbnail; website display crop. Licensed under the same licence.
+
+/assets/applications/artificial-turf-reference.jpg
+Author: TheRegentsInternationalSchoolBangkok
+Source: https://commons.wikimedia.org/wiki/File%3AArtificial_Turf_Football_Field_at_Regent%27s_International_School_Bangkok.jpg
+Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+Changes: Wikimedia resized thumbnail; website display crop. Licensed under the same licence.
+
+/assets/applications/glass-furnace-reference.jpg
+Author: Paul Harrison
+Source: https://commons.wikimedia.org/wiki/File%3AGlass-making_Electric_Furnace_1.jpg
+Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+Changes: Wikimedia resized thumbnail; website display crop. Licensed under the same licence.

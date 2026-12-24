@@ -1,0 +1,61 @@
+JADE WAVES ENTERPRISE — IMAGE ATTRIBUTIONS
+
+APPLICATION REFERENCE PHOTOGRAPHS
+
+power-plant-boiler-application-reference-*.webp
+Original: Biomass power plant.jpg
+Author: Tiia Monto (Kulmalukko)
+Source: https://commons.wikimedia.org/wiki/File:Biomass_power_plant.jpg
+License: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+Depicts: SICET biomass power plant, Ospitale di Cadore, Italy.
+Changes: resized and encoded to WebP; displayed with a CSS crop and overlay.
+The adaptations are distributed under the same CC BY-SA 3.0 license.
+
+ceramic-forming-sevres-application-reference-*.webp
+Original: Sèvres - Grand atelier - calibrage 022.jpg
+Author: Coyau
+Source: https://commons.wikimedia.org/wiki/File:S%C3%A8vres_-_Grand_atelier_-_calibrage_022.jpg
+License: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+Depicts: ceramic forming at the Sèvres Grand Atelier, France.
+Changes: resized and encoded to WebP; displayed with a CSS crop and overlay.
+The adaptations are distributed under the same CC BY-SA 3.0 license.
+
+These are application-context photographs, not Jade Waves facilities, personnel,
+customers, supplied projects, or endorsements. Visible credit and license links
+appear on each relevant page. Original files are retained outside published assets.
+
+
+/assets/applications/concrete-products-reference.jpg
+Author: Chmee2
+Source: https://commons.wikimedia.org/wiki/File%3AConcrete_mixing_plant%282%29.jpg
+Licence: CC BY-SA 3.0 — http://creativecommons.org/licenses/by-sa/3.0/
+Changes: Wikimedia resized thumbnail; website display crop. Licensed under the same licence.
+
+/assets/applications/artificial-turf-reference.jpg
+Author: TheRegentsInternationalSchoolBangkok
+Source: https://commons.wikimedia.org/wiki/File%3AArtificial_Turf_Football_Field_at_Regent%27s_International_School_Bangkok.jpg
+Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+Changes: Wikimedia resized thumbnail; website display crop. Licensed under the same licence.
+
+/assets/applications/glass-furnace-reference.jpg
+Author: Paul Harrison
+Source: https://commons.wikimedia.org/wiki/File%3AGlass-making_Electric_Furnace_1.jpg
+Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+Changes: Wikimedia resized thumbnail; website display crop. Licensed under the same licence.
+
+
+HDPE category photograph
+
+Original title: Hdpe pipe with blue strips.jpg
+Author: Deeptarpara
+Source: https://commons.wikimedia.org/wiki/File:Hdpe_pipe_with_blue_strips.jpg
+Author page: https://commons.wikimedia.org/wiki/User:Deeptarpara
+License: Creative Commons Attribution-ShareAlike 4.0 International
+License URL: https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: resized and converted to WebP; EXIF metadata removed. The website
+displays a cropped portion of the photograph to fit the category frame.
+The adapted photograph is provided under the same CC BY-SA 4.0 license.
+
+This photograph illustrates the product category. It is not a photograph
+of Jade Waves Enterprise's inventory, premises or a supplied project.

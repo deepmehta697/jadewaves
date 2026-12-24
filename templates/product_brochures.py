@@ -47,13 +47,13 @@ def related(g,key,preferred=None):
  from templates import six_divisions
  rows=six_divisions.records(g);p=rows[key]
  keys=preferred or ([r['id'] for r in rows.values() if r['id']!=key and set(r['categories'])&set(p['categories'])])
- selected=[rows[k] for k in keys if k in rows][:4]
+ selected=[rows[k] for k in keys if k in rows][:3]
  remaining=[r for r in rows.values() if r['id']!=key and r['id'] not in [p['id'] for p in selected] and set(r['categories'])&set(p['categories'])]
  more='<details class="pb-more-related"><summary>More related product references</summary><nav aria-label="Additional related products">'+''.join('<a href="'+r['url']+'">'+e(r['name'])+' ↗</a>' for r in remaining)+'</nav></details>' if remaining else ''
  if not selected:return ''
  cat=p['categories'][0]
  legacy='<a class="pb-category-link" href="/products/#decorative-range">All surface &amp; landscape products ↗</a>' if cat=='surface-landscape-aggregates' else ''
- return section('related-products','Compare related products.',catalogue_cards.grid(g,selected,'related-products',3)+'<a class="pb-category-link" href="'+six_divisions.category_url(cat)+'">Explore the complete category ↗</a>'+legacy+more,'pb-related')
+ return section('related-products','Compare related products.',catalogue_cards.grid(g,selected,'related-products',3)+'<a class="pb-category-link" href="'+six_divisions.category_url(cat)+'">Explore the complete category ↗</a>'+legacy,'pb-related')
 def table(group):
  return '<div class="pb-table-block"><h3>'+e(group['title'])+'</h3><div class="pb-table-scroll" role="region" tabindex="0" aria-label="'+e(group['title'])+'"><table><thead><tr>'+''.join('<th scope="col">'+e(x)+'</th>' for x in group['headers'])+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<'+('th scope="row"' if i==0 else 'td')+'>'+e(str(x)).replace('\n','<br>')+'</'+('th' if i==0 else 'td')+'>' for i,x in enumerate(row))+'</tr>' for row in group['rows'])+'</tbody></table></div>'+'</div>'
 APPLICATION_PHOTOS={
@@ -76,7 +76,7 @@ APPLICATION_CARDS={
 def application_cards(key):
  cards=APPLICATION_CARDS.get(key,[])
  if not cards:return ''
- return '<div class="pb-application-grid pb-application-grid--'+str(len(cards))+'">'+''.join('<article><img src="'+APPLICATION_PHOTOS[photo][0]+'" alt="'+e(APPLICATION_PHOTOS[photo][1])+'" width="960" height="720" loading="lazy" decoding="async"><h3>'+e(title)+'</h3><p>'+e(copy)+'</p></article>' for photo,title,copy in cards)+'</div><p class="pb-application-reference">Industrial application references.</p>'
+ return '<div class="pb-application-grid pb-application-grid--'+str(len(cards))+'">'+''.join('<article>'+('' if 'Refractory Formulations' in title else '<img src="'+APPLICATION_PHOTOS[photo][0]+'" alt="'+e(APPLICATION_PHOTOS[photo][1])+'" width="960" height="720" loading="lazy" decoding="async">')+'<h3>'+e(title)+'</h3><p>'+e(copy)+'</p></article>' for photo,title,copy in cards)+'</div><p class="pb-application-reference">Industrial application references.</p>'
 
 def add_existing_application_photos(html,key):
  # Existing application descriptions and technical qualifications remain verbatim.
@@ -101,7 +101,7 @@ def new_content(g,key):
  spec_groups=d['specifications'] or d['grades'][:1]
  spec='<div class="pb-spec-groups pb-spec-groups--'+str(len(spec_groups))+'">'+''.join(table(x) for x in spec_groups)+'</div>' if spec_groups else ''
  if not spec:spec='<p>Grade-specific properties are listed in the selection tables below.</p>'
- spec+='<div class="pb-document-request"><div><h3>Grade-specific technical documentation</h3><p>Request the applicable parameter sheet, safety information and test references for the proposed material.</p></div>'+action('Request Technical Data Sheet','TDS')+'</div>'
+ spec+='<div class="pb-document-request"><div><h3>Technical documentation</h3><p>'+('Request current technical specifications and safety information for your review.' if key=='steel-shots' else 'Request the applicable parameter sheet, safety information and test references for the proposed material.')+'</p></div>'+action('Request Specifications','TDS')+'</div>'
  preferred=['steel-grit','steel-cut-wire-shots','glass-beads','copper-slag'] if key=='steel-shots' else None
  application=application_cards(key)
  application+='<a href="/industries/'+('foundry-casting' if key=='resin-coated-sand' else 'abrasive-blasting-surface-preparation')+'/">Review application and evaluation guidance ↗</a>'
@@ -109,7 +109,7 @@ def new_content(g,key):
  packing=('<ul class="pb-packing-list">'+''.join('<li>'+e(x)+'</li>' for x in d['packing'])+'</ul><p>Confirm the packing format, pallet arrangement, destination and shipment requirements for the selected grade.</p>') if d['packing'] else '<p>Share quantity, required packing format, destination and handling requirements. Packing details are agreed for the selected grade.</p>'
  faq=''.join('<details class="ml-faq"><summary>'+e(q)+'</summary><p>'+e(a)+'</p></details>' for q,a in p['faq'])
  body=hero(g,key,name,name+' Supplier from India',copy,apps,record['categories'][0])+nav([('overview','Overview'),('specification','Specifications'),('applications','Applications'),('grade-selection','Grade Selection'),('quality','Quality'),('packaging','Packaging')])
- body+=section('specification','Technical specifications.',spec)+section('applications','Industrial applications.',application)+section('grade-selection','Grades & size selection.',grades)+quality()+section('packaging','Packaging & export.',packing)+section('buyer-faq','Procurement questions.',faq)+related(g,key,preferred)
+ body+=section('specification','Technical specifications & grades.',spec+'<div id="grade-selection">'+grades+'</div>')+section('applications','Industrial applications.',application)+quality()+section('packaging','Packaging & export.',packing)+section('buyer-faq','Procurement questions.',faq)+related(g,key,preferred)
  # Existing form renderer and simplifier remain authoritative.
  body+=section('product-enquiry','',enquiry_intro()+'<details class="pb-contact-details"><summary>Start a conversation</summary>'+six_divisions.enquiry(g,name)+'</details>','pb-enquiry')
  return body
@@ -169,6 +169,8 @@ def retrofit(g,product,html):
  if contact:
   # Place conversion heading immediately before the established enquiry, without another form.
   html=html[:contact.start()]+'<div class="ml-container pb-existing-enquiry">'+enquiry_intro()+'</div>'+html[contact.start():]
+ from templates.site_redesign import consolidate_product,add_application_images
+ html=add_application_images(consolidate_product(html))
  return finish(html.replace('class="page-product','class="page-product product-brochure',1).replace('<body class="','<body class="product-brochure ',1),'/products/'+key+'/')
 
 def render_new(renderer,key):
@@ -191,6 +193,9 @@ def adapt_hdpe(g,html,key,image,name,copy):
 
 
 def finish(html,path):
+ from templates.site_redesign import clean_reference_notes
+ html=clean_reference_notes(html)
+ html=re.sub(r'(<header\b.*?</header>)',lambda m:m[0].replace('Request a sample','Request Specifications').replace('data-set-request="Sample"','data-set-request="TDS"'),html,flags=re.S)
  html=re.sub(r'(?m)^[ \t]+$','',html)
  html=html.replace('href="#','href="'+path+'#')
  for source,target in [('href="/"','href="./"'),('href="/','href="'),('src="/','src="'),('poster="/','poster="'),('srcset="/','srcset="')]:html=html.replace(source,target)

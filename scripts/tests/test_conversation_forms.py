@@ -15,7 +15,7 @@ class CompactForms(unittest.TestCase):
    self.assertIn('data-recaptcha-configured',form.attrs)
   return forms
  def test_general_conversation_is_exactly_four_fields(self):
-  forms=self.check(g.render_homepage());self.assertEqual(json.loads(forms[0].attrs['data-conversation-context']),{})
+  forms=self.check(g.render_homepage());self.assertEqual(json.loads(forms[0].attrs['data-conversation-context']),{'originating_page':'/'})
   html=g.render_homepage();self.assertIn("Let's start a conversation.",html);self.assertIn("I'd be happy to hear from you.",html)
   self.assertNotIn('data-qualification-timing',html);self.assertNotIn('assets/homepage-qualification.js',html)
  def test_product_and_application_contexts_are_preserved_without_asking_again(self):

@@ -75,14 +75,14 @@ class DecorativeSEOTests(unittest.TestCase):
     def test_new_products_have_reciprocal_crawlable_links_and_pebble_discovery(self):
         for slug, html in self.pages.items():
             links = {a.get('href') for t, a in Tags(html).tags if t == 'a'}
-            for other in set(self.slugs) - {slug}:
-                self.assertIn('products/' + other + '/', links)
-            self.assertIn('products/pebbles/', links)
+            related = {link for link in links if link and link.startswith('products/') and link.endswith('/') and link not in {'products/','products/surface-landscape-aggregates/'}}
+            self.assertGreaterEqual(len(related), 3)
+            self.assertIn('products/surface-landscape-aggregates/', links)
             self.assertIn('products/#decorative-range', links)
 
     def test_sitemap_has_49_pages_and_130_actual_product_photos(self):
         entries = self.sitemap.findall('s:url', self.ns)
-        self.assertEqual(len(entries), 62)
+        self.assertEqual(len(entries), 63)
         photos = self.sitemap.findall('s:url/i:image/i:loc', self.ns)
         self.assertEqual(len(photos), 130)
         self.assertEqual(len({n.text for n in photos}), 130)

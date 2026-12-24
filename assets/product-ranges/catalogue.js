@@ -13,7 +13,7 @@
     return products.map((product,position) => {
       const name = normalized(product.name), haystack = normalized(product.name+' '+product.detail+' '+product.keywords);
       const score = name === value ? 3 : name.startsWith(value) ? 2 : 1;
-      return {product,position,score,matches:words.every(word=>haystack.includes(word))};
+      return {product,position,score,matches:words.every(word=>haystack.split(' ').some(token=>token.startsWith(word)))};
     }).filter(result=>result.matches).sort((a,b)=>b.score-a.score || a.position-b.position).map(result=>result.product);
   }
   if (typeof module !== 'undefined' && module.exports) {

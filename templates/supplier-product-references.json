@@ -1,88 +1,74 @@
 {
   "steel-shots": {
-    "verification": "Source-checked published references; applicability, conflicting versions and batch acceptance require confirmation before commercial approval.",
+    "verification": "Web product reference only, as directed by the user; parameter-sheet data excluded. No batch guarantee implied.",
     "specifications": [
       {
-        "title": "Chemical reference comparison",
+        "title": "Chemical composition",
         "headers": [
           "Element",
-          "Web reference",
-          "Parameter-sheet reference"
+          "Web reference"
         ],
         "rows": [
           [
             "CARBON",
-            "0.80 - 1.20 %",
-            "≤ 1.20%"
+            "0.80 - 1.20 %"
           ],
           [
             "MANGANESE",
-            "0.60 - 1.20 %",
-            "≤ 1.20%"
+            "0.60 - 1.20 %"
           ],
           [
             "SILICON",
-            "0.40 % MIN",
-            "≤ 1.10%"
+            "0.40 % MIN"
           ],
           [
             "SULPHUR",
-            "0.05 % MAX",
-            "≤ 0.05%"
+            "0.05 % MAX"
           ],
           [
             "PHOSPHORUS",
-            "0.05 % MAX",
-            "≤ 0.05%"
+            "0.05 % MAX"
           ],
           [
             "Iron",
-            "REMAINDER",
-            "Remainder"
+            "REMAINDER"
           ]
         ],
-        "note": "The published references use different limits. Agree the applicable grade and governing specification; do not combine these columns into a new specification."
+        "note": ""
       },
       {
         "title": "Physical properties",
         "headers": [
           "Property",
-          "Web reference",
-          "Parameter-sheet reference"
+          "Web reference"
         ],
         "rows": [
           [
             "Shape",
-            "Spherical",
             "Spherical"
           ],
           [
             "Hardness",
-            "40–50 HRC",
             "40–50 HRC"
           ],
           [
             "Specific gravity",
-            ">7.0 g/cm³",
             ">7.0 g/cm³"
           ],
           [
             "Bulk density",
-            ">4.0 g/cm³",
-            ">4.5 g/cm³"
+            ">4.0 g/cm³"
           ],
           [
             "Microstructure",
-            "Tempered martensite",
             "Tempered martensite"
           ],
           [
             "Melting point",
-            "1535 °C",
             "1535 °C"
           ]
         ],
-        "note": "Bulk density differs between the published references. Confirm the governing value before ordering."
+        "note": ""
       }
     ],
     "grades": [],
@@ -99,44 +85,44 @@
             "0.2-0.4"
           ],
           [
-            "S390",
-            "1.0-1.4"
-          ],
-          [
             "S110",
             "0.3-0.6"
-          ],
-          [
-            "S460",
-            "1.2-1.7"
           ],
           [
             "S170",
             "0.4-0.7"
           ],
           [
-            "S550",
-            "1.4-2.0"
-          ],
-          [
             "S230",
             "0.6-0.9"
-          ],
-          [
-            "S660",
-            "1.7-2.2"
           ],
           [
             "S280",
             "0.7-1.0"
           ],
           [
-            "S780",
-            "2.0-2.4"
-          ],
-          [
             "S330",
             "0.9-1.2"
+          ],
+          [
+            "S390",
+            "1.0-1.4"
+          ],
+          [
+            "S460",
+            "1.2-1.7"
+          ],
+          [
+            "S550",
+            "1.4-2.0"
+          ],
+          [
+            "S660",
+            "1.7-2.2"
+          ],
+          [
+            "S780",
+            "2.0-2.4"
           ],
           [
             "S930",

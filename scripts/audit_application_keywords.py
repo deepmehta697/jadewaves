@@ -11,7 +11,6 @@ from templates.application_content import POWER_PATH,QUARTZ_PATH,VI_PATH
 POWER_H2=[
  'Boiler Bed Silica Sand for Industrial Power Generation',
  'Silica Sand for CFB and Fluidized Bed Boilers',
- 'Boiler Bed Sand Specifications',
  'Initial Bed Loading and Bed Material Replenishment',
  'Quality Assurance and Material Evaluation',
  'Your Boiler Bed Material Supply Partner from India',
@@ -31,7 +30,7 @@ VI_H2=[
 CONTRACTS={
  POWER_PATH:dict(primary=['Silica sand for power plants','Boiler bed silica sand'],
   supporting=['Silica sand for CFB boilers','Boiler bed material supplier','CFB boiler bed material',
-   'Fluidized bed boiler sand','Silica sand for thermal power plants','Boiler bed sand specifications',
+   'Fluidized bed boiler sand','Silica sand for thermal power plants',
    'Boiler bed material replenishment','Silica sand for power plants in the Philippines'],h2=POWER_H2),
  QUARTZ_PATH:dict(primary=['Quartz sand for ceramics','Quartz sand for tiles'],
   supporting=['Quartz sand for ceramic tiles','Ceramic grade quartz sand',

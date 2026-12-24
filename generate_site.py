@@ -1751,7 +1751,7 @@ def page_shell(title: str, meta_description: str, path: str, body: str, schema: 
                   ('' if 'id=' in match.group(1) else ' id="main-content"') +
                   ('' if 'tabindex=' in match.group(1) else ' tabindex="-1"') + '>', body, count=1)
     from templates import conversation_forms
-    body = conversation_forms.simplify(body, path)
+    body = conversation_forms.simplify(body, path, globals())
     body = enhance_images(body)
     if not any(item.get('@type') in {'WebPage','CollectionPage','AboutPage','ContactPage'} for item in schema):
         schema.append({'@context':'https://schema.org','@type':'WebPage','@id':page_url+'#page','url':page_url,'name':title,'description':meta_description,'isPartOf':{'@id':BASE_URL+'/#website'}})
@@ -1764,7 +1764,8 @@ def page_shell(title: str, meta_description: str, path: str, body: str, schema: 
     # Email-draft pages do not need the submission form's third-party CAPTCHA.
     # Any future real inquiry form automatically retains its protection.
     recaptcha_markup = recaptcha_script_markup() if 'data-inquiry-form' in body else ''
-    return make_project_pages_safe(
+    from templates import site_redesign
+    return make_project_pages_safe(site_redesign.enhance(
         dedent(
             f"""
             <!DOCTYPE html>
@@ -1802,7 +1803,7 @@ def page_shell(title: str, meta_description: str, path: str, body: str, schema: 
               </body>
             </html>
             """
-        ).strip()
+        ).strip(), path)
     )
 
 
@@ -2300,7 +2301,9 @@ LEGACY_REDIRECTS['products/fusion-piping-systems'] = product_ranges.HDPE_PATH
 
 from templates import six_divisions
 STYLES += '\n'+six_divisions.CSS+'\n'+(ROOT/'templates/product-brochures.css').read_text()
-SCRIPT = (SCRIPT+'\n'+six_divisions.JS+'\n'+(ROOT/'templates/product-brochures.js').read_text()).strip()
+from templates import site_redesign
+STYLES = site_redesign.compact_css(STYLES+'\n'+(ROOT/'assets/site-redesign.css').read_text())
+SCRIPT = (SCRIPT+'\n'+six_divisions.JS+'\n'+(ROOT/'templates/product-brochures.js').read_text()+'\n'+(ROOT/'assets/site-redesign.js').read_text()).strip()
 
 def main() -> None:
     write(ROOT / "styles.css", STYLES)
@@ -2330,6 +2333,8 @@ def main() -> None:
     for key,*_ in six_divisions.CATEGORIES:
       if key not in {'steel','piping-systems'}:write(ROOT / six_divisions.category_url(key).strip('/') / 'index.html',six_divisions.category(renderer,key))
     for key in [k for k,p in six_divisions.NEW.items() if p.get('publication_status','published')=='published']:write(ROOT / 'products' / key / 'index.html',six_divisions.product(renderer,key))
+    from templates import site_redesign
+    write(ROOT / 'industries/index.html',site_redesign.applications(renderer))
     for key in six_divisions.INDUSTRY_PAGES:write(ROOT / 'industries' / key / 'index.html',six_divisions.industry(renderer,key))
     for legacy_path, target_path in LEGACY_REDIRECTS.items():
       write(ROOT / legacy_path / "index.html", render_redirect_page(legacy_path, target_path))

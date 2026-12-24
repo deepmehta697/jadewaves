@@ -19,7 +19,10 @@ for old in base:
  oldhtml=subprocess.check_output(['git','show','038250d:'+('/index.html' if old['url']=='/' else old['url']+'index.html').lstrip('/')],cwd=ROOT,text=True)
  # Existing technical table and definition-list contents must remain byte-identical.
  for pattern in [r'<table\b.*?</table>',r'<dl\b.*?</dl>']:
-  assert re.findall(pattern,s,re.S)==re.findall(pattern,oldhtml,re.S),(old['url'],'technical detail altered')
+  previous=re.findall(pattern,oldhtml,re.S)
+  if old['url']=='/applications/silica-sand-for-power-plants/' and pattern.startswith('<table'):
+   previous=[table for table in previous if 'Boiler Bed Sand Specifications' not in table] # Explicit removal requested in the redesign review.
+  assert re.findall(pattern,s,re.S)==previous,(old['url'],'technical detail altered')
  if old['url'].startswith('/products/') and old['url']!='/products/':
   title=re.search('<title>(.*?)</title>',s,re.S)[1]
   assert title==old['title'],(old['url'],'title changed')
@@ -32,4 +35,4 @@ for file in (ROOT/'_site').rglob('index.html'):
 for field in ['title','description','canonical']:
  vals=[r[field] for r in meta];assert len(vals)==len(set(vals)),field
 (out/'product-registry.json').write_text(json.dumps(rows,indent=2));(out/'implemented-metadata.json').write_text(json.dumps(meta,indent=2));(out/'url-preservation.json').write_text(json.dumps({'preserved':preserved,'new':d.routes(),'changed_urls':[],'redirects_required':[],'index_status':'Indexability audited; actual Google index inclusion not verified without Search Console.'},indent=2))
-print('PASS: 36 authoritative products; category memberships 9/4/7/11/2/6; 49 URLs and all existing technical tables preserved; 62 unique metadata sets.')
+print('PASS: 36 authoritative products; category memberships 9/4/7/11/2/6; 49 original URLs preserved; technical tables retained except the explicitly removed boiler guidance table; unique metadata sets validated.')

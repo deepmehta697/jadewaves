@@ -23,32 +23,18 @@ class Markup(HTMLParser):
 class HomepageQualificationTests(unittest.TestCase):
     def test_photography_has_one_eager_frame_and_real_local_responsive_candidates(self):
         tags = Markup(site.render_homepage()).tags
-        slides = [a for t, a in tags if t == 'picture' and 'data-hero-slide' in a]
-        self.assertEqual(len(slides), 3)
-        self.assertEqual([a['aria-hidden'] for a in slides], ['false', 'true', 'true'])
-        images = [a for t, a in tags if t == 'img' and 'homepage-photography' in a.get('src', a.get('data-src', ''))]
-        self.assertEqual(len(images), 3)
-        self.assertEqual([a.get('fetchpriority') for a in images], ['high', None, None])
-        self.assertIn('src', images[0])
-        self.assertTrue(all('data-src' in a and 'src' not in a for a in images[1:]))
-        for tag, attrs in tags:
-            for key in ('src', 'data-src', 'srcset', 'data-srcset'):
-                value = attrs.get(key, '')
-                if 'homepage-photography' not in value:
-                    continue
-                for candidate in value.split(','):
-                    path = ROOT / candidate.strip().split()[0].lstrip('/')
-                    self.assertTrue(path.is_file(), path)
-                    self.assertLess(path.stat().st_size, 450_000)
-        play = next(a for t, a in tags if t == 'button' and 'data-hero-play' in a)
-        self.assertEqual(play['type'], 'button')
+        hero = next(a for t,a in tags if t=='img' and a.get('class')=='rw-hero-image')
+        self.assertEqual(hero.get('fetchpriority'),'high')
+        self.assertNotIn('loading',hero)
+        self.assertTrue((ROOT/hero['src']).is_file())
+        self.assertFalse(any('data-hero-slide' in a for _,a in tags))
 
     def test_jade_waves_is_the_supplier_being_evaluated(self):
         html = site.render_homepage()
-        self.assertIn('Industrial materials and products from India. Raw materials, manufacturing consumables and industrial products for international buyers.', html)
+        self.assertIn('An international industrial supply partner specializing in raw materials, manufacturing consumables and industrial products from India.', html)
         self.assertIn('Evaluate Our Products', html)
-        self.assertIn('Qualify Us as Your Supplier', html)
-        self.assertIn('Building Supply Relationships', html)
+        self.assertIn('Qualify Jade Waves as Your Supplier', html)
+        self.assertIn('A relationship before a requirement.', html)
         self.assertIn("Let's start a conversation.", html)
         self.assertNotIn('data-qualification-timing', html)
         self.assertIn('How can we help you?', html)
@@ -58,7 +44,7 @@ class HomepageQualificationTests(unittest.TestCase):
 
     def test_shared_identity_and_unverified_market_labels_are_consistent(self):
         for html in [site.render_homepage(), site.material_pages.render_meet_deep_page(vars(site)), site.render_export_markets_page(), *[site.render_product_page(p) for p in site.CATALOGUE_PRODUCTS]]:
-            self.assertIn('Before you need us, know us.', html)
+            self.assertIn('Know us before you need us.', html)
             for outdated in ('Quality Products.', 'Lasting Partnerships.', 'Specification to shipment.', 'Materials and piping from India.'):
                 self.assertNotIn(outdated, html)
         home = site.render_homepage()

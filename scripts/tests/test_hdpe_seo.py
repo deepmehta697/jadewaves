@@ -29,7 +29,8 @@ class HDPESEOTests(unittest.TestCase):
                 self.assertIn('#page=' + str(item['page']), html)
             for related in product_ranges.HDPE_PAGES:
                 self.assertIn('href="' + related.lstrip('/') + '"', html)
-            self.assertIn('HDPE photo credit', html)
+            self.assertIn('Image credits', html)
+            self.assertNotIn('HDPE photo credit', html)
             self.assertNotIn('aggregateRating', html)
             self.assertNotIn('"offers"', html)
 

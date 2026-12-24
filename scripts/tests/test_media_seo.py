@@ -62,7 +62,7 @@ class MediaSEOTests(unittest.TestCase):
         home = site.render_homepage()
         videos = [item for item in schemas(home) if item['@type'] == 'VideoObject']
         self.assertEqual(videos, [])
-        self.assertIn('assets/jcb.mp4', home)
+        self.assertIn('assets/dispatch/dispatch-loading.mp4', home)
         # No invented legacy uploadDate, watch-page URL, or fake embed endpoint.
         operations = [item for item in schemas(site.material_support.render_operations_page(vars(site))) if item['@type']=='VideoObject']
         self.assertEqual([v['contentUrl'] for v in operations], [site.BASE_URL+'/assets/dispatch/dispatch-loading.mp4'])

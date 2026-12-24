@@ -13,8 +13,8 @@ class HomeDispatchTests(unittest.TestCase):
     def test_supplier_evaluation_retains_four_steps_without_the_plant_image(self):
         html = site.render_homepage()
         process = html.split('id="process"', 1)[1].split('</section>', 1)[0]
-        self.assertEqual(process.count('<li data-reveal>'), 4)
-        for step in ('Share Your Requirements', 'Find the Right Product', 'Evaluate Our Products', 'Qualify Us as Your Supplier'):
+        self.assertEqual(process.count('<li>'), 4)
+        for step in ('Share Your Requirements', 'Identify the Right Product', 'Evaluate Samples and Technical References', 'Qualify Jade Waves as Your Supplier'):
             self.assertIn('<h3>'+step+'</h3>', process)
         self.assertNotIn('<img ', process)
         self.assertNotIn('packing-area', html)
@@ -24,31 +24,17 @@ class HomeDispatchTests(unittest.TestCase):
         self.assertNotIn('Field evidence', html)
         self.assertNotIn('class="ml-gallery"', html)
         self.assertNotIn('The material. The handling. The paperwork.', html)
-        self.assertIn('>Packing &amp; dispatch</p>', html)
+        self.assertIn('See packing &amp; dispatch', html)
         self.assertIn('href="operations/"', html)
         self.assertLess(html.index('id="dispatch-footage"'), html.index('id="markets"'))
         self.assertLess(html.index('id="product-ranges"'), html.index('id="process"'))
-        self.assertLess(html.index('id="dispatch-footage"'), html.index('id="process"'))
+        self.assertLess(html.index('id="process"'), html.index('id="dispatch-footage"'))
 
-    def test_one_muted_on_demand_dispatch_video_with_correct_source_and_poster(self):
+    def test_loading_footage_is_available_without_another_large_video_block(self):
         html = site.render_homepage()
-        tags = Tags(html).tags
-        videos = [a for t, a in tags if t == 'video']
-        self.assertEqual(len(videos), 1)
-        for video, dimensions, poster in zip(videos, [('1280', '720')], ['assets/jcb-poster.jpg']):
-            for attr in ('controls', 'muted', 'playsinline'): self.assertIn(attr, video)
-            for attr in ('autoplay', 'loop'): self.assertNotIn(attr, video)
-            self.assertEqual(video['preload'], 'none')
-            self.assertEqual((video['width'], video['height']), dimensions)
-            self.assertEqual(video['poster'], poster)
-            self.assertTrue((ROOT/poster).is_file())
-        self.assertEqual([a for t, a in tags if t == 'source' and a.get('type', '').startswith('video/')],
-                         [{'src': 'assets/jcb.mp4', 'type': 'video/mp4'}])
-        self.assertNotIn('product-handling/material-handling', html)
-        self.assertNotIn('feldspar-footage', html)
-        self.assertNotIn('assets/loading.mp4', html)
-        self.assertNotIn('Bag loading in the dispatch yard', html)
-        self.assertIn('Loading activity during cargo preparation', html)
+        self.assertIn('href="assets/dispatch/dispatch-loading.mp4"', html)
+        self.assertFalse([a for t,a in Tags(html).tags if t=='video'])
+        self.assertIn('Actual bagged cargo prepared for container dispatch',html)
 
     def test_dispatch_asset_is_small_fast_start_and_has_no_audio_track(self):
         for path, budget in [('assets/jcb.mp4', 3_500_000),

@@ -34,7 +34,7 @@ class DecorativeProductTests(unittest.TestCase):
 
     def test_home_and_materials_link_to_both_new_pages_without_bogus_tds(self):
         home, materials = site.render_homepage(), site.render_products_index()
-        self.assertIn('Browse the six divisions.', materials)
+        self.assertIn('Explore the six divisions.', materials)
         for slug in self.pages:
             self.assertIn('href="products/surface-landscape-aggregates/"', home)
             self.assertIn('href="products/' + slug + '/"', materials)

@@ -131,7 +131,7 @@ def render(g,path):
     jump_items=[('overview',u['overview'])]
     if p['key']=='quartz':
         jump_items.append(('material-grades','Cỡ hạt & thông số' if vi else 'Grades & specifications'))
-    jump_items.extend((key,u[label]) for key,label in [('technical-requirements','specs'),('sample-evaluation','evaluation'),('contact','enquiry')])
+    jump_items.extend((key,u[label]) for key,label in ([('technical-requirements','specs')] if p['key']=='quartz' else [])+[('sample-evaluation','evaluation'),('contact','enquiry')])
     jump='<nav class="app-jump ml-container" aria-label="'+('Nội dung trang' if vi else 'On this page')+'">'+''.join(f'<a href="#{key}">{e(label)}</a>' for key,label in jump_items)+'</nav>'
     eye,title,paras=p['overview']
     uses_title,items=p['uses']
@@ -144,11 +144,12 @@ def render(g,path):
     if p['key']=='quartz':
         body+=application_quartz_grades.render(p['lang'],'powder')
     rows=''.join('<tr>'+''.join(f'<{tag}'+(' scope="row"' if i==0 else '')+'>'+e(cell)+f'</{tag}>' for i,(tag,cell) in enumerate(zip(['th','td','td'],row)))+'</tr>' for row in p['parameters'])
-    body+=f'''<section class="ml-section app-grade-section" id="{'material-grades' if p['key']=='quartz' else 'technical-requirements'}"><div class="ml-container">
+    grade_section=f'''<section class="ml-section app-grade-section" id="{'material-grades' if p['key']=='quartz' else 'technical-requirements'}"><div class="ml-container">
       <div class="app-section-head" data-reveal>{heading('Thông số & đánh giá' if vi else 'Specification & evaluation',p['selection_title'])}<p>{e(p['selection_intro'])}</p></div>
       {application_quartz_grades.render(p['lang'],'grits') if p['key']=='quartz' else ''}
       <div class="app-selection-review" {'id="technical-requirements"' if p['key']=='quartz' else ''}><div class="app-table-wrap" tabindex="0" role="region" aria-label="{e(p['selection_title'])}"><table class="app-table"><caption>{e(p['selection_title'])}</caption><thead><tr>{''.join('<th scope="col">'+e(c)+'</th>' for c in p['columns'])}</tr></thead><tbody>{rows}</tbody></table></div></div>
       <div class="app-details">'''+''.join(f'<article data-reveal>{heading(eye,title,3)}<p>{e(copy)}</p></article>' for eye,title,copy in p['details'])+'</div></div></section>'
+    if p['key']=='quartz':body+=grade_section
     if p['key']=='power':
         body+=f'<section class="ml-section" id="bed-loading"><div class="ml-container app-intro"><div data-reveal>{heading("Plant requirements",p["loading_title"])}</div><div class="app-prose" data-reveal>{paragraphs(p["loading"])}</div></div></section>'
     body+=f'<section class="ml-section app-quality" id="quality-assurance"><div class="ml-container app-intro"><div data-reveal>{heading("Cơ sở nghiệm thu" if vi else "Acceptance basis",p["quality_title"],2)}<p>{e(p["quality_intro"])}</p></div><ol class="app-checks">'+''.join(f'<li data-reveal><h3>{e(title)}</h3><p>{e(copy)}</p></li>' for title,copy in p['quality'])+'</ol></div></section>'
