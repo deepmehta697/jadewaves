@@ -1822,9 +1822,9 @@ PRODUCT_VISUALS = {
         'alt': 'White polished pebble colour and finish reference',
     },
     "silica-sand": {
-        "hero": "/assets/silica-sand-samples.png",
-        "thumb": "/assets/silica-sand-samples.png",
-        "alt": "Silica sand size samples in laboratory trays",
+        "hero": "/assets/silica-sand-user-sample.jpg",
+        "thumb": "/assets/silica-sand-user-sample.jpg",
+        "alt": "Silica sand grains in a pale granular mound",
     },
     "silica-flour": {
         "hero": "/assets/silica-flour-visual.webp",
@@ -1832,9 +1832,9 @@ PRODUCT_VISUALS = {
         "alt": "Silica flour powder product image",
     },
     "quartz-sand-for-ceramics": {
-        "hero": "/assets/quartz-sand-detail-visual.webp",
-        "thumb": "/assets/quartz-lumps-3-visual.webp",
-        "alt": "Quartz sand and quartz mineral material detail",
+        "hero": "/assets/silica-sand-samples.png",
+        "thumb": "/assets/silica-sand-samples.png",
+        "alt": "Quartz sand, grits and powder sample references in trays",
     },
     "bentonite": {
         "hero": "/assets/bentonite/bentonite-clay.webp",

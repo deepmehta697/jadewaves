@@ -26,3 +26,6 @@
 screens contact remains in normal flow, so it cannot cover a field or a link. */
 @media(min-width:1101px){.rw-site .whatsapp-contact{width:44px;height:44px;padding:8px;right:8px;border-radius:50%;justify-content:center}.rw-site .whatsapp-contact span{display:none}}
 @media(max-width:1100px){.rw-site .whatsapp-contact{position:static;display:flex;width:max-content;height:44px;margin:1rem 5% 1rem auto;padding:.6rem 1rem;border-radius:2px;transform:none}.rw-site .whatsapp-contact span{display:inline;font-size:.8rem}}
+
+/* Application imagery follows the compact product card rhythm. */
+.coated-application-grid .pb-application-photo{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:12px;margin-bottom:20px}.steel-line .pb-application-photo{width:160px;aspect-ratio:1.6;object-fit:cover;border-radius:8px;margin-bottom:12px}.hdpe-product-content .pb-application-photo{max-width:640px}

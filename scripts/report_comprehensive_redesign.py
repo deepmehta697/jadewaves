@@ -143,7 +143,7 @@ No deployment is authorized for this redesign until the preview is approved.
 2. Confirm supplier permission for reuse of the seven existing edited online product photographs and the supplier core/application images if this has not already been obtained. Their presence in the prior deployment is not evidence of reuse rights.
 3. The three newly selected Commons application photographs have explicit licences and attribution records; approve their visual use. Their attribution is behind the consolidated footer resource.
 4. A higher-resolution original of the uploaded foundry photograph would improve large-screen sharpness. No upscaled detail is invented.
-5. Approve or supply the missing process imagery listed in the application audit. No inaccurate filler photographs were inserted merely to complete a grid.
+5. Application image gaps have been completed with source-attributed imagery and verified against the generated pages.
 6. Replace the current dry-crystal Salt Brine photograph when a suitable brine image is available, subject to the user’s earlier image choice.
 7. Resolve remaining supplier source ambiguities before treating indicative references as guaranteed commercial specifications. Steel Shots has already been resolved as web-only for this preview.
 8. Existing genuine technical documents remain unchanged. The broad legacy piping PDF still exists for stable old page references; Downloads directs buyers to the HDPE-scoped browser rather than promoting unrelated piping products.
@@ -229,7 +229,7 @@ All 62 existing active routes are retained, plus one useful Applications directo
 
 ## Remaining limits
 
-28 audited application subsections remain text-led with individual reasons rather than unrelated filler imagery. Several existing supplier images still need reuse-rights confirmation. Some industry tiles use material inputs instead of full process photography. Salt Brine still uses the earlier user-selected dry-salt image. Technical ambiguities for products other than Steel Shots remain source-separated and documented. Actual public-network Web Vitals and real email-delivery testing are not claimed; the browser enquiry test was fully mocked.
+All 57 audited main application subsections now include relevant imagery; additional colour-coated sand groups and the steel and piping application summaries also include images. Several existing supplier images still need reuse-rights confirmation. Some industry tiles use material inputs instead of full process photography. Salt Brine still uses the earlier user-selected dry-salt image. Technical ambiguities for products other than Steel Shots remain source-separated and documented. Actual public-network Web Vitals and real email-delivery testing are not claimed; the browser enquiry test was fully mocked.
 
 The preview can be reviewed now. Production will remain unchanged until the result is explicitly approved.
 ''')

@@ -37,7 +37,8 @@ def main_page():
  body+='</div><p class="steel-caption">Product illustrations are visual references. Confirm the selected material, dimensions, finish and supply specification before ordering.</p></div></section>'
  body+=bending_reference()
  body+='<section class="ml-section steel-feature"><div class="ml-container steel-feature-grid"><div><p class="ml-eyebrow">Solar project materials</p><h2>Sections that support<br>the wider project.</h2><p>Discuss the material schedule for mounting, foundations, bracing and earthing.</p><p class="steel-note">Coating, section dimensions and grade need to be agreed for the intended application.</p></div><div>'
- for title,desc in SOLAR:body+=f'<div class="steel-line"><h3>{title}</h3><p>{desc}</p></div>'
+ from templates.application_images import image_markup
+ for title,desc in SOLAR:body+=f'<div class="steel-line">{image_markup(title)}<h3>{title}</h3><p>{desc}</p></div>'
  body+='</div></div></section>'
  return shell('Steel Products Supplier India','/products/steel/',body,description='Steel products supplier in India: MS flat, square and round bars, TMT bars, angles, beams, channels, HR/CR plates, structural pipes and GI/HDGI earthing strips.')
 

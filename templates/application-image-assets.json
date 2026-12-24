@@ -1,0 +1,158 @@
+{
+  "drilling": {
+    "src": "/assets/applications/uses/drilling-application.jpg",
+    "alt": "Piling rig working at a construction site",
+    "width": 1000,
+    "height": 1333
+  },
+  "absorbent": {
+    "src": "/assets/applications/uses/absorbent-application.jpg",
+    "alt": "Granular cat litter in an absorbent tray",
+    "width": 1000,
+    "height": 664
+  },
+  "refractory": {
+    "src": "/assets/applications/uses/refractory-application.jpg",
+    "alt": "Refractory brick lining inside a metallurgical vessel",
+    "width": 1000,
+    "height": 1333
+  },
+  "epoxy": {
+    "src": "/assets/applications/uses/epoxy-application.jpg",
+    "alt": "Finished resin floor in an interior corridor",
+    "width": 1000,
+    "height": 1339
+  },
+  "terrazzo": {
+    "src": "/assets/applications/uses/terrazzo-application.jpg",
+    "alt": "Polished terrazzo aggregate floor",
+    "width": 1000,
+    "height": 750
+  },
+  "cement": {
+    "src": "/assets/applications/uses/cement-application.jpg",
+    "alt": "Rotary cement kiln at a production plant",
+    "width": 1000,
+    "height": 602
+  },
+  "concrete": {
+    "src": "/assets/applications/uses/concrete-application.jpg",
+    "alt": "Concrete batching plant with aggregate silos",
+    "width": 1000,
+    "height": 750
+  },
+  "exposed-concrete": {
+    "src": "/assets/applications/uses/exposed-concrete-application.jpg",
+    "alt": "Decorative concrete paving surface",
+    "width": 1000,
+    "height": 750
+  },
+  "grout": {
+    "src": "/assets/applications/uses/grout-application.jpg",
+    "alt": "Mortar being mixed for construction",
+    "width": 1000,
+    "height": 1333
+  },
+  "laboratory": {
+    "src": "/assets/applications/uses/laboratory-application.jpg",
+    "alt": "Laboratory glassware for formulation evaluation",
+    "width": 1000,
+    "height": 781
+  },
+  "paint": {
+    "src": "/assets/applications/uses/paint-application.jpg",
+    "alt": "Spray coating of an equipment panel in a paint booth",
+    "width": 1000,
+    "height": 693
+  },
+  "paper": {
+    "src": "/assets/applications/uses/paper-application.jpg",
+    "alt": "Paper production machinery with rollers",
+    "width": 1000,
+    "height": 667
+  },
+  "landscape": {
+    "src": "/assets/applications/uses/landscape-application.jpg",
+    "alt": "Raked gravel and stone landscape garden",
+    "width": 1000,
+    "height": 672
+  },
+  "engineered-stone": {
+    "src": "/assets/applications/uses/engineered-stone-application.jpg",
+    "alt": "Engineered stone kitchen countertop",
+    "width": 1000,
+    "height": 750
+  },
+  "filtration": {
+    "src": "/assets/applications/uses/filtration-application.jpg",
+    "alt": "Sand filtration beds in a water treatment plant",
+    "width": 1000,
+    "height": 667
+  },
+  "chemical": {
+    "src": "/assets/applications/uses/chemical-application.jpg",
+    "alt": "Industrial chemical processing plant with pipework",
+    "width": 1000,
+    "height": 667
+  },
+  "deicing": {
+    "src": "/assets/applications/uses/deicing-application.jpg",
+    "alt": "Winter road maintenance truck clearing a snowy road",
+    "width": 1000,
+    "height": 667
+  },
+  "rubber": {
+    "src": "/assets/applications/uses/rubber-application.jpg",
+    "alt": "Cross-section of an insulated electrical cable",
+    "width": 1000,
+    "height": 718
+  },
+  "wall": {
+    "src": "/assets/applications/uses/wall-application.jpg",
+    "alt": "Stone and glass aggregate wall finish",
+    "width": 1000,
+    "height": 750
+  },
+  "golf": {
+    "src": "/assets/applications/uses/golf-application.jpg",
+    "alt": "Golf course greens and fairways",
+    "width": 1000,
+    "height": 669
+  },
+  "aquarium": {
+    "src": "/assets/applications/uses/aquarium-application.jpg",
+    "alt": "Planted aquarium with decorative substrate",
+    "width": 1000,
+    "height": 768
+  },
+  "solar": {
+    "src": "/assets/applications/uses/solar-application.jpg",
+    "alt": "Metal support structure under a photovoltaic array",
+    "width": 1000,
+    "height": 750
+  },
+  "grading": {
+    "src": "/assets/applications/uses/grading-application.png",
+    "alt": "Particle size comparison and distribution graphic",
+    "width": 1000,
+    "height": 723
+  },
+  "plastics": {
+    "src": "/assets/applications/uses/plastics-application.png",
+    "alt": "Injection moulding equipment producing plastic components",
+    "width": 1000,
+    "height": 750
+  },
+  "softening": {
+    "src": "/assets/applications/uses/softening-application.jpg",
+    "alt": "Water-softening vessel and connecting pipework",
+    "width": 1000,
+    "height": 1333
+  },
+  "playground": {
+    "src": "/assets/applications/uses/playground-application.jpg",
+    "alt": "Rubber safety flooring tiles for playground use",
+    "width": 1000,
+    "height": 667
+  }
+}

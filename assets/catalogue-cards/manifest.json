@@ -1,19 +1,13 @@
 {
   "silica-sand": {
-    "source": "silica-sand-samples.png",
-    "approval": "existing product image",
+    "source": "silica-sand-user-sample.jpg",
+    "approval": "User supplied silica sand photograph, also approved for foundry-grade silica sand",
     "variants": [
       {
-        "path": "/assets/catalogue-cards/silica-sand-480.webp",
-        "width": 480,
-        "height": 480,
-        "bytes": 61300
-      },
-      {
-        "path": "/assets/catalogue-cards/silica-sand-960.webp",
-        "width": 960,
-        "height": 960,
-        "bytes": 174354
+        "path": "/assets/silica-sand-user-sample.jpg",
+        "width": 3999,
+        "height": 3890,
+        "bytes": 1969922
       }
     ]
   },
@@ -36,20 +30,20 @@
     ]
   },
   "quartz-sand-for-ceramics": {
-    "source": "quartz-sand-detail-visual.webp",
-    "approval": "existing product image",
+    "source": "silica-sand-samples.png",
+    "approval": "Existing silica sand photograph reassigned to quartz at user direction",
     "variants": [
       {
-        "path": "/assets/catalogue-cards/quartz-sand-for-ceramics-480.webp",
+        "path": "/assets/catalogue-cards/quartz-sand-grits-powder-480.webp",
         "width": 480,
         "height": 480,
-        "bytes": 21302
+        "bytes": 61300
       },
       {
-        "path": "/assets/catalogue-cards/quartz-sand-for-ceramics-960.webp",
+        "path": "/assets/catalogue-cards/quartz-sand-grits-powder-960.webp",
         "width": 960,
         "height": 960,
-        "bytes": 72366
+        "bytes": 174354
       }
     ]
   },

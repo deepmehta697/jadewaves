@@ -36,7 +36,8 @@ def buyer_questions(slug):
 def coated_applications():
     groups = json.loads((ROOT / 'templates/coated-applications.json').read_text())
     assert sum(len(group['items']) for group in groups) == 16
-    items = ''.join('<div><h3>' + escape(group['name']) + '</h3><ul>'
+    from templates.application_images import image_markup
+    items = ''.join('<div>' + image_markup(group['name']) + '<h3>' + escape(group['name']) + '</h3><ul>'
                     + ''.join('<li>' + escape(item) + '</li>' for item in group['items'])
                     + '</ul></div>' for group in groups)
     return ('<section class="coated-full-applications" id="applications" aria-labelledby="applications-heading">'

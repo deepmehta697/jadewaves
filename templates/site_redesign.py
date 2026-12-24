@@ -103,6 +103,8 @@ def downloads(renderer,catalogue):
  return renderer.document('Catalogues & Technical Downloads','/downloads/',content,seo_title='Product Catalogues, Parameter Sheets & Specifications | Jade Waves',description='Explore Jade Waves technical resources by product division: mineral parameter sheets, steel catalogue, HDPE fitting dimensions and specification requests.')
 
 def enhance(html,path):
+ from templates.application_images import apply
+ html=apply(html)
  """Shared shell only. Legal text and established product metadata stay intact."""
  html=html.replace('Before you need us, know us.','Know us before you need us.')
  html=html.replace('href="/industries/foundry-casting/">Applications','href="/industries/">Applications')
