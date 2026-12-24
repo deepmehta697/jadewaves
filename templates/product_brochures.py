@@ -55,7 +55,7 @@ def related(g,key,preferred=None):
  legacy='<a class="pb-category-link" href="/products/#decorative-range">All surface &amp; landscape products ↗</a>' if cat=='surface-landscape-aggregates' else ''
  return section('related-products','Compare related products.',catalogue_cards.grid(g,selected,'related-products',3)+'<a class="pb-category-link" href="'+six_divisions.category_url(cat)+'">Explore the complete category ↗</a>'+legacy+more,'pb-related')
 def table(group):
- return '<div class="pb-table-block"><h3>'+e(group['title'])+'</h3><div class="pb-table-scroll" role="region" tabindex="0" aria-label="'+e(group['title'])+'"><table><thead><tr>'+''.join('<th scope="col">'+e(x)+'</th>' for x in group['headers'])+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<'+('th scope="row"' if i==0 else 'td')+'>'+e(str(x)).replace('\n','<br>')+'</'+('th' if i==0 else 'td')+'>' for i,x in enumerate(row))+'</tr>' for row in group['rows'])+'</tbody></table></div>'+('<p class="pb-table-note">'+e(group['note'])+'</p>' if group.get('note') else '')+'</div>'
+ return '<div class="pb-table-block"><h3>'+e(group['title'])+'</h3><div class="pb-table-scroll" role="region" tabindex="0" aria-label="'+e(group['title'])+'"><table><thead><tr>'+''.join('<th scope="col">'+e(x)+'</th>' for x in group['headers'])+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<'+('th scope="row"' if i==0 else 'td')+'>'+e(str(x)).replace('\n','<br>')+'</'+('th' if i==0 else 'td')+'>' for i,x in enumerate(row))+'</tr>' for row in group['rows'])+'</tbody></table></div>'+'</div>'
 APPLICATION_PHOTOS={
  'foundry':('/assets/product-brochures/foundry-casting-cleaning.webp','Large casting at an industrial blast-cleaning cabinet'),
  'descaling':('/assets/product-brochures/steel-descaling.webp','Steel plate at an industrial descaling line'),
@@ -101,15 +101,12 @@ def new_content(g,key):
  spec_groups=d['specifications'] or d['grades'][:1]
  spec='<div class="pb-spec-groups pb-spec-groups--'+str(len(spec_groups))+'">'+''.join(table(x) for x in spec_groups)+'</div>' if spec_groups else ''
  if not spec:spec='<p>Grade-specific properties are listed in the selection tables below.</p>'
- spec+='<p class="pb-table-note">Published technical references. Confirm the selected grade, current technical sheet and acceptance limits before ordering.</p><div class="pb-document-request"><div><h3>Grade-specific technical documentation</h3><p>Request the applicable parameter sheet, safety information and test references for the proposed material.</p></div>'+action('Request Technical Data Sheet','TDS')+'</div>'
+ spec+='<div class="pb-document-request"><div><h3>Grade-specific technical documentation</h3><p>Request the applicable parameter sheet, safety information and test references for the proposed material.</p></div>'+action('Request Technical Data Sheet','TDS')+'</div>'
  preferred=['steel-grit','steel-cut-wire-shots','glass-beads','copper-slag'] if key=='steel-shots' else None
  application=application_cards(key)
- if 'steel' in key:application+='<p class="pb-table-note">Controlled shot peening requires a separately qualified grade and process. General blast-cleaning media are not automatically suitable.</p>'
  application+='<a href="/industries/'+('foundry-casting' if key=='resin-coated-sand' else 'abrasive-blasting-surface-preparation')+'/">Review application and evaluation guidance ↗</a>'
- grades=''.join(table(x) for x in (d['grades'] if d['specifications'] else d['grades'][1:])+d['sizes'])+'<p>'+e(p['selection'])+'</p>'
- if d['standards']:grades+='<details class="pb-standards"><summary>Technical standards to specify</summary><p>'+e(' · '.join(d['standards']))+'</p><p>These are published reference designations to discuss. Compliance, applicable edition, test scope and any grade-specific qualification must be agreed separately; this is not a certification claim.</p></details>'
+ grades=''.join(table(x) for x in (d['grades'] if d['specifications'] else d['grades'][1:])+d['sizes'])
  packing=('<ul class="pb-packing-list">'+''.join('<li>'+e(x)+'</li>' for x in d['packing'])+'</ul><p>Confirm the packing format, pallet arrangement, destination and shipment requirements for the selected grade.</p>') if d['packing'] else '<p>Share quantity, required packing format, destination and handling requirements. Packing details are agreed for the selected grade.</p>'
- packing+=''.join('<p class="pb-table-note">'+e(n)+'</p>' for n in d['notes'])
  faq=''.join('<details class="ml-faq"><summary>'+e(q)+'</summary><p>'+e(a)+'</p></details>' for q,a in p['faq'])
  body=hero(g,key,name,name+' Supplier from India',copy,apps,record['categories'][0])+nav([('overview','Overview'),('specification','Specifications'),('applications','Applications'),('grade-selection','Grade Selection'),('quality','Quality'),('packaging','Packaging')])
  body+=section('specification','Technical specifications.',spec)+section('applications','Industrial applications.',application)+section('grade-selection','Grades & size selection.',grades)+quality()+section('packaging','Packaging & export.',packing)+section('buyer-faq','Procurement questions.',faq)+related(g,key,preferred)
