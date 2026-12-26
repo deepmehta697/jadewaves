@@ -23,10 +23,13 @@ class Markup(HTMLParser):
 class HomepageQualificationTests(unittest.TestCase):
     def test_photography_has_one_eager_frame_and_real_local_responsive_candidates(self):
         tags = Markup(site.render_homepage()).tags
-        hero = next(a for t,a in tags if t=='img' and a.get('class')=='rw-hero-image')
+        hero = next(a for t,a in tags if t=='img' and a.get('class')=='mh-image')
         self.assertEqual(hero.get('fetchpriority'),'high')
-        self.assertNotIn('loading',hero)
+        self.assertEqual(hero.get('loading'),'eager')
         self.assertTrue((ROOT/hero['src']).is_file())
+        for candidate in hero['srcset'].split(','):
+            self.assertTrue((ROOT/candidate.strip().split()[0]).is_file())
+        self.assertEqual((hero['width'],hero['height']),('1942','809'))
         self.assertFalse(any('data-hero-slide' in a for _,a in tags))
 
     def test_jade_waves_is_the_supplier_being_evaluated(self):

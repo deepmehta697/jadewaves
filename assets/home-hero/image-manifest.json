@@ -1,0 +1,38 @@
+{
+  "master": "materials-master.png",
+  "width": 1942,
+  "height": 809,
+  "sha256": "192e06aaca429038aeb9325dbb3d5a8981848cfc011f35851e42419895691ba9",
+  "variants": [
+    {
+      "src": "/assets/home-hero/materials-640.webp",
+      "width": 640,
+      "height": 267,
+      "bytes": 32492
+    },
+    {
+      "src": "/assets/home-hero/materials-960.webp",
+      "width": 960,
+      "height": 400,
+      "bytes": 70548
+    },
+    {
+      "src": "/assets/home-hero/materials-1280.webp",
+      "width": 1280,
+      "height": 533,
+      "bytes": 122070
+    },
+    {
+      "src": "/assets/home-hero/materials-1600.webp",
+      "width": 1600,
+      "height": 667,
+      "bytes": 183218
+    },
+    {
+      "src": "/assets/home-hero/materials-1942.webp",
+      "width": 1942,
+      "height": 809,
+      "bytes": 257608
+    }
+  ]
+}
