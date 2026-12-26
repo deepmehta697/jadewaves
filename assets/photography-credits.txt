@@ -244,3 +244,23 @@ Author: Stilfehler
 Source: https://commons.wikimedia.org/wiki/File:Countertop_Material_in_California_03.jpg
 Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
 Responsive WebP resize; CSS top crop excludes retail labels. Tile-format material sample, not a claim of supplied finished tiles.
+
+INDUSTRY APPLICATION PHOTOGRAPHY — UPDATED SELECTION
+
+industry-ship-repair — File:Ship-in-drydock Lloydwerft-Bremerhaven hg.jpg
+Author: Hannes Grobe
+Source: https://commons.wikimedia.org/wiki/File%3AShip-in-drydock_Lloydwerft-Bremerhaven_hg.jpg
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+Resized to responsive WebP derivatives; CSS display crop. Representative application, not a Jade Waves-owned project or facility.
+
+industry-abrasive-blasting — File:Sabbiatura.JPG
+Author: Ancar
+Source: https://commons.wikimedia.org/wiki/File%3ASabbiatura.JPG
+Licence: Public domain
+Resized to responsive WebP derivatives; CSS display crop. Representative application, not a Jade Waves-owned project or facility.
+
+industry-construction-infrastructure — File:Concrete Panel Installation Up Close (19098888034).jpg
+Author: MassDOT
+Source: https://commons.wikimedia.org/wiki/File%3AConcrete_Panel_Installation_Up_Close_%2819098888034%29.jpg
+Licence: Public domain
+Resized to responsive WebP derivatives; CSS display crop. Representative application, not a Jade Waves-owned project or facility.

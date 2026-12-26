@@ -622,5 +622,83 @@
         "bytes": 132574
       }
     ]
+  },
+  "industry-ship-repair": {
+    "source": "reports/portfolio-refinement/industry-replacements/ship-drydock.jpg",
+    "width": 1920,
+    "height": 1278,
+    "original_bytes": 658934,
+    "variants": [
+      {
+        "src": "/assets/refinement/industry-ship-repair-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 29350
+      },
+      {
+        "src": "/assets/refinement/industry-ship-repair-960.webp",
+        "width": 960,
+        "height": 639,
+        "bytes": 107696
+      },
+      {
+        "src": "/assets/refinement/industry-ship-repair-1600.webp",
+        "width": 1600,
+        "height": 1065,
+        "bytes": 335100
+      }
+    ]
+  },
+  "industry-abrasive-blasting": {
+    "source": "reports/portfolio-refinement/industry-replacements/blasting-worker.jpg",
+    "width": 1920,
+    "height": 2888,
+    "original_bytes": 463543,
+    "variants": [
+      {
+        "src": "/assets/refinement/industry-abrasive-blasting-480.webp",
+        "width": 480,
+        "height": 722,
+        "bytes": 18660
+      },
+      {
+        "src": "/assets/refinement/industry-abrasive-blasting-960.webp",
+        "width": 960,
+        "height": 1444,
+        "bytes": 46512
+      },
+      {
+        "src": "/assets/refinement/industry-abrasive-blasting-1600.webp",
+        "width": 1600,
+        "height": 2407,
+        "bytes": 103722
+      }
+    ]
+  },
+  "industry-construction-infrastructure": {
+    "source": "reports/portfolio-refinement/industry-replacements/bridge-construction.jpg",
+    "width": 1920,
+    "height": 1440,
+    "original_bytes": 553059,
+    "variants": [
+      {
+        "src": "/assets/refinement/industry-construction-infrastructure-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 40704
+      },
+      {
+        "src": "/assets/refinement/industry-construction-infrastructure-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 126624
+      },
+      {
+        "src": "/assets/refinement/industry-construction-infrastructure-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 261200
+      }
+    ]
   }
 }
