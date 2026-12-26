@@ -81,7 +81,7 @@
     main.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth" });
   });
 
-  const menuFocusables = () => [...mobileMenu.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]')]
+  const menuFocusables = () => [...mobileMenu.querySelectorAll('a[href], button:not([disabled]), summary, [tabindex="0"]')]
     .filter((node) => !node.hidden && node.getClientRects().length);
   const setBackgroundInert = () => {
     let branch = mobileMenu;

@@ -9,7 +9,7 @@ class CompactForms(unittest.TestCase):
   self.assertTrue(forms)
   for form in forms:
    visible=[n for n in form.walk() if n.tag in {'input','textarea','select'} and n.attrs.get('type')!='hidden' and not any(a.tag=='details' for a in n.ancestors())]
-   self.assertEqual(len(visible),4)
+   self.assertEqual({n.attrs.get('name') for n in visible},{'name','company','email','notes','request_type'})
    self.assertEqual({n.attrs.get('name') for n in visible if 'required' in n.attrs},{'name','email'})
    self.assertEqual(len([n for n in form.walk() if n.tag=='details' and 'data-quotation-details' in n.attrs]),1)
    self.assertIn('data-recaptcha-configured',form.attrs)

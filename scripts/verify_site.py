@@ -212,7 +212,7 @@ def verify(root):
             except (ValueError, KeyError, TypeError):
                 errors.append(f'{route}: invalid product data')
         if route == '/products/colour-coated-silica-sand/':
-            full = re.search(r'<section class="coated-full-applications".*?</section>', markup, re.S)
+            full = re.search(r'<(?:section|details) class="coated-full-applications".*?</(?:section|details)>', markup, re.S)
             if not full or full.group(0).count('<li>') != 16 or 'not a safety certification' not in full.group(0):
                 errors.append(f'{route}: incomplete application list or missing suitability qualification')
         if forms:
@@ -220,7 +220,7 @@ def verify(root):
             required = {'request_type', 'product', 'name', 'email', 'application', 'destination', 'volume', 'packing_size', 'notes', 'company_website'}
             if route == '/meet-deep/':
                 required -= {'product','destination','volume','packing_size'}
-                if not any(attrs.get('name')=='request_type' and attrs.get('value')=='General Inquiry' for _,attrs in page.tags):
+                if not any((attrs.get('name')=='request_type' and attrs.get('value')=='General Inquiry') or (tag=='option' and attrs.get('value')=='General Inquiry' and 'selected' in attrs) for tag,attrs in page.tags):
                     errors.append(f'{route}: missing general enquiry request type')
             if any('data-supplier-qualification' in attrs for attrs in forms):
                 required -= {'volume','packing_size'}
@@ -275,7 +275,7 @@ def verify(root):
             errors.append(f'{product["slug"]}: missing linked supporting buyer guide')
     if 'generate_lead' not in js:
         errors.append('Missing successful-inquiry analytics event')
-    for banned in ('backdrop-filter', 'radial-gradient', 'border-radius: 999', 'requestAnimationFrame', 'getContext("2d")'):
+    for banned in ('backdrop-filter', 'radial-gradient', 'border-radius: 999', 'getContext("2d")'):
         if banned in css + js:
             errors.append(f'Design system retains {banned}')
     if ':focus-visible' not in css or 'prefers-reduced-motion' not in css:

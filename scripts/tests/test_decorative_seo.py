@@ -82,7 +82,7 @@ class DecorativeSEOTests(unittest.TestCase):
 
     def test_sitemap_has_49_pages_and_130_actual_product_photos(self):
         entries = self.sitemap.findall('s:url', self.ns)
-        self.assertEqual(len(entries), 63)
+        self.assertEqual(len(entries), 64)
         photos = self.sitemap.findall('s:url/i:image/i:loc', self.ns)
         self.assertEqual(len(photos), 130)
         self.assertEqual(len({n.text for n in photos}), 130)

@@ -18,7 +18,7 @@ The required H2s follow the reviewed sequence on each English page, including th
 
 **Opening paragraph:** Silica sand for power plants, with boiler bed silica sand evaluated against your CFB or fluidized bed boiler requirements.
 
-**Generated HTML SHA-256:** `20b937d783302a0a8414b1ce94dd683cfd4fc134753b285beb1cddbf27a73e1a`
+**Generated HTML SHA-256:** `2caa11d69fa4ce079400fe2f073110a843a46286e03050dfeea462e069a463bd`
 
 ### Actual H2/H3 hierarchy
 
@@ -27,9 +27,6 @@ The required H2s follow the reviewed sequence on each English page, including th
 - H3: Silica sand for CFB boilers
 - H3: Fluidized bed boiler sand
 - H3: CFB boiler bed material
-- H2: Boiler Bed Sand Specifications
-- H3: Specify a distribution, not just a mesh name.
-- H3: Read the chemistry in its operating context.
 - H2: Initial Bed Loading and Bed Material Replenishment
 - H2: Quality Assurance and Material Evaluation
 - H3: Reference review
@@ -53,13 +50,12 @@ The required H2s follow the reviewed sequence on each English page, including th
 | Keyword | Role | Verified placements | Body sections | FAQ coverage |
 | --- | --- | --- | --- | --- |
 | Silica sand for power plants | Primary | URL; SEO title; H1; opening paragraph; body copy; incoming anchor | Boiler Bed Silica Sand for Industrial Power Generation (#overview); Hero; Supplying Silica Sand to Power Plants in the Philippines (#destination) | — |
-| Boiler bed silica sand | Primary | opening paragraph; h2: Boiler Bed Silica Sand for Industrial Power Generation; body copy | Boiler Bed Sand Specifications (#technical-requirements); Boiler Bed Silica Sand for Industrial Power Generation (#overview); Frequently Asked Questions (#application-faq); Hero | Is all boiler bed silica sand suitable for every power plant? |
+| Boiler bed silica sand | Primary | opening paragraph; h2: Boiler Bed Silica Sand for Industrial Power Generation; body copy | Boiler Bed Silica Sand for Industrial Power Generation (#overview); Frequently Asked Questions (#application-faq); Hero | Is all boiler bed silica sand suitable for every power plant? |
 | Silica sand for CFB boilers | Supporting | h3: Silica sand for CFB boilers | — | — |
 | Boiler bed material supplier | Supporting | body copy | Your Boiler Bed Material Supply Partner from India (#supply-partner) | — |
 | CFB boiler bed material | Supporting | h3: CFB boiler bed material; body copy | Silica Sand for CFB and Fluidized Bed Boilers | Can you evaluate a requirement for CFB boiler bed material? |
 | Fluidized bed boiler sand | Supporting | h3: Fluidized bed boiler sand; body copy | Silica Sand for CFB and Fluidized Bed Boilers | — |
 | Silica sand for thermal power plants | Supporting | body copy | Boiler Bed Silica Sand for Industrial Power Generation (#overview) | — |
-| Boiler bed sand specifications | Supporting | h2: Boiler Bed Sand Specifications; body copy | Boiler Bed Sand Specifications (#technical-requirements) | — |
 | Boiler bed material replenishment | Supporting | body copy | Initial Bed Loading and Bed Material Replenishment (#bed-loading) | — |
 | Silica sand for power plants in the Philippines | Supporting | body copy | Supplying Silica Sand to Power Plants in the Philippines (#destination) | — |
 
@@ -74,10 +70,16 @@ Alt text describes the pictured material, process or setting accurately. Exact t
 
 ### Incoming internal links
 
+- `products/silica-sand/index.html` → “Power Plants”
 - `products/silica-sand/index.html` → “Silica sand for power plants and boiler bed evaluation”
 - `products/silica-sand/index.html` → “Silica sand for power plants: boiler bed evaluation ↗”
+- `products/quartz-sand-for-ceramics/index.html` → “Power Plants”
+- `products/feldspar/index.html` → “Power Plants”
+- `products/kaolin--china-clay/index.html` → “Power Plants”
+- `blog/silica-sand-exporter-from-india/index.html` → “Power Plants”
 - `blog/silica-sand-exporter-from-india/index.html` → “Silica sand for power plants: boiler bed evaluation ↗”
 - `blog/silica-sand-exporter-from-india/index.html` → “Silica sand for power plants and boiler bed evaluation”
+- `blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html` → “Power Plants”
 
 ### Actual technical FAQs
 
@@ -87,6 +89,7 @@ Alt text describes the pictured material, process or setting accurately. Exact t
 - **How should replenishment supply be planned?** Share your expected consumption, inventory buffer, procurement window and discharge port. Supply quantity, packing and timing are confirmed for the particular requirement; consumption is determined by your plant.
 - **Can a Philippine buyer request a sample before placing an order?** Yes, you can request sample evaluation. Sample availability, quantity, identification, testing scope, delivery arrangements and any charges must be agreed first.
 - **Do your published references certify boiler performance?** No. They provide material information for review. Boiler suitability, lot-specific acceptance and any required testing must be agreed separately.
+- **Have an immediate requirement? Add quotation details (optional)**
 
 ### Geographic targeting
 
@@ -106,7 +109,7 @@ International boiler application intent; a dedicated Philippines section address
 
 **Opening paragraph:** Quartz sand for ceramics and quartz sand for tiles, supplied from India with grade selection guided by your formulation and firing trials.
 
-**Generated HTML SHA-256:** `94a15b17079afd4044391458173a334a85c7dea1ffb14768cbb054b248044211`
+**Generated HTML SHA-256:** `acdd33ee9e51f62848043bf76840b2dc57a32b13404ea812e1c5b20610ee75a4`
 
 ### Actual H2/H3 hierarchy
 
@@ -155,7 +158,7 @@ International boiler application intent; a dedicated Philippines section address
 
 | Image | Alt text |
 | --- | --- |
-| assets/applications/ceramic-forming-sevres-application-reference-1200.webp | Ceramic forming at the Sèvres Grand Atelier in France |
+| assets/refinement/ceramics-960.webp | Thiết bị sản xuất gạch men và giá xếp lò nung |
 | assets/applications/quartz-powder-150-325.webp | Quartz powder sample for 150 and 325 mesh references |
 | assets/applications/quartz-premium-01-04.webp | Premium quartz grits sample, 0.1–0.4 mm |
 | assets/applications/quartz-premium-03-07.webp | Premium quartz grits sample, 0.3–0.7 mm |
@@ -167,12 +170,18 @@ Alt text describes the pictured material, process or setting accurately. Exact t
 
 ### Incoming internal links
 
+- `products/silica-sand/index.html` → “Ceramics & Sanitaryware”
+- `products/quartz-sand-for-ceramics/index.html` → “Ceramics & Sanitaryware”
 - `products/quartz-sand-for-ceramics/index.html` → “Quartz sand for ceramics and tiles: evaluation and firing requirements”
 - `products/quartz-sand-for-ceramics/index.html` → “Quartz sand for ceramics and tiles: specifications and evaluation ↗”
+- `products/feldspar/index.html` → “Ceramics & Sanitaryware”
 - `products/feldspar/index.html` → “Quartz sand for ceramics and tiles”
 - `products/feldspar/index.html` → “Quartz sand for ceramics and tiles: specifications and evaluation ↗”
+- `products/kaolin--china-clay/index.html` → “Ceramics & Sanitaryware”
 - `products/kaolin--china-clay/index.html` → “Quartz sand for ceramics and tile formulations”
 - `products/kaolin--china-clay/index.html` → “Quartz sand for ceramics and tiles: specifications and evaluation ↗”
+- `blog/silica-sand-exporter-from-india/index.html` → “Ceramics & Sanitaryware”
+- `blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html` → “Ceramics & Sanitaryware”
 - `blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html` → “Quartz sand for ceramics and tiles: specifications and evaluation ↗”
 - `blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html` → “Quartz sand for ceramics and tiles: evaluation and firing requirements”
 
@@ -184,6 +193,7 @@ Alt text describes the pictured material, process or setting accurately. Exact t
 - **Does a whiteness value guarantee the colour of porcelain tiles?** No. Incoming colour measurements depend on the method and sample preparation. Fired colour also depends on the complete body or glaze and the firing cycle.
 - **Can Vietnamese manufacturers request samples from India?** You can request an evaluation sample. Availability, quantity, identification, delivery and any testing or charges are agreed for the selected material before dispatch.
 - **Can I discuss feldspar and kaolin alongside quartz?** Yes. Send separate requirements for these complementary materials. Their suitability and commercial details are confirmed individually.
+- **Have an immediate requirement? Add quotation details (optional)**
 
 ### Geographic targeting
 
@@ -203,7 +213,7 @@ International ceramics/tile application intent; a dedicated Vietnam section cove
 
 **Opening paragraph:** Cát thạch anh cho gốm sứ và cát thạch anh cho gạch men từ Ấn Độ, lựa chọn theo phối liệu và kết quả thử nghiệm nung.
 
-**Generated HTML SHA-256:** `7ab521b5b62bb9b9bfa03011ae314190d888d1cacd090f1ecd7fb300bf1677e6`
+**Generated HTML SHA-256:** `e4a76813b4187ad2310902a706f55be0a80d77cdcdbd604b3d889b18381ab436`
 
 ### Actual H2/H3 hierarchy
 
@@ -252,7 +262,7 @@ International ceramics/tile application intent; a dedicated Vietnam section cove
 
 | Image | Alt text |
 | --- | --- |
-| assets/applications/ceramic-forming-sevres-application-reference-1200.webp | Tạo hình gốm tại xưởng Grand Atelier ở Sèvres, Pháp |
+| assets/refinement/ceramics-960.webp | Thiết bị sản xuất gạch men và giá xếp lò nung |
 | assets/applications/quartz-powder-150-325.webp | Mẫu bột thạch anh cho các lựa chọn 150 và 325 mesh |
 | assets/applications/quartz-premium-01-04.webp | Mẫu hạt thạch anh cao cấp, cỡ 0.1–0.4 mm |
 | assets/applications/quartz-premium-03-07.webp | Mẫu hạt thạch anh cao cấp, cỡ 0.3–0.7 mm |
@@ -274,6 +284,7 @@ Alt text describes the pictured material, process or setting accurately. Exact t
 - **Độ trắng nguyên liệu có bảo đảm màu gạch porcelain không?** Không. Phép đo màu nguyên liệu phụ thuộc phương pháp và chuẩn bị mẫu. Màu sau nung còn phụ thuộc toàn bộ phối liệu xương hoặc men và chu trình nung.
 - **Nhà sản xuất Việt Nam có thể đề nghị mẫu từ Ấn Độ không?** Có thể đề nghị mẫu đánh giá. Khả năng cung cấp, lượng mẫu, mã nhận diện, giao nhận, thử nghiệm và chi phí nếu có phải được thống nhất trước khi gửi.
 - **Có thể trao đổi feldspar và kaolin cùng với thạch anh không?** Có. Hãy gửi yêu cầu riêng cho các nguyên liệu bổ trợ này. Độ phù hợp và điều kiện thương mại được xác nhận cho từng loại.
+- **Thêm thông tin báo giá (không bắt buộc)**
 
 ### Geographic targeting
 

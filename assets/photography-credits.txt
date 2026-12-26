@@ -216,3 +216,31 @@ Author: Shree Adinath Enterprises
 Source: https://commons.wikimedia.org/wiki/File%3ARubber_tiles.jpg
 Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
 Changes: Wikimedia thumbnail size; website CSS crop. Adaptations follow the same licence.
+
+PORTFOLIO REFINEMENT — REPRESENTATIVE PROCESS PHOTOGRAPHY
+
+glass — File:Float Glass Unloading.jpg
+Author: ICAPlants
+Source: https://commons.wikimedia.org/wiki/File%3AFloat_Glass_Unloading.jpg
+Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+Resized to responsive WebP derivatives; CSS display crop. Representative process, not Jade Waves premises.
+
+tiles — File:Production facility for making ceramic tile in Long Beach, CA.jpg
+Author: Matt Harris
+Source: https://commons.wikimedia.org/wiki/File%3AProduction_facility_for_making_ceramic_tile_in_Long_Beach%2C_CA.jpg
+Licence: Public domain
+Resized to responsive WebP derivatives; CSS display crop. Representative process, not Jade Waves premises.
+
+TILE APPLICATION PHOTOGRAPHY — PREVIEW REFINEMENT
+
+Ceramic tile displays — File:Design Tiles Showroom.jpg
+Author: Design Tiles
+Source: https://commons.wikimedia.org/wiki/File:Design_Tiles_Showroom.jpg
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Responsive WebP resize; CSS crop. Shows finished tile displays, not a Jade Waves facility.
+
+Engineered quartz sample panel — File:Countertop Material in California 03.jpg
+Author: Stilfehler
+Source: https://commons.wikimedia.org/wiki/File:Countertop_Material_in_California_03.jpg
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Responsive WebP resize; CSS top crop excludes retail labels. Tile-format material sample, not a claim of supplied finished tiles.

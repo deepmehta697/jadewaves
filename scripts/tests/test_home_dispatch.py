@@ -14,7 +14,7 @@ class HomeDispatchTests(unittest.TestCase):
         html = site.render_homepage()
         process = html.split('id="process"', 1)[1].split('</section>', 1)[0]
         self.assertEqual(process.count('<li>'), 4)
-        for step in ('Share Your Requirements', 'Identify the Right Product', 'Evaluate Samples and Technical References', 'Qualify Jade Waves as Your Supplier'):
+        for step in ('Share Your Requirements', 'Identify the Right Material', 'Evaluate Our Samples', 'Qualify Jade Waves as a Potential Supplier'):
             self.assertIn('<h3>'+step+'</h3>', process)
         self.assertNotIn('<img ', process)
         self.assertNotIn('packing-area', html)

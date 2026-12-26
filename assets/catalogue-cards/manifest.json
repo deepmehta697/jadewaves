@@ -4,10 +4,16 @@
     "approval": "User supplied silica sand photograph, also approved for foundry-grade silica sand",
     "variants": [
       {
-        "path": "/assets/silica-sand-user-sample.jpg",
-        "width": 3999,
-        "height": 3890,
-        "bytes": 1969922
+        "path": "/assets/refinement/silica-sand-480.webp",
+        "width": 480,
+        "height": 467,
+        "bytes": 31004
+      },
+      {
+        "path": "/assets/refinement/silica-sand-960.webp",
+        "width": 960,
+        "height": 934,
+        "bytes": 135726
       }
     ]
   },

@@ -1,0 +1,626 @@
+{
+  "hero": {
+    "source": "assets/homepage-photography/bulk-bags-1920.webp",
+    "width": 1920,
+    "height": 1080,
+    "original_bytes": 179680,
+    "variants": [
+      {
+        "src": "/assets/refinement/hero-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 14376
+      },
+      {
+        "src": "/assets/refinement/hero-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 51582
+      },
+      {
+        "src": "/assets/refinement/hero-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 121514
+      }
+    ]
+  },
+  "glass": {
+    "source": "reports/portfolio-refinement/photo-candidates/glass.jpg",
+    "width": 1920,
+    "height": 1440,
+    "original_bytes": 796833,
+    "variants": [
+      {
+        "src": "/assets/refinement/glass-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 54526
+      },
+      {
+        "src": "/assets/refinement/glass-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 168552
+      },
+      {
+        "src": "/assets/refinement/glass-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 403688
+      }
+    ]
+  },
+  "ceramics": {
+    "source": "reports/portfolio-refinement/tile-replacements/tile-showroom.jpg",
+    "width": 1920,
+    "height": 1280,
+    "original_bytes": 665479,
+    "variants": [
+      {
+        "src": "/assets/refinement/ceramic-tile-display-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23570
+      },
+      {
+        "src": "/assets/refinement/ceramic-tile-display-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 93406
+      },
+      {
+        "src": "/assets/refinement/ceramic-tile-display-1600.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 337048
+      }
+    ]
+  },
+  "silica-sand": {
+    "source": "assets/silica-sand-user-sample.jpg",
+    "width": 3999,
+    "height": 3890,
+    "original_bytes": 1969922,
+    "variants": [
+      {
+        "src": "/assets/refinement/silica-sand-480.webp",
+        "width": 480,
+        "height": 467,
+        "bytes": 31004
+      },
+      {
+        "src": "/assets/refinement/silica-sand-960.webp",
+        "width": 960,
+        "height": 934,
+        "bytes": 135726
+      },
+      {
+        "src": "/assets/refinement/silica-sand-1600.webp",
+        "width": 1600,
+        "height": 1556,
+        "bytes": 353226
+      }
+    ]
+  },
+  "application-drilling": {
+    "source": "assets/applications/uses/drilling-application.jpg",
+    "width": 1280,
+    "height": 1707,
+    "original_bytes": 1074944,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-drilling-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 128182
+      },
+      {
+        "src": "/assets/refinement/application-drilling-960.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 509488
+      }
+    ]
+  },
+  "application-absorbent": {
+    "source": "assets/applications/uses/absorbent-application.jpg",
+    "width": 1280,
+    "height": 850,
+    "original_bytes": 208870,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-absorbent-480.webp",
+        "width": 480,
+        "height": 319,
+        "bytes": 18712
+      },
+      {
+        "src": "/assets/refinement/application-absorbent-960.webp",
+        "width": 960,
+        "height": 638,
+        "bytes": 70182
+      }
+    ]
+  },
+  "application-refractory": {
+    "source": "assets/applications/uses/refractory-application.jpg",
+    "width": 1200,
+    "height": 1600,
+    "original_bytes": 801707,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-refractory-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 61692
+      },
+      {
+        "src": "/assets/refinement/application-refractory-960.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 229820
+      }
+    ]
+  },
+  "application-epoxy": {
+    "source": "assets/applications/uses/epoxy-application.jpg",
+    "width": 1280,
+    "height": 1714,
+    "original_bytes": 472447,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-epoxy-480.webp",
+        "width": 480,
+        "height": 643,
+        "bytes": 16532
+      },
+      {
+        "src": "/assets/refinement/application-epoxy-960.webp",
+        "width": 960,
+        "height": 1286,
+        "bytes": 141868
+      }
+    ]
+  },
+  "application-terrazzo": {
+    "source": "assets/applications/uses/terrazzo-application.jpg",
+    "width": 1280,
+    "height": 960,
+    "original_bytes": 349915,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-terrazzo-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 44936
+      },
+      {
+        "src": "/assets/refinement/application-terrazzo-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 151476
+      }
+    ]
+  },
+  "application-cement": {
+    "source": "assets/applications/uses/cement-application.jpg",
+    "width": 1222,
+    "height": 736,
+    "original_bytes": 399708,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-cement-480.webp",
+        "width": 480,
+        "height": 289,
+        "bytes": 23026
+      },
+      {
+        "src": "/assets/refinement/application-cement-960.webp",
+        "width": 960,
+        "height": 578,
+        "bytes": 72618
+      }
+    ]
+  },
+  "application-concrete": {
+    "source": "assets/applications/uses/concrete-application.jpg",
+    "width": 1280,
+    "height": 960,
+    "original_bytes": 303546,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-concrete-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 28018
+      },
+      {
+        "src": "/assets/refinement/application-concrete-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 106764
+      }
+    ]
+  },
+  "application-exposed-concrete": {
+    "source": "assets/applications/uses/exposed-concrete-application.jpg",
+    "width": 1280,
+    "height": 960,
+    "original_bytes": 427518,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-exposed-concrete-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 35936
+      },
+      {
+        "src": "/assets/refinement/application-exposed-concrete-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 195778
+      }
+    ]
+  },
+  "application-grout": {
+    "source": "assets/applications/uses/grout-application.jpg",
+    "width": 1280,
+    "height": 1707,
+    "original_bytes": 709850,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-grout-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 88248
+      },
+      {
+        "src": "/assets/refinement/application-grout-960.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 339488
+      }
+    ]
+  },
+  "application-laboratory": {
+    "source": "assets/applications/uses/laboratory-application.jpg",
+    "width": 1024,
+    "height": 800,
+    "original_bytes": 49055,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-laboratory-480.webp",
+        "width": 480,
+        "height": 375,
+        "bytes": 9818
+      },
+      {
+        "src": "/assets/refinement/application-laboratory-960.webp",
+        "width": 960,
+        "height": 750,
+        "bytes": 27850
+      }
+    ]
+  },
+  "application-paint": {
+    "source": "assets/applications/uses/paint-application.jpg",
+    "width": 1280,
+    "height": 886,
+    "original_bytes": 216465,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-paint-480.webp",
+        "width": 480,
+        "height": 332,
+        "bytes": 23372
+      },
+      {
+        "src": "/assets/refinement/application-paint-960.webp",
+        "width": 960,
+        "height": 664,
+        "bytes": 83230
+      }
+    ]
+  },
+  "application-paper": {
+    "source": "assets/applications/uses/paper-application.jpg",
+    "width": 640,
+    "height": 427,
+    "original_bytes": 105883,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-paper-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 43880
+      },
+      {
+        "src": "/assets/refinement/application-paper-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 72016
+      }
+    ]
+  },
+  "application-landscape": {
+    "source": "assets/applications/uses/landscape-application.jpg",
+    "width": 1280,
+    "height": 860,
+    "original_bytes": 521221,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-landscape-480.webp",
+        "width": 480,
+        "height": 322,
+        "bytes": 49916
+      },
+      {
+        "src": "/assets/refinement/application-landscape-960.webp",
+        "width": 960,
+        "height": 645,
+        "bytes": 240196
+      }
+    ]
+  },
+  "application-engineered-stone": {
+    "source": "reports/portfolio-refinement/tile-replacements/quartz-sample-board.jpg",
+    "width": 1920,
+    "height": 1440,
+    "original_bytes": 449852,
+    "variants": [
+      {
+        "src": "/assets/refinement/engineered-quartz-tile-sample-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 20816
+      },
+      {
+        "src": "/assets/refinement/engineered-quartz-tile-sample-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 70264
+      }
+    ]
+  },
+  "application-filtration": {
+    "source": "assets/applications/uses/filtration-application.jpg",
+    "width": 1280,
+    "height": 853,
+    "original_bytes": 275108,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-filtration-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 31954
+      },
+      {
+        "src": "/assets/refinement/application-filtration-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 103502
+      }
+    ]
+  },
+  "application-chemical": {
+    "source": "assets/applications/uses/chemical-application.jpg",
+    "width": 1280,
+    "height": 853,
+    "original_bytes": 413052,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-chemical-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 43674
+      },
+      {
+        "src": "/assets/refinement/application-chemical-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 171724
+      }
+    ]
+  },
+  "application-deicing": {
+    "source": "assets/applications/uses/deicing-application.jpg",
+    "width": 1280,
+    "height": 853,
+    "original_bytes": 239587,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-deicing-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 31146
+      },
+      {
+        "src": "/assets/refinement/application-deicing-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 96602
+      }
+    ]
+  },
+  "application-rubber": {
+    "source": "assets/applications/uses/rubber-application.jpg",
+    "width": 1280,
+    "height": 919,
+    "original_bytes": 160780,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-rubber-480.webp",
+        "width": 480,
+        "height": 345,
+        "bytes": 12456
+      },
+      {
+        "src": "/assets/refinement/application-rubber-960.webp",
+        "width": 960,
+        "height": 689,
+        "bytes": 45736
+      }
+    ]
+  },
+  "application-wall": {
+    "source": "assets/applications/uses/wall-application.jpg",
+    "width": 1280,
+    "height": 960,
+    "original_bytes": 368776,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-wall-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 60346
+      },
+      {
+        "src": "/assets/refinement/application-wall-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 173094
+      }
+    ]
+  },
+  "application-golf": {
+    "source": "assets/applications/uses/golf-application.jpg",
+    "width": 1024,
+    "height": 685,
+    "original_bytes": 111594,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-golf-480.webp",
+        "width": 480,
+        "height": 321,
+        "bytes": 29462
+      },
+      {
+        "src": "/assets/refinement/application-golf-960.webp",
+        "width": 960,
+        "height": 642,
+        "bytes": 89230
+      }
+    ]
+  },
+  "application-aquarium": {
+    "source": "assets/applications/uses/aquarium-application.jpg",
+    "width": 1280,
+    "height": 983,
+    "original_bytes": 457615,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-aquarium-480.webp",
+        "width": 480,
+        "height": 369,
+        "bytes": 55134
+      },
+      {
+        "src": "/assets/refinement/application-aquarium-960.webp",
+        "width": 960,
+        "height": 737,
+        "bytes": 202832
+      }
+    ]
+  },
+  "application-solar": {
+    "source": "assets/applications/uses/solar-application.jpg",
+    "width": 1280,
+    "height": 960,
+    "original_bytes": 281560,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-solar-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 26766
+      },
+      {
+        "src": "/assets/refinement/application-solar-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 98252
+      }
+    ]
+  },
+  "application-grading": {
+    "source": "assets/applications/uses/grading-application.png",
+    "width": 606,
+    "height": 438,
+    "original_bytes": 481137,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-grading-480.webp",
+        "width": 480,
+        "height": 347,
+        "bytes": 235918
+      },
+      {
+        "src": "/assets/refinement/application-grading-606.webp",
+        "width": 606,
+        "height": 438,
+        "bytes": 338894
+      }
+    ]
+  },
+  "application-plastics": {
+    "source": "assets/applications/uses/plastics-application.png",
+    "width": 960,
+    "height": 720,
+    "original_bytes": 1989955,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-plastics-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 35552
+      },
+      {
+        "src": "/assets/refinement/application-plastics-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 98906
+      }
+    ]
+  },
+  "application-softening": {
+    "source": "assets/applications/uses/softening-application.jpg",
+    "width": 1280,
+    "height": 1707,
+    "original_bytes": 414519,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-softening-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 42142
+      },
+      {
+        "src": "/assets/refinement/application-softening-960.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 146458
+      }
+    ]
+  },
+  "application-playground": {
+    "source": "assets/applications/uses/playground-application.jpg",
+    "width": 1280,
+    "height": 853,
+    "original_bytes": 292654,
+    "variants": [
+      {
+        "src": "/assets/refinement/application-playground-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 40884
+      },
+      {
+        "src": "/assets/refinement/application-playground-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 132574
+      }
+    ]
+  }
+}

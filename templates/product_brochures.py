@@ -38,7 +38,7 @@ def hero(g,key,name,h1,copy,apps,category,image=None,extra=None):
  classification=('Metallic abrasive media' if key in {'steel-shots','steel-grit','steel-cut-wire-shots'} else 'Foundry moulding & core materials' if key=='resin-coated-sand' else 'Fused alumina' if 'fused-alumina' in key else 'Non-metallic abrasive media' if key=='glass-beads' else 'Industrial minerals' if category=='industrial-minerals' else 'Surface & landscape materials' if category=='surface-landscape-aggregates' else {'abrasives-surface-preparation':'Non-metallic abrasive media','foundry-metallurgical':'Foundry & metallurgical materials','piping-systems':'Piping systems','steel':'Steel products'}.get(category,'Industrial materials'))
  category_name=next((c[1] for c in six_divisions.CATEGORIES if c[0]==category),category)
  crumb='<nav class="pb-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/products/">Products</a><span>/</span><a href="'+six_divisions.category_url(category)+'">'+e(category_name)+'</a><span>›</span><span aria-current="page">'+e(name)+'</span></nav>'
- return '<section class="pb-hero" id="overview" data-pb-category="'+e(category)+'"><div class="ml-container">'+crumb+'<div class="pb-hero-grid"><div class="pb-hero-copy"><p class="pb-classification">'+e(classification)+'</p><h1>'+e(h1)+'</h1><p class="pb-lead">'+e(copy)+'</p><ul class="pb-uses">'+''.join('<li>'+e(plain(x))+'</li>' for x in apps[:3])+'</ul><div class="pb-actions">'+action('Request Specifications','TDS')+action('Enquire About Samples','Sample')+'</div></div><div class="pb-gallery"><button class="pb-main-photo" type="button" data-pb-enlarge aria-label="Enlarge '+e(name)+' photograph"><img data-pb-main src="'+e(src)+'" alt="'+e(alt)+'" width="'+str(width)+'" height="'+str(height)+'" fetchpriority="high" decoding="async"></button>'+thumbs+'<p class="pb-photo-caption">'+('Product and application reference photographs.' if key=='steel-shots' else 'Representative material photographs; appearance and grading vary.' if key in REFERENCES else 'Product appearance reference. Review the selected material with a sample.')+'</p></div></div></div></section>'
+ return '<section class="pb-hero" id="overview" data-pb-category="'+e(category)+'"><div class="ml-container">'+crumb+'<div class="pb-hero-grid"><div class="pb-hero-copy"><p class="pb-classification">'+e(classification)+'</p><h1>'+e(h1)+'</h1><p class="pb-lead">'+e(copy)+'</p><ul class="pb-uses">'+''.join('<li>'+e(plain(x))+'</li>' for x in apps[:3])+'</ul><div class="pb-actions">'+action('Request Technical Data','TDS')+action('Request a Sample','Sample')+'</div></div><div class="pb-gallery"><button class="pb-main-photo" type="button" data-pb-enlarge aria-label="Enlarge '+e(name)+' photograph"><img data-pb-main src="'+e(src)+'" alt="'+e(alt)+'" width="'+str(width)+'" height="'+str(height)+'" fetchpriority="high" decoding="async"></button>'+thumbs+'<p class="pb-photo-caption">'+('Product and application reference photographs.' if key=='steel-shots' else 'Representative material photographs; appearance and grading vary.' if key in REFERENCES else 'Product appearance reference. Review the selected material with a sample.')+'</p></div></div></div></section>'
 
 def nav(links):return '<nav class="pb-section-nav" aria-label="Product sections"><div class="ml-container">'+''.join('<a href="#'+id+'">'+e(label)+'</a>' for id,label in links)+'</div></nav>'
 def quality():return section('quality','Quality before commitment.','<p class="pb-quality-lead">Agree on the quality and inspection requirements before placing a commercial order.</p><div class="pb-quality-grid">'+''.join('<div><h3>'+h+'</h3><p>'+p+'</p></div>' for h,p in [('Technical documentation','Review applicable product specifications and test references.'),('Sample evaluation','Evaluate compatibility with the intended process.'),('Inspection arrangements','Discuss batch testing and pre-shipment inspection requirements.'),('Dispatch verification','Align packing, loading and inspection requirements before shipment.')])+'</div><a href="/operations/">Review our operations approach ↗</a>','pb-quality')
@@ -55,7 +55,18 @@ def related(g,key,preferred=None):
  legacy='<a class="pb-category-link" href="/products/#decorative-range">All surface &amp; landscape products ↗</a>' if cat=='surface-landscape-aggregates' else ''
  return section('related-products','Compare related products.',catalogue_cards.grid(g,selected,'related-products',3)+'<a class="pb-category-link" href="'+six_divisions.category_url(cat)+'">Explore the complete category ↗</a>'+legacy,'pb-related')
 def table(group):
- return '<div class="pb-table-block"><h3>'+e(group['title'])+'</h3><div class="pb-table-scroll" role="region" tabindex="0" aria-label="'+e(group['title'])+'"><table><thead><tr>'+''.join('<th scope="col">'+e(x)+'</th>' for x in group['headers'])+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<'+('th scope="row"' if i==0 else 'td')+'>'+e(str(x)).replace('\n','<br>')+'</'+('th' if i==0 else 'td')+'>' for i,x in enumerate(row))+'</tr>' for row in group['rows'])+'</tbody></table></div>'+'</div>'
+ rows=[]
+ for row in group['rows']:
+  cells=[]
+  for i,value in enumerate(row):
+   text=e(str(value)).replace('\n','<br>')
+   if i==0 and 'gravity' in str(value).lower() and any('g/cm³' in str(v) for v in row[1:]):
+    label='Density / specific-gravity reference' if any('unit not printed' in str(v) for v in row[1:]) else 'Density reference'
+    text='<abbr title="Source label: '+e(str(value),quote=True)+'. Values and printed units are retained without conversion.">'+label+'</abbr>'
+   tag='th' if i==0 else 'td';cells.append('<'+tag+(' scope="row"' if i==0 else '')+'>'+text+'</'+tag+'>')
+  rows.append('<tr>'+''.join(cells)+'</tr>')
+ return '<div class="pb-table-block"><h3>'+e(group['title'])+'</h3><div class="pb-table-scroll" role="region" tabindex="0" aria-label="'+e(group['title'])+'"><table><thead><tr>'+''.join('<th scope="col">'+e(x)+'</th>' for x in group['headers'])+'</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div></div>'
+
 APPLICATION_PHOTOS={
  'foundry':('/assets/product-brochures/foundry-casting-cleaning.webp','Large casting at an industrial blast-cleaning cabinet'),
  'descaling':('/assets/product-brochures/steel-descaling.webp','Steel plate at an industrial descaling line'),
@@ -84,7 +95,7 @@ def add_existing_application_photos(html,key):
   def article_photo(article):
    text=plain(article[0]);photo=None;credit=''
    if 'ceramic' in text.lower():
-    photo=('/assets/applications/ceramic-forming-sevres-application-reference-1200.webp','Ceramic forming application reference')
+    photo=('/assets/refinement/ceramics-960.webp','Ceramic tile production equipment and kiln loading racks')
     credit='<p class="pb-photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:S%C3%A8vres_-_Grand_atelier_-_calibrage_022.jpg">Coyau</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · resized and cropped.</p>'
    elif 'foundr' in text.lower():photo=APPLICATION_PHOTOS['pouring']
    elif key=='copper-slag':photo=APPLICATION_PHOTOS['preparation']
@@ -105,10 +116,10 @@ def new_content(g,key):
  preferred=['steel-grit','steel-cut-wire-shots','glass-beads','copper-slag'] if key=='steel-shots' else None
  application=application_cards(key)
  application+='<a href="/industries/'+('foundry-casting' if key=='resin-coated-sand' else 'abrasive-blasting-surface-preparation')+'/">Review application and evaluation guidance ↗</a>'
- grades=''.join(table(x) for x in (d['grades'] if d['specifications'] else d['grades'][1:])+d['sizes'])
+ grades=''.join('<details class="rw-technical-reference"><summary>'+e(x['title'])+'</summary>'+table(x)+'</details>' for x in (d['grades'] if d['specifications'] else d['grades'][1:])+d['sizes'])
  packing=('<ul class="pb-packing-list">'+''.join('<li>'+e(x)+'</li>' for x in d['packing'])+'</ul><p>Confirm the packing format, pallet arrangement, destination and shipment requirements for the selected grade.</p>') if d['packing'] else '<p>Share quantity, required packing format, destination and handling requirements. Packing details are agreed for the selected grade.</p>'
  faq=''.join('<details class="ml-faq"><summary>'+e(q)+'</summary><p>'+e(a)+'</p></details>' for q,a in p['faq'])
- body=hero(g,key,name,name+' Supplier from India',copy,apps,record['categories'][0])+nav([('overview','Overview'),('specification','Specifications'),('applications','Applications'),('grade-selection','Grade Selection'),('quality','Quality'),('packaging','Packaging')])
+ body=hero(g,key,name,name+' Supplier from India',copy,apps,record['categories'][0])+nav([('overview','Overview'),('specification','Specifications'),('grade-selection','Grades & Sizes'),('applications','Applications'),('quality','Quality'),('packaging','Packaging')])
  body+=section('specification','Technical specifications & grades.',spec+'<div id="grade-selection">'+grades+'</div>')+section('applications','Industrial applications.',application)+quality()+section('packaging','Packaging & export.',packing)+section('buyer-faq','Procurement questions.',faq)+related(g,key,preferred)
  # Existing form renderer and simplifier remain authoritative.
  body+=section('product-enquiry','',enquiry_intro()+'<details class="pb-contact-details"><summary>Start a conversation</summary>'+six_divisions.enquiry(g,name)+'</details>','pb-enquiry')
@@ -160,7 +171,7 @@ def retrofit(g,product,html):
  if match:html=html[:match.start()]+quality()+html[match.start():]
  else:html=html.replace('</main>',quality()+'</main>')
  labels.append(('quality','Quality'))
- end=html.find('</section>',html.find('class="pb-hero"'))+len('</section>');html=html[:end]+nav(sorted(labels,key=lambda x:{'overview':0,'specification':1,'applications':2,'grade-selection':3,'quality':4,'export-supply':5,'packaging':5}.get(x[0],6)))+html[end:]
+ end=html.find('</section>',html.find('class="pb-hero"'))+len('</section>');html=html[:end]+nav(sorted(labels,key=lambda x:{'overview':0,'specification':1,'grade-selection':2,'applications':3,'quality':4,'export-supply':5,'packaging':5}.get(x[0],6)))+html[end:]
  html=add_existing_application_photos(html,key)
  # Existing contact section stays functional but is made compact and aligned.
  html=html.replace('class="ml-section ml-section--brief"','class="ml-section ml-section--brief pb-existing-contact"')
@@ -195,6 +206,8 @@ def adapt_hdpe(g,html,key,image,name,copy):
 def finish(html,path):
  from templates.application_images import apply
  html=apply(html)
+ from templates.portfolio_refinement import refine
+ html=refine(html,path)
  from templates.site_redesign import clean_reference_notes
  html=clean_reference_notes(html)
  html=re.sub(r'(<header\b.*?</header>)',lambda m:m[0].replace('Request a sample','Request Specifications').replace('data-set-request="Sample"','data-set-request="TDS"'),html,flags=re.S)

@@ -33,7 +33,7 @@ class HomepageQualificationTests(unittest.TestCase):
         html = site.render_homepage()
         self.assertIn('An international industrial supply partner specializing in raw materials, manufacturing consumables and industrial products from India.', html)
         self.assertIn('Evaluate Our Products', html)
-        self.assertIn('Qualify Jade Waves as Your Supplier', html)
+        self.assertIn('Qualify Jade Waves as a Potential Supplier', html)
         self.assertIn('A relationship before a requirement.', html)
         self.assertIn("Let's start a conversation.", html)
         self.assertNotIn('data-qualification-timing', html)
@@ -87,5 +87,5 @@ class HomepageQualificationTests(unittest.TestCase):
         forms = [a for t, a in tags if t == 'form' and 'data-inquiry-form' in a]
         self.assertEqual(len(forms), 1)
         self.assertEqual(forms[0]['data-inquiry-endpoint'], site.INQUIRY_ENDPOINT)
-        self.assertTrue(any(a.get('name') == 'request_type' and a.get('value') == 'General Inquiry' for _, a in tags))
+        self.assertTrue(any(t == 'option' and a.get('value') == 'General Inquiry' and 'selected' in a for t, a in tags))
         self.assertFalse(any(a.get('type') == 'file' for _, a in tags))

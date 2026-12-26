@@ -63,7 +63,7 @@ def render_footer(g) -> str:
                 <p class="footer-heading">Export desk</p>
                 <a href="mailto:{escape(contact['sales_email'])}">{escape(contact['sales_email'])}</a>
                 <a href="tel:{escape(contact['phone'])}">{escape(contact['phone'])}</a>
-                <p>{escape(contact['port'])} · Gujarat, India</p>
+                <p>Export coordination near Mundra Port, Gujarat</p>
               </div>
               <nav aria-label="Footer">
                 <p class="footer-heading">Explore</p>
@@ -72,9 +72,10 @@ def render_footer(g) -> str:
                 <a href="/export-markets/">Export markets</a>
                 <a href="/operations/">Operations</a>
                 <a href="/meet-deep/">Meet Deep Mehta</a>
-                <a href="/blog/">Buyer notes</a>
+                <a href="/industries/">Industries &amp; applications</a><a href="/downloads/">Technical resources</a><a href="/blog/">Industrial Resources &amp; Buyer Guides</a>
               </nav>
             </div>
+            <nav class="footer-divisions" aria-label="Product divisions"><a href="/products/industrial-minerals/">Industrial Minerals</a><a href="/products/foundry-metallurgical-materials/">Foundry &amp; Metallurgical Materials</a><a href="/products/abrasives-surface-preparation/">Abrasives &amp; Surface Preparation</a><a href="/products/steel/">Steel Products</a><a href="/products/hdpe-pipes-fittings/">Piping Systems</a><a href="/products/surface-landscape-aggregates/">Surface &amp; Landscape Aggregates</a></nav>
           </div>
           <div class="shell site-footer__meta">
             <p>© <span data-current-year>2026</span> {escape(contact['company'])}</p>
@@ -122,7 +123,7 @@ def render_form(g, product_name: str = "") -> str:
             <div class="contact-details">
               <a href="mailto:{escape(contact['sales_email'])}">{escape(contact['sales_email'])}</a>
               <a href="tel:{escape(contact['phone'])}">{escape(contact['phone'])}</a><a href="https://wa.me/919998835503">WhatsApp ↗</a>
-              <p>{escape(contact['port'])} · Gujarat, India</p>
+              <p>Export coordination near Mundra Port, Gujarat</p>
             </div>
             <p class="contact-footnote">COA &amp; TDS · 50 kg / jumbo bags · FCL handling</p>
           </div>

@@ -206,7 +206,7 @@ def write_report(result):
   '', 'Production HTML is audited for normal canonical/indexing settings; the separately exported local preview remains noindex and analytics-free. Ranking, actual Google indexing and Search Console query performance have not been verified. No keyword density target, hidden keyword text or meta-keywords tag is used.',
   '', 'Content and specifications retain the confirmed-reference/plant-evaluation distinction. No new laboratory, certification, mine, manufacturing, customer or local-warehouse capabilities are asserted. Vietnamese copy still needs native-speaker review.']
  if result['errors']:lines+=['','## Errors','']+['- '+x for x in result['errors']]
- target=ROOT/'docs/application-keyword-placement-report.md';target.write_text('\n'.join(lines)+'\n')
+ target=ROOT/'docs/application-keyword-placement-report.md';target.write_text('\n'.join(line.rstrip() for line in lines)+'\n')
  (ROOT/'docs/application-keyword-placement-evidence.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
  return target
 

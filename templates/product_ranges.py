@@ -17,7 +17,7 @@ def catalogue_index():
     return json.loads((ROOT/'assets/catalogues/fusion-piping-catalogue-index.json').read_text())
 
 def entries():
-    return [p for p in json.loads((ROOT/'assets/product-ranges/catalogue.json').read_text()) if p['material']=='HDPE']
+    return [p for p in json.loads((ROOT/'assets/product-ranges/catalogue.json').read_text()) if p['material']=='HDPE' and (p['group']=='Pipes' or p['group'].endswith('fittings'))]
 
 def page_schema(site, title, path):
     page = {'@context':'https://schema.org','@type':'CollectionPage' if path in {'/products/','/downloads/',HDPE_PATH,*[six_divisions.category_url(k) for k,*_ in six_divisions.CATEGORIES]} else 'WebPage','name':title,'url':site.BASE_URL+path}
@@ -27,7 +27,7 @@ def page_schema(site, title, path):
     else:
         schema.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':site.BASE_URL+'/'},{'@type':'ListItem','position':2,'name':title,'item':site.BASE_URL+path}]})
     if path == HDPE_PATH:
-        schema.append({'@context':'https://schema.org','@type':'ItemList','name':'HDPE pipes, fittings and valves','itemListElement':[{'@type':'ListItem','position':i,'name':entry['name'],'url':site.BASE_URL+HDPE_PATH+'?item='+entry['id']+'#catalogue'} for i,entry in enumerate([e for e in entries() if e['material']=='HDPE'],1)]})
+        schema.append({'@context':'https://schema.org','@type':'ItemList','name':'HDPE pipes and fittings','itemListElement':[{'@type':'ListItem','position':i,'name':entry['name'],'url':site.BASE_URL+HDPE_PATH+'?item='+entry['id']+'#catalogue'} for i,entry in enumerate([e for e in entries() if e['material']=='HDPE'],1)]})
     return schema
 
 HDPE_PATH = '/products/hdpe-pipes-fittings/'
@@ -186,7 +186,7 @@ class Renderer:
     def piping(self, entries, catalogue):
         first = entries[0]
         # Lead with recognisable HDPE parts, then retain catalogue order for the rest.
-        featured = [product["image"] for product in HDPE_PAGES.values()] + ["p11-10", "p05-15", "p13-09"]
+        featured = [product["image"] for product in HDPE_PAGES.values()] + ["p11-10", "p13-09"]
         by_id = {item["id"]: item for item in entries}
         ordered = [by_id[key] for key in featured] + [item for item in entries if item["id"] not in featured]
         cards = []
@@ -194,13 +194,14 @@ class Renderer:
             name, material, group = (escape(item[key]) for key in ("name", "material", "group"))
             photo = (f'<img loading="lazy" decoding="async" src="/{item["src"]}" alt="" width="{item["width"]}" height="{item["height"]}">'
                      if not item["note"] else '<span class="pipe-photo-note">Image pending confirmation</span>')
-            cards.append(f'''<a class="pipe-card" href="{HDPE_PATH}?item={item["id"]}#catalogue" data-group="{group}" data-material="{material}">
+            cards.append(f'''<a class="pipe-card" href="{HDPE_PATH}?item={item["id"]}#catalogue" data-group="{group}" data-material="{material}" data-size="{escape(item["size"])}">
               <div class="pipe-card-photo">{photo}</div><div class="pipe-card-description"><small>{material} · {group}</small>
               <h3>{name}</h3><p>{escape(item["size"])}</p></div></a>''')
         materials = sorted({item["material"] for item in entries})
-        categories = ('All products', 'Pipes', 'Fittings', 'Valves', 'Accessories', 'Equipment')
+        categories = ('All products', 'Pipes', 'Fittings')
         shortcuts = ''.join(f'<button type="button" data-category="{label}" aria-pressed="{str(i == 0).lower()}">{label}</button>' for i, label in enumerate(categories))
         groups = ''.join(f'<option>{escape(group)}</option>' for group in GROUPS if group.endswith('fittings'))
+        size_options = ''.join('<option>'+escape(size)+'</option>' for size in sorted({item['size'] for item in entries}))
         material_options = ''.join(f'<option>{escape(material)}</option>' for material in materials)
         directory = f'''<section class="pipe-directory ml-container" id="catalogue">
           <div class="pipe-directory-heading"><div><p class="ml-eyebrow">Piping catalogue</p><h1>HDPE Pipes &amp; Fittings Supplier from India</h1>
@@ -209,10 +210,10 @@ class Renderer:
           <div id="pipe-grid-top"><div class="pipe-filters" hidden>
           <div class="pipe-categories" role="group" aria-label="Product category">{shortcuts}</div>
           <label>Find a product<input type="search" id="pipe-find" placeholder="Search pipes, couplers, elbows…" maxlength="120"></label>
-          <label id="pipe-fitting-filter" hidden>Connection<select id="pipe-type-filter"><option value="">All connections</option>{groups}</select></label>
-          <label>Material<select id="pipe-material-filter"><option value="">All materials</option>{material_options}</select></label></div>
+          <label id="pipe-fitting-filter">Connection<select id="pipe-type-filter"><option value="">All connections</option>{groups}</select></label>
+          <label hidden>Material<select id="pipe-material-filter"><option value="">All materials</option>{material_options}</select></label><label>Listed size range<select id="pipe-size-filter"><option value="">All listed ranges</option>{size_options}</select></label></div>
           <div class="pipe-result-line"><p role="status" id="pipe-result-count">{len(entries)} products</p><button type="button" id="pipe-reset" hidden>Clear filters</button></div>
-          <noscript><p>Browse the listed sizes below. Open the PDF catalogue for individual references.</p></noscript><div class="pipe-grid">{''.join(cards)}</div></div></section>'''
+          <noscript><p>Browse the listed sizes below. Open the PDF catalogue for individual references.</p></noscript><p id="pipe-scope-notice" role="status" hidden>This catalogue reference is not currently listed. Browse the approved pipes and fittings below.</p><div class="pipe-grid">{''.join(cards)}</div><button class="button pipe-more" id="pipe-more" type="button" hidden>Show more products</button></div></section>'''
         rows=[p for p in six_divisions.records(vars(self.site)).values() if 'piping-systems' in p['categories']]
         rows[1]=dict(rows[1],url=HDPE_PATH+'?category=Fittings#pipe-grid-top')
         content=catalogue_cards.heading('Piping Systems','HDPE pipes and fittings for industrial and infrastructure applications.', '<a class="ml-text-link" href="/'+catalogue['pdf']+'">Download catalogue (PDF) ↗</a>')

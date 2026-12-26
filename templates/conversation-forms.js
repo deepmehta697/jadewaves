@@ -11,6 +11,7 @@
     event.formData.set('notes',[original,spec?'Quotation specifications: '+spec:'',lines.length?'Page context (buyer message takes precedence):\n'+lines.join('\n'):''].filter(Boolean).join('\n\n').slice(0,4000));
    });
   });
+  document.querySelectorAll('form[data-conversation-context] [name="request_type"]').forEach(field=>field.addEventListener('change',()=>{const details=field.closest('form').querySelector('[data-quotation-details]');if(details&&field.value==='Quote')details.open=true;}));
   document.querySelectorAll('[data-quotation-details]').forEach(details=>details.addEventListener('toggle',()=>{
    const field=details.closest('form')?.elements.namedItem('request_type');
    if(field && details.open && field.value==='General Inquiry')field.value='Quote';

@@ -32,8 +32,8 @@ def main_page():
  body=catalogue_cards.heading('Steel Products','Explore steel bars, structural sections, plates, pipes and project-specific reinforcement.', '<a class="ml-text-link" href="/assets/steel/jade-waves-steel-catalogue.pdf">Download catalogue ↗</a>')
  rows=[p for p in six_divisions.records(vars(g)).values() if 'steel' in p['categories']]
  body+='<section class="catalogue-grid-section" id="range"><div class="ml-container">'+catalogue_cards.grid(vars(g),rows,'steel',3)+'</div></section>'+catalogue_cards.evaluation()
- body+='<section class="ml-section"><div class="ml-container"><h2>Dimensions &amp; technical references.</h2><div class="steel-reference-grid">'
- for p in PRODUCTS:body+=f'<article class="steel-item" id="{p["slug"]}"><h3>{e(p["name"])}</h3>{specs(p)}<p class="steel-note">{e(p["note"])}</p></article>'
+ body+='<section class="ml-section" id="steel-specifications"><div class="ml-container"><h2>Dimensions &amp; technical references.</h2><nav class="steel-jump-nav" aria-label="Steel product groups">'+''.join('<a href="#'+p['slug']+'">'+e(p['name'])+'</a>' for p in PRODUCTS)+'</nav><div class="steel-reference-grid">'
+ for p in PRODUCTS:body+=f'<details class="steel-item steel-specification" id="{p["slug"]}"><summary>{e(p["name"])}</summary>{specs(p)}<p class="steel-note">{e(p["note"])}</p><a class="rw-text-link" href="#contact" data-prefill-product="{e(p["name"],quote=True)}" data-set-request="TDS">Enquire about this product</a></details>'
  body+='</div><p class="steel-caption">Product illustrations are visual references. Confirm the selected material, dimensions, finish and supply specification before ordering.</p></div></section>'
  body+=bending_reference()
  body+='<section class="ml-section steel-feature"><div class="ml-container steel-feature-grid"><div><p class="ml-eyebrow">Solar project materials</p><h2>Sections that support<br>the wider project.</h2><p>Discuss the material schedule for mounting, foundations, bracing and earthing.</p><p class="steel-note">Coating, section dimensions and grade need to be agreed for the intended application.</p></div><div>'

@@ -1,6 +1,8 @@
 (() => {
   const grid = document.querySelector('.pipe-grid');
+  if(!grid)return;
   const cards = Array.from(grid.children);
+  const size=document.getElementById('pipe-size-filter'),more=document.getElementById('pipe-more');let limit=12;
   const input = document.getElementById('pipe-find');
   const type = document.getElementById('pipe-type-filter');
   const material = document.getElementById('pipe-material-filter');
@@ -8,6 +10,7 @@
   const reset = document.getElementById('pipe-reset');
   const params = new URLSearchParams(location.search);
   const detail = document.getElementById('pipe-detail');
+  if(params.has('item')&&!cards.some(c=>new URL(c.href).searchParams.get('item')===params.get('item')))document.getElementById('pipe-scope-notice').hidden=false;
   const scope = document.getElementById('catalogue');
   const listing = new URL(location.href);
   for (const key of ['item', 'from', 'offset']) listing.searchParams.delete(key);
@@ -55,11 +58,11 @@
     for (const option of material.options) option.hidden = option.disabled = Boolean(option.value && !materials.has(option.value));
     inventory.forEach(({card, text}, index) => {
       const match = eligible[index] && (!material.value || material.value === card.dataset.material)
-        && words.every(word => text.includes(word));
-      card.hidden = !match;
+        && (!size.value||size.value===card.dataset.size) && words.every(word => text.includes(word));
       if (match) matches++;
+      card.hidden = !match||matches>limit;
     });
-    for (const [key, value] of Object.entries({category: category === 'All products' ? '' : category, connection: type.value, material: material.value, q: input.value.trim()})) {
+    for (const [key, value] of Object.entries({category: category === 'All products' ? '' : category, connection: type.value, material: material.value, size:size.value, q: input.value.trim()})) {
       if (value) listing.searchParams.set(key, value);
       else listing.searchParams.delete(key);
     }
@@ -73,23 +76,27 @@
       destination.hash = 'catalogue';
       card.href = destination.href;
     }
-    count.textContent = matches ? matches + (matches === 1 ? ' product' : ' products') : 'No matches. Try another search or clear the filters.';
-    reset.hidden = !(input.value || type.value || material.value || category !== 'All products');
-    fittingFilter.hidden = category !== 'Fittings';
+    more.hidden=matches<=limit;
+    count.textContent = matches ? 'Showing '+Math.min(limit,matches)+' of '+matches + (matches === 1 ? ' product' : ' products') : 'No matches. Try another search or clear the filters.';
+    reset.hidden = !(input.value || type.value || material.value || category !== 'All products'||size.value);
+    fittingFilter.hidden = category === 'Pipes';
     categories.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
   }
   categories.forEach(button => button.addEventListener('click', () => {
-    category = button.dataset.category;
+    category = button.dataset.category;limit=12;
     type.value = '';
     if (category === 'All products') input.value = material.value = '';
     filter();
   }));
-  input.addEventListener('input', filter);
-  type.addEventListener('change', filter);
+  more.addEventListener('click',()=>{limit+=12;filter();});
+  function changed(){limit=12;filter();}
+  size.addEventListener('change',changed);
+  input.addEventListener('input', changed);
+  type.addEventListener('change', changed);
   material.addEventListener('change', filter);
   reset.addEventListener('click', () => {
     category = 'All products';
-    input.value = type.value = material.value = '';
+    input.value = type.value = material.value = size.value = '';limit=12;
     filter();
     input.focus();
   });
@@ -98,6 +105,7 @@
   if ([...categories].some(button => button.dataset.category === requestedCategory)) category = requestedCategory;
   type.value = category === 'Fittings' ? params.get('connection') || '' : '';
   material.value = params.get('material') || '';
+  size.value=params.get('size')||'';
   input.value = (params.get('q') || '').slice(0, 120);
   filter();
   grid.addEventListener('click', event => {

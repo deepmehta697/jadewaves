@@ -38,7 +38,14 @@ def simplify(body,path,g=None):
    if name[1] in {'product','application'} and any('name="'+name[1]+'"' in x for x in hidden):continue
    hidden.append(node)
   if 'notes' not in basic:basic['notes']=f'<label class="form-grid__wide"><span>{labels["notes"]}</span><textarea name="notes" rows="3" maxlength="3000"></textarea></label>'
-  if 'request_type' not in ''.join(detail+hidden):hidden.append('<input type="hidden" name="request_type" value="General Inquiry">')
+  intent_markup=''.join(detail+hidden)
+  selected=re.search(r'<option value="([^"]*)" selected',intent_markup)
+  default=selected[1] if selected else 'General Inquiry'
+  detail=[x for x in detail if 'name="request_type"' not in x]
+  hidden=[x for x in hidden if 'name="request_type"' not in x]
+  choices=[('General Inquiry','Start a conversation'),('Sample','Evaluate a sample'),('TDS','Request technical information'),('Quote','Request a quotation')]
+  if vi:choices=[('General Inquiry','Bắt đầu trao đổi'),('Sample','Đánh giá mẫu vật liệu'),('TDS','Yêu cầu thông tin kỹ thuật'),('Quote','Yêu cầu báo giá')]
+  intent='<div class="enquiry-intent"><label><span>'+('Nội dung liên hệ' if vi else 'What would you like to discuss?')+'</span><select name="request_type">'+''.join('<option value="'+v+'"'+(' selected' if v==default else '')+'>'+escape(label)+'</option>' for v,label in choices)+'</select></label></div>'
   if not re.search(r'name="volume"',''.join(detail)):detail.append('<label><span>Quantity (optional)</span><input name="volume" maxlength="120"></label>')
   if not re.search(r'name="packing_size"',''.join(detail+hidden)):detail.append('<label><span>Packing requirements (optional)</span><input name="packing_size" maxlength="120"></label>')
   detail.append('<label class="form-grid__wide"><span>'+('Thông số kỹ thuật (không bắt buộc)' if vi else 'Technical specifications (optional)')+'</span><textarea data-quotation-specification rows="3" maxlength="1800"></textarea></label>')
@@ -63,5 +70,5 @@ def simplify(body,path,g=None):
   if 'data-decorative-form' not in markup and '<option' in ''.join(detail):
    detail=[x.replace('<option value="Quote">','<option value="Quote">').replace('<option value="General Inquiry">','<option value="General Inquiry" selected>') if 'name="request_type"' in x and ' selected' not in x else x for x in detail]
   hint=('Ngữ cảnh trang được gửi kèm. Quý khách có thể điều chỉnh trong lời nhắn.' if vi else 'The page context travels with your message. You can clarify or correct it here.') if any(k!='originating_page' for k in context) else ''
-  return opening+''.join(hidden)+'<div class="form-grid conversation-fields">'+''.join(basic[k] for k in ['name','company','email','notes'] if k in basic)+'</div><p class="conversation-context-hint">'+hint+'</p><details class="quotation-details" data-quotation-details><summary>'+('Thêm thông tin báo giá (không bắt buộc)' if vi else 'Have an immediate requirement? Add quotation details (optional)')+'</summary><div class="form-grid">'+''.join(detail)+'</div></details>'+security+'<div class="form-actions"><button class="button button--dark" type="submit" disabled>'+('Kết nối với chúng tôi' if vi else "Let's Connect")+'</button>'+note+'</div>'+(noscript[0] if noscript else '')+'</form>'
+  return opening+''.join(hidden)+intent+('<p class="conversation-product">'+('Sản phẩm: ' if vi else 'Product: ')+'<span data-conversation-product>'+escape(context['product'])+'</span></p>' if context.get('product') else '')+'<div class="form-grid conversation-fields">'+''.join(basic[k] for k in ['name','company','email','notes'] if k in basic)+'</div><p class="conversation-context-hint">'+hint+'</p><details class="quotation-details" data-quotation-details><summary>'+('Thêm thông tin báo giá (không bắt buộc)' if vi else 'Have an immediate requirement? Add quotation details (optional)')+'</summary><div class="form-grid">'+''.join(detail)+'</div></details>'+security+'<div class="form-actions"><button class="button button--dark" type="submit" disabled>'+('Kết nối với chúng tôi' if vi else "Let's Connect")+'</button>'+note+'</div>'+(noscript[0] if noscript else '')+'</form>'
  return re.sub(r'<form\b[^>]*>.*?</form>',form,body,flags=re.S)

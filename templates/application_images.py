@@ -38,7 +38,8 @@ def image_markup(title):
   w,h=dimensions[slug]
   return '<img class="pb-application-photo" src="/assets/steel/'+slug+'.png" alt="'+alt+' product illustration" width="'+str(w)+'" height="'+str(h)+'" loading="lazy" decoding="async">'
  a=ASSETS[key]
- return '<img class="pb-application-photo" src="'+a['src']+'" alt="'+escape(a['alt'],quote=True)+'" width="'+str(a['width'])+'" height="'+str(a['height'])+'" loading="lazy" decoding="async">'
+ img='<img class="pb-application-photo" src="'+a['src']+'" alt="'+escape(a['alt'],quote=True)+'" width="'+str(a['width'])+'" height="'+str(a['height'])+'" loading="lazy" decoding="async">'
+ return '<div class="rw-engineered-crop">'+img+'</div>' if key=='engineered-stone' else img
 def apply(html):
  html=re.sub(r'<img\b[^>]*src="/?assets/silica-sand-user-sample.jpg"[^>]*>',lambda m:m[0] if 'width=' in m[0] else m[0][:-1]+' width="3999" height="3890">',html)
  def article(m):
@@ -46,6 +47,7 @@ def apply(html):
   if not h:return block
   title=unescape(re.sub('<[^>]*>','',h[1])).strip(); img=image_markup(title)
   if not img:return block
+  block=re.sub(r'<div class="rw-engineered-crop">.*?</div>','',block,flags=re.S)
   block=re.sub(r'<img\b[^>]*>','',block)
   return re.sub(r'(<h3\b)',lambda m:img+m[0],block,count=1)
  html=re.sub(r'<article\b[^>]*>.*?</article>',article,html,flags=re.S)

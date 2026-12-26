@@ -95,7 +95,7 @@ class DecorativeProductTests(unittest.TestCase):
 
     def test_coated_page_keeps_six_photos_and_includes_all_sixteen_applications(self):
         html = site.render_product_page(site.CATALOGUE_BY_SLUG['colour-coated-silica-sand'])
-        section = re.search(r'<section class="coated-full-applications".*?</section>', html, re.S).group(0)
+        section = re.search(r'<(?:section|details) class="coated-full-applications".*?</(?:section|details)>', html, re.S).group(0)
         groups = json.loads((ROOT / 'templates/coated-applications.json').read_text())
         items = [item for group in groups for item in group['items']]
         self.assertEqual(len(items), 16); self.assertEqual(section.count('<li>'), 16)

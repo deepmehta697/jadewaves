@@ -30,18 +30,6 @@
         },
         {
           "level": "h2",
-          "text": "Boiler Bed Sand Specifications"
-        },
-        {
-          "level": "h3",
-          "text": "Specify a distribution, not just a mesh name."
-        },
-        {
-          "level": "h3",
-          "text": "Read the chemistry in its operating context."
-        },
-        {
-          "level": "h2",
           "text": "Initial Bed Loading and Bed Material Replenishment"
         },
         {
@@ -122,7 +110,7 @@
       ],
       "canonical": "https://jadewavesenterprise.com/applications/silica-sand-for-power-plants/",
       "alternates": {},
-      "sha256": "20b937d783302a0a8414b1ce94dd683cfd4fc134753b285beb1cddbf27a73e1a",
+      "sha256": "2caa11d69fa4ce079400fe2f073110a843a46286e03050dfeea462e069a463bd",
       "keywords": [
         {
           "keyword": "Silica sand for power plants",
@@ -171,7 +159,6 @@
           ],
           "heading_variations": [],
           "body_sections": [
-            "Boiler Bed Sand Specifications (#technical-requirements)",
             "Boiler Bed Silica Sand for Industrial Power Generation (#overview)",
             "Frequently Asked Questions (#application-faq)",
             "Hero"
@@ -269,24 +256,6 @@
           "inbound": []
         },
         {
-          "keyword": "Boiler bed sand specifications",
-          "role": "Supporting",
-          "url": false,
-          "title": false,
-          "h1": false,
-          "opening": false,
-          "headings": [
-            "h2: Boiler Bed Sand Specifications"
-          ],
-          "heading_variations": [],
-          "body_sections": [
-            "Boiler Bed Sand Specifications (#technical-requirements)"
-          ],
-          "faq_questions": [],
-          "image_alt": [],
-          "inbound": []
-        },
-        {
           "keyword": "Boiler bed material replenishment",
           "role": "Supporting",
           "url": false,
@@ -322,6 +291,10 @@
       "inbound": [
         {
           "source": "products/silica-sand/index.html",
+          "anchor": "Power Plants"
+        },
+        {
+          "source": "products/silica-sand/index.html",
           "anchor": "Silica sand for power plants and boiler bed evaluation"
         },
         {
@@ -329,12 +302,32 @@
           "anchor": "Silica sand for power plants: boiler bed evaluation ↗"
         },
         {
+          "source": "products/quartz-sand-for-ceramics/index.html",
+          "anchor": "Power Plants"
+        },
+        {
+          "source": "products/feldspar/index.html",
+          "anchor": "Power Plants"
+        },
+        {
+          "source": "products/kaolin--china-clay/index.html",
+          "anchor": "Power Plants"
+        },
+        {
+          "source": "blog/silica-sand-exporter-from-india/index.html",
+          "anchor": "Power Plants"
+        },
+        {
           "source": "blog/silica-sand-exporter-from-india/index.html",
           "anchor": "Silica sand for power plants: boiler bed evaluation ↗"
         },
         {
           "source": "blog/silica-sand-exporter-from-india/index.html",
           "anchor": "Silica sand for power plants and boiler bed evaluation"
+        },
+        {
+          "source": "blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html",
+          "anchor": "Power Plants"
         }
       ],
       "faq": [
@@ -361,6 +354,10 @@
         {
           "question": "Do your published references certify boiler performance?",
           "answer": "No. They provide material information for review. Boiler suitability, lot-specific acceptance and any required testing must be agreed separately."
+        },
+        {
+          "question": "Have an immediate requirement? Add quotation details (optional)",
+          "answer": ""
         }
       ]
     },
@@ -476,8 +473,8 @@
       "opening": "Quartz sand for ceramics and quartz sand for tiles, supplied from India with grade selection guided by your formulation and firing trials.",
       "images": [
         {
-          "src": "assets/applications/ceramic-forming-sevres-application-reference-1200.webp",
-          "alt": "Ceramic forming at the Sèvres Grand Atelier in France"
+          "src": "assets/refinement/ceramics-960.webp",
+          "alt": "Thiết bị sản xuất gạch men và giá xếp lò nung"
         },
         {
           "src": "assets/applications/quartz-powder-150-325.webp",
@@ -510,7 +507,7 @@
         "vi": "https://jadewavesenterprise.com/vi/ung-dung/cat-thach-anh-cho-gom-su-va-gach-men/",
         "x-default": "https://jadewavesenterprise.com/applications/quartz-sand-for-ceramics-and-tiles/"
       },
-      "sha256": "94a15b17079afd4044391458173a334a85c7dea1ffb14768cbb054b248044211",
+      "sha256": "acdd33ee9e51f62848043bf76840b2dc57a32b13404ea812e1c5b20610ee75a4",
       "keywords": [
         {
           "keyword": "Quartz sand for ceramics",
@@ -722,12 +719,24 @@
       ],
       "inbound": [
         {
+          "source": "products/silica-sand/index.html",
+          "anchor": "Ceramics & Sanitaryware"
+        },
+        {
+          "source": "products/quartz-sand-for-ceramics/index.html",
+          "anchor": "Ceramics & Sanitaryware"
+        },
+        {
           "source": "products/quartz-sand-for-ceramics/index.html",
           "anchor": "Quartz sand for ceramics and tiles: evaluation and firing requirements"
         },
         {
           "source": "products/quartz-sand-for-ceramics/index.html",
           "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+        },
+        {
+          "source": "products/feldspar/index.html",
+          "anchor": "Ceramics & Sanitaryware"
         },
         {
           "source": "products/feldspar/index.html",
@@ -739,11 +748,23 @@
         },
         {
           "source": "products/kaolin--china-clay/index.html",
+          "anchor": "Ceramics & Sanitaryware"
+        },
+        {
+          "source": "products/kaolin--china-clay/index.html",
           "anchor": "Quartz sand for ceramics and tile formulations"
         },
         {
           "source": "products/kaolin--china-clay/index.html",
           "anchor": "Quartz sand for ceramics and tiles: specifications and evaluation ↗"
+        },
+        {
+          "source": "blog/silica-sand-exporter-from-india/index.html",
+          "anchor": "Ceramics & Sanitaryware"
+        },
+        {
+          "source": "blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html",
+          "anchor": "Ceramics & Sanitaryware"
         },
         {
           "source": "blog/quartz-sand-supplier-india-vietnam-buyers-guide/index.html",
@@ -778,6 +799,10 @@
         {
           "question": "Can I discuss feldspar and kaolin alongside quartz?",
           "answer": "Yes. Send separate requirements for these complementary materials. Their suitability and commercial details are confirmed individually."
+        },
+        {
+          "question": "Have an immediate requirement? Add quotation details (optional)",
+          "answer": ""
         }
       ]
     },
@@ -893,8 +918,8 @@
       "opening": "Cát thạch anh cho gốm sứ và cát thạch anh cho gạch men từ Ấn Độ, lựa chọn theo phối liệu và kết quả thử nghiệm nung.",
       "images": [
         {
-          "src": "assets/applications/ceramic-forming-sevres-application-reference-1200.webp",
-          "alt": "Tạo hình gốm tại xưởng Grand Atelier ở Sèvres, Pháp"
+          "src": "assets/refinement/ceramics-960.webp",
+          "alt": "Thiết bị sản xuất gạch men và giá xếp lò nung"
         },
         {
           "src": "assets/applications/quartz-powder-150-325.webp",
@@ -927,7 +952,7 @@
         "vi": "https://jadewavesenterprise.com/vi/ung-dung/cat-thach-anh-cho-gom-su-va-gach-men/",
         "x-default": "https://jadewavesenterprise.com/applications/quartz-sand-for-ceramics-and-tiles/"
       },
-      "sha256": "7ab521b5b62bb9b9bfa03011ae314190d888d1cacd090f1ecd7fb300bf1677e6",
+      "sha256": "e4a76813b4187ad2310902a706f55be0a80d77cdcdbd604b3d889b18381ab436",
       "keywords": [
         {
           "keyword": "Cát thạch anh cho gốm sứ",
@@ -1154,6 +1179,10 @@
         {
           "question": "Có thể trao đổi feldspar và kaolin cùng với thạch anh không?",
           "answer": "Có. Hãy gửi yêu cầu riêng cho các nguyên liệu bổ trợ này. Độ phù hợp và điều kiện thương mại được xác nhận cho từng loại."
+        },
+        {
+          "question": "Thêm thông tin báo giá (không bắt buộc)",
+          "answer": ""
         }
       ]
     }
